@@ -729,7 +729,6 @@ foreach ($candidate_urls as $candidate_url) {
     $curl_errno    = curl_errno($ch);
     $curl_error    = curl_error($ch);
     $last_http_code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
 
     if ($response !== false && $curl_errno === 0) {
         $decoded_try = json_decode((string)$response, true);

@@ -53,15 +53,43 @@ ensure_softether_datadir() {
 	fi
 }
 
+# True when base provides the real library (a compat symlink does not count).
+has_native_lib() {
+	for dir in /lib /usr/lib; do
+		if [ -f "${ROOTDIR}${dir}/$1" ] && [ ! -L "${ROOTDIR}${dir}/$1" ]; then
+			return 0
+		fi
+	done
+	return 1
+}
+
+# Links left over from pfSense 2.8.x would shadow the native library, since
+# /lib is searched before /usr/lib.
+remove_stale_compat_links() {
+	for dir in /lib /usr/local/lib; do
+		link="${ROOTDIR}${dir}/$1"
+		if [ -L "${link}" ]; then
+			case "$(readlink "${link}")" in
+				*.so.30) rm -f "${link}" ;;
+			esac
+		fi
+	done
+}
+
 rm -f "${MARKER}"
 
-# pfSense 2.8.x ships OpenSSL 3.0 in base; softether5 currently links to .so.35.
-if [ -e "${ROOTDIR}/usr/lib/libssl.so.30" ]; then
+# pfSense 2.9.x ships OpenSSL 3.5 (.so.35) in base and needs no links.
+# pfSense 2.8.x ships OpenSSL 3.0 (.so.30), while softether5 links to .so.35.
+if has_native_lib libssl.so.35; then
+	remove_stale_compat_links libssl.so.35
+elif [ -e "${ROOTDIR}/usr/lib/libssl.so.30" ]; then
 	create_compat_link "/lib/libssl.so.35" "/usr/lib/libssl.so.30"
 	create_compat_link "/usr/local/lib/libssl.so.35" "/usr/lib/libssl.so.30"
 fi
 
-if [ -e "${ROOTDIR}/lib/libcrypto.so.30" ]; then
+if has_native_lib libcrypto.so.35; then
+	remove_stale_compat_links libcrypto.so.35
+elif [ -e "${ROOTDIR}/lib/libcrypto.so.30" ]; then
 	create_compat_link "/lib/libcrypto.so.35" "/lib/libcrypto.so.30"
 	create_compat_link "/usr/local/lib/libcrypto.so.35" "/lib/libcrypto.so.30"
 elif [ -e "${ROOTDIR}/usr/lib/libcrypto.so.30" ]; then

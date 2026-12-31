@@ -869,8 +869,9 @@ document.addEventListener('DOMContentLoaded', function() {
 									<div id="radiusPanel" class="form-horizontal">
 										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Server")?></label><div class="col-sm-8"><input type="text" id="radiusServer" class="form-control" placeholder="radius.example.com"></div></div>
 										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Port")?></label><div class="col-sm-8"><input type="number" id="radiusPort" class="form-control" value="1812"></div></div>
-										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Secret")?></label><div class="col-sm-8"><input type="password" id="radiusSecret" class="form-control" autocomplete="new-password"></div></div>
+										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Secret")?></label><div class="col-sm-8"><input type="password" id="radiusSecret" class="form-control" autocomplete="new-password" placeholder="<?=gettext("Leave blank to keep current")?>"></div></div>
 										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Retry (ms)")?></label><div class="col-sm-8"><input type="number" id="radiusRetry" class="form-control" value="500"></div></div>
+										<div class="form-group form-group-sm"><label class="col-sm-4 control-label"><?=gettext("Timeout (ms)")?></label><div class="col-sm-8"><input type="number" id="radiusTimeout" class="form-control" value="15000"></div></div>
 										<div class="form-group form-group-sm"><div class="col-sm-offset-4 col-sm-8">
 											<button class="btn btn-sm btn-primary" onclick="saveHubRadius()"><i class="fa-solid fa-save"></i> <?=gettext("Save")?></button>
 											<button class="btn btn-sm btn-default" onclick="clearHubRadius()" style="margin-left:4px;"><i class="fa-solid fa-eraser icon-embed-btn"></i> <?=gettext("Clear")?></button>
@@ -3048,6 +3049,7 @@ async function refreshHubRadius() {
 		setVal('radiusPort', r.result.RadiusPort_u32 || 1812);
 		setVal('radiusSecret', '');
 		setVal('radiusRetry', r.result.RadiusRetryInterval_u32 || 500);
+		setVal('radiusTimeout', r.result.RadiusRetryTimeout_u32 || 15000);
 	}
 }
 
@@ -3056,12 +3058,20 @@ async function saveHubRadius() {
 	var port   = intVal('radiusPort', 1812);
 	var secret = rawVal('radiusSecret');
 	var retry  = intVal('radiusRetry', 500);
+	var timeout = intVal('radiusTimeout', 15000);
+	if (!secret) {
+		// The secret field is never pre-filled: blank means keep the stored one.
+		var cur = await call('GetHubRadius', { HubName_str: currentHub });
+		if (cur.error || !cur.result) { showApiError('Error reading current RADIUS settings', cur); return; }
+		secret = cur.result.RadiusSecret_str || '';
+	}
 	var r = await call('SetHubRadius', {
 		HubName_str: currentHub,
 		RadiusServerName_str: server,
 		RadiusPort_u32: port,
-		RadiusServerSecret_str: secret,
-		RadiusRetryInterval_u32: retry
+		RadiusSecret_str: secret,
+		RadiusRetryInterval_u32: retry,
+		RadiusRetryTimeout_u32: timeout
 	});
 	if (r.error) { showApiError('Error saving RADIUS settings', r); return; }
 	alert('RADIUS settings saved.');
@@ -3073,8 +3083,9 @@ async function clearHubRadius() {
 		HubName_str: currentHub,
 		RadiusServerName_str: '',
 		RadiusPort_u32: 1812,
-		RadiusServerSecret_str: '',
-		RadiusRetryInterval_u32: 500
+		RadiusSecret_str: '',
+		RadiusRetryInterval_u32: 500,
+		RadiusRetryTimeout_u32: 15000
 	});
 	if (r.error) { alert('Error clearing RADIUS settings.'); return; }
 	setVal('radiusServer', '');
