@@ -1,11 +1,11 @@
 PORTNAME=	broom
-DISTVERSION=	1.0.12
+DISTVERSION=	1.0.13
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	tota@FreeBSD.org
 COMMENT=	Convert Statistical Analysis Objects into Tidy Data Frames
-WWW=		https://cran.r-project.org/web/packages/broom/
+WWW=		https://cran.r-project.org/package=broom
 
 LICENSE=	MIT
 

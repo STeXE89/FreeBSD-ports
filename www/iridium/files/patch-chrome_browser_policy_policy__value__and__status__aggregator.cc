@@ -1,8 +1,8 @@
---- chrome/browser/policy/policy_value_and_status_aggregator.cc.orig	2026-03-24 16:59:08 UTC
+--- chrome/browser/policy/policy_value_and_status_aggregator.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/policy/policy_value_and_status_aggregator.cc
-@@ -53,7 +53,7 @@
- #include "chrome/browser/policy/value_provider/extension_policies_value_provider.h"
- #endif  // BUILDFLAG(ENABLE_EXTENSIONS)
+@@ -62,7 +62,7 @@
+ #include "chrome/browser/policy/value_provider/web_app_managed_configuration_value_provider.h"
+ #endif  // !BUILDFLAG(IS_ANDROID)
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

@@ -1,6 +1,6 @@
---- src/ucs/sys/sys.c.orig	2026-02-05 12:41:56 UTC
+--- src/ucs/sys/sys.c.orig	2026-12-07 02:54:17 UTC
 +++ src/ucs/sys/sys.c
-@@ -23,16 +23,26 @@
+@@ -23,16 +23,29 @@
  #include <ucm/util/sys.h>
  
  #include <unistd.h>
@@ -13,6 +13,7 @@
  #include <sys/resource.h>
 +#include <netinet/in.h>
  #include <net/if.h>
++#include <pthread.h>
  #include <dirent.h>
  #include <sched.h>
  #include <ctype.h>
@@ -23,11 +24,13 @@
 +#include <net/if_types.h>
 +#include <sys/param.h>
 +#include <sys/cpuset.h>
++#include <sys/sysctl.h>
++#include <sys/user.h>
 +#endif
  #ifdef HAVE_SYS_THR_H
  #include <sys/thr.h>
  #endif
-@@ -94,7 +104,7 @@ const char *ucs_get_host_name()
+@@ -94,7 +107,7 @@ const char *ucs_get_host_name()
  
  const char *ucs_get_host_name()
  {
@@ -36,55 +39,7 @@
  
      if (*hostname == 0) {
          gethostname(hostname, sizeof(hostname));
-@@ -180,6 +190,41 @@ int ucs_netif_is_ipoib(const char *if_name)
- 
- int ucs_netif_is_ipoib(const char *if_name)
- {
-+#if defined(__FreeBSD__)
-+    struct ifaddrs *ifap = NULL, *ifa;
-+    int is_ipoib = 0;
-+
-+    if (getifaddrs(&ifap) != 0) {
-+        ucs_debug("getifaddrs() failed for %s: %m", if_name);
-+        return 0;
-+    }
-+
-+    for (ifa = ifap; ifa != NULL; ifa = ifa->ifa_next) {
-+        const struct sockaddr *sa = ifa->ifa_addr;
-+        const struct sockaddr_dl *sdl;
-+
-+        if ((ifa->ifa_name == NULL) || (sa == NULL)) {
-+            continue;
-+        }
-+        if (strcmp(ifa->ifa_name, if_name) != 0) {
-+            continue;
-+        }
-+        if (sa->sa_family != AF_LINK) {
-+            continue;
-+        }
-+
-+        sdl = (const struct sockaddr_dl *)sa;
-+#ifdef IFT_INFINIBAND
-+        if (sdl->sdl_type == IFT_INFINIBAND) {
-+            is_ipoib = 1;
-+            break;
-+        }
-+#endif
-+    }
-+
-+    freeifaddrs(ifap);
-+    return is_ipoib;
-+#else
-     struct ifreq ifr;
-     ucs_status_t status;
- 
-@@ -191,11 +236,56 @@ int ucs_netif_is_ipoib(const char *if_name)
-     }
- 
-     return ifr.ifr_hwaddr.sa_family == ARPHRD_INFINIBAND;
-+#endif
- }
- 
+@@ -209,6 +222,46 @@ static uint64_t ucs_get_mac_address()
  static uint64_t ucs_get_mac_address()
  {
      static uint64_t mac_address = 0;
@@ -118,10 +73,6 @@
 +        }
 +
 +        lladdr = (const unsigned char *)LLADDR(sdl);
-+        /*
-+         * Copy first 6 bytes (MAC). Keep same semantics as Linux code:
-+         * store into low bytes of uint64_t.
-+         */
 +        mac_address = 0;
 +        memcpy(&mac_address, lladdr, 6);
 +        break;
@@ -135,7 +86,7 @@
      struct ifreq ifr, *it, *end;
      struct ifconf ifc;
      char buf[1024];
-@@ -243,6 +333,7 @@ static uint64_t ucs_get_mac_address()
+@@ -256,6 +309,7 @@ static uint64_t ucs_get_mac_address()
      }
  
      return mac_address;
@@ -143,7 +94,80 @@
  }
  
  static uint64_t __sumup_host_name(unsigned prime_index)
-@@ -766,6 +857,10 @@ static void ucs_sysv_shmget_error_check_ENOSPC(size_t 
+@@ -708,6 +762,22 @@ size_t ucs_get_memfree_size()
+ {
+     ssize_t mem_free;
+ 
++#if defined(__FreeBSD__)
++    unsigned long v_free_count;
++    unsigned long pagesize;
++    size_t len;
++
++    len = sizeof(v_free_count);
++    if (sysctlbyname("vm.stats.vm.v_free_count", &v_free_count, &len,
++                     NULL, 0) == 0) {
++        len = sizeof(pagesize);
++        if (sysctlbyname("hw.pagesize", &pagesize, &len, NULL, 0) == 0) {
++            return v_free_count * pagesize;
++        }
++    }
++
++    return UCS_DEFAULT_MEM_FREE;
++#else
+     mem_free = ucs_get_meminfo_entry("MemFree", 1);
+     if (mem_free == -1) {
+         mem_free = UCS_DEFAULT_MEM_FREE;
+@@ -716,12 +786,16 @@ size_t ucs_get_memfree_size()
+     }
+ 
+     return mem_free;
++#endif
+ }
+ 
+ ssize_t ucs_get_huge_page_size()
+ {
+     static ssize_t huge_page_size = 0;
+ 
++#if defined(__FreeBSD__)
++    return -1;
++#else
+     /* Cache the huge page size value */
+     if (huge_page_size == 0) {
+         huge_page_size = ucs_get_meminfo_entry("Hugepagesize", 1);
+@@ -733,6 +807,7 @@ ssize_t ucs_get_huge_page_size()
+     }
+ 
+     return huge_page_size;
++#endif
+ }
+ 
+ static ssize_t ucs_get_huge_pages_count()
+@@ -786,6 +861,17 @@ size_t ucs_get_shmmax()
+ #define UCS_PROC_SYS_SHMMAX_FILE "/proc/sys/kernel/shmmax"
+ size_t ucs_get_shmmax()
+ {
++#if defined(__FreeBSD__)
++    unsigned long shmmax;
++    size_t len = sizeof(shmmax);
++
++    if (sysctlbyname("kern.ipc.shmmax", &shmmax, &len, NULL, 0) != 0) {
++        ucs_warn("failed to read kern.ipc.shmmax: %m");
++        return 0;
++    }
++
++    return (size_t)shmmax;
++#else
+     ucs_status_t status;
+     long size;
+ 
+@@ -796,12 +882,17 @@ size_t ucs_get_shmmax()
+     }
+ 
+     return size;
++#endif
+ }
+ 
+ static void ucs_sysv_shmget_error_check_ENOSPC(size_t alloc_size,
                                                 const struct shminfo *ipc_info,
                                                 char *buf, size_t max)
  {
@@ -154,7 +178,7 @@
      unsigned long new_used_ids;
      unsigned long new_shm_tot;
      struct shm_info shm_info;
-@@ -797,6 +892,7 @@ static void ucs_sysv_shmget_error_check_ENOSPC(size_t 
+@@ -833,6 +924,7 @@ static void ucs_sysv_shmget_error_check_ENOSPC(size_t 
                   " limit in /proc/sys/kernel/shmall (=%lu)",
                   new_shm_tot, ipc_info->shmall);
      }
@@ -162,7 +186,7 @@
  }
  
  ucs_status_t ucs_sys_get_proc_cap(uint32_t *effective)
-@@ -857,6 +953,14 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
+@@ -893,6 +985,14 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
                                           const char *alloc_name, int sys_errno,
                                           char *buf, size_t max)
  {
@@ -177,7 +201,7 @@
      struct shminfo ipc_info;
      char *p, *endp, *errp;
      int ret;
-@@ -894,6 +998,7 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
+@@ -930,6 +1030,7 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
      if (p == errp) {
          snprintf(p, endp - p, ", please check shared memory limits by 'ipcs -l'");
      }
@@ -185,7 +209,7 @@
  }
  
  ucs_status_t ucs_sysv_alloc(size_t *size, size_t max_size, void **address_p,
-@@ -1287,11 +1392,44 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1324,11 +1425,44 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
  {
      void *ptr;
  
@@ -231,7 +255,7 @@
                               MAP_PRIVATE|MAP_ANONYMOUS, -1, 0ul);
          if (ptr == MAP_FAILED) {
              ucs_log_fatal_error("mmap(NULL, %zu, READ|WRITE, PRIVATE|ANON) failed: %m",
-@@ -1300,7 +1438,7 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1337,7 +1471,7 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
          }
      } else {
          old_length = ucs_align_up_pow2(old_length, ucs_get_page_size());
@@ -240,7 +264,7 @@
                               MREMAP_MAYMOVE);
          if (ptr == MAP_FAILED) {
              ucs_log_fatal_error("mremap(%p, %zu, %zu, MAYMOVE) failed: %m",
-@@ -1310,6 +1448,13 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1347,6 +1481,13 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
      }
  
      return ptr;
@@ -254,7 +278,7 @@
  }
  
  void ucs_sys_free(void *ptr, size_t length)
-@@ -1317,11 +1462,19 @@ void ucs_sys_free(void *ptr, size_t length)
+@@ -1354,11 +1495,19 @@ void ucs_sys_free(void *ptr, size_t length)
      int ret;
  
      if (ptr != NULL) {
@@ -275,7 +299,7 @@
      }
  }
  
-@@ -1391,12 +1544,32 @@ ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuse
+@@ -1428,12 +1577,32 @@ ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuse
  
  ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuset_t *cpuset)
  {
@@ -308,3 +332,111 @@
  }
  
  void ucs_sys_cpuset_copy(ucs_cpu_set_t *dst, const ucs_sys_cpuset_t *src)
+@@ -1503,6 +1672,10 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+ 
+     static ucs_init_once_t init_once = UCS_INIT_ONCE_INITIALIZER;
+     static ucs_status_t status       = UCS_ERR_IO_ERROR;
++#if defined(__FreeBSD__)
++    struct timeval boottime;
++    size_t len;
++#else
+     char bootid_str[256];
+     ssize_t size;
+     uint32_t v1;
+@@ -1512,8 +1685,17 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+     uint8_t v5[6];
+     int res;
+     int i;
++#endif
+ 
+     UCS_INIT_ONCE(&init_once) {
++#if defined(__FreeBSD__)
++        len = sizeof(boottime);
++        if (sysctlbyname("kern.boottime", &boottime, &len, NULL, 0) == 0) {
++            boot_id.high = (uint64_t)boottime.tv_sec;
++            boot_id.low  = (uint64_t)boottime.tv_usec;
++            status       = UCS_OK;
++        }
++#else
+         size = ucs_read_file_str(bootid_str, sizeof(bootid_str), 1,
+                                  "%s", UCS_PROCESS_BOOTID_FILE);
+         if (size <= 0) {
+@@ -1533,6 +1715,7 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+                 boot_id.high |= (uint64_t)v5[i] << (16 + (i * 8));
+             }
+         }
++#endif
+     }
+ 
+     if (status == UCS_OK) {
+@@ -1610,7 +1793,8 @@ ucs_status_t ucs_pthread_create(pthread_t *thread_id_p
+ 
+     ret = pthread_create(&thread_id, NULL, start_routine, arg);
+     if (ret != 0) {
+-        ucs_error("pthread_create() failed: %m");
++        ucs_error("pthread_create(start_routine=%p arg=%p) failed: %s (%d)",
++                  start_routine, arg, strerror(ret), ret);
+         return UCS_ERR_IO_ERROR;
+     }
+ 
+@@ -1639,6 +1823,52 @@ unsigned long ucs_sys_get_proc_create_time(pid_t pid)
+ 
+ unsigned long ucs_sys_get_proc_create_time(pid_t pid)
+ {
++#if defined(__FreeBSD__)
++    struct kinfo_proc kp;
++    struct timeval boottime;
++    uint64_t proc_usec, boot_usec, start_usec;
++    size_t len;
++    int mib[4];
++
++    /*
++     * FreeBSD exposes process creation time through struct kinfo_proc.
++     * Preserve the API semantics of returning time since system boot.
++     */
++    mib[0] = CTL_KERN;
++    mib[1] = KERN_PROC;
++    mib[2] = KERN_PROC_PID;
++    mib[3] = pid;
++
++    memset(&kp, 0, sizeof(kp));
++    len = sizeof(kp);
++
++    if (sysctl(mib, 4, &kp, &len, NULL, 0) < 0) {
++        ucs_debug("failed to get information for pid %d: %m", pid);
++        return 0ul;
++    }
++
++    if ((len == 0) || (kp.ki_pid != pid)) {
++        return 0ul;
++    }
++
++    len = sizeof(boottime);
++    if (sysctlbyname("kern.boottime", &boottime, &len, NULL, 0) < 0) {
++        ucs_debug("failed to get system boot time: %m");
++        return 0ul;
++    }
++
++    proc_usec = ((uint64_t)kp.ki_start.tv_sec * UCS_MBYTE) +
++                kp.ki_start.tv_usec;
++    boot_usec = ((uint64_t)boottime.tv_sec * UCS_MBYTE) +
++                boottime.tv_usec;
++
++    if (proc_usec <= boot_usec) {
++        return 0ul;
++    }
++
++    start_usec = proc_usec - boot_usec;
++    return (unsigned long)start_usec;
++#else
+     char stat[1024];
+     char *start_str;
+     ssize_t size;
+@@ -1667,6 +1897,7 @@ err:
+     ucs_debug("failed to scan "UCS_PROCCESS_STAT_FMT, pid);
+ err:
+     return 0ul;
++#endif
+ }
+ 
+ ucs_status_t ucs_sys_get_effective_memlock_rlimit(size_t *rlimit_value)

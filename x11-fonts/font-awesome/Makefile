@@ -1,5 +1,5 @@
 PORTNAME=	font-awesome
-DISTVERSION=	7.0.1
+DISTVERSION=	7.2.0
 CATEGORIES=	x11-fonts
 MASTER_SITES=	https://use.fontawesome.com/releases/v${DISTVERSION}/ \
 		https://github.com/FortAwesome/Font-Awesome/releases/download/${DISTVERSION}/
@@ -13,7 +13,10 @@ WWW=		https://fontawesome.com/ \
 LICENSE=	OFL11
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		fonts zip
+USES=		cpe fonts zip
+
+CPE_VENDOR=	fontawesome
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 NO_ARCH=	yes
 NO_BUILD=	yes

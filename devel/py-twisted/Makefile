@@ -1,5 +1,6 @@
 PORTNAME=	twisted
 PORTVERSION=	25.5.0
+PORTREVISION=	1
 CATEGORIES=	devel net python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -29,8 +30,6 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cython-test-exception-raiser>=1.0.2<2:devel
 
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517
-
-CPE_VENDOR=	twistedmatrix
 
 NO_ARCH=	yes
 

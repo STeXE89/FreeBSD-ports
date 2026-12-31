@@ -1,8 +1,9 @@
 PORTNAME=	video-trimmer
-DISTVERSIONPREFIX=	v
-DISTVERSION=	25.03
-PORTREVISION=	6
+DISTVERSION=	26.03.1
+PORTREVISION=	3
 CATEGORIES=	multimedia gnome
+MASTER_SITES=	https://gitlab.gnome.org/-/project/11135/uploads/57ef53cf5544c3a06562aaccc7ee19c6/
+DISTFILES+=	${DISTNAME}${EXTRACT_SUFX}
 DIST_SUBDIR=	gnome
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -17,10 +18,7 @@ LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg
 
 USES=		cargo desktop-file-utils gettext-tools gnome gstreamer meson \
-		pkgconfig
-USE_GITLAB=	yes
-GL_SITE=	https://gitlab.gnome.org
-GL_ACCOUNT=	YaLTeR
+		pkgconfig tar:xz
 USE_GNOME=	gtk40 libadwaita pango
 GLIB_SCHEMAS=	org.gnome.gitlab.YaLTeR.VideoTrimmer.gschema.xml
 USE_GSTREAMER=	good libav

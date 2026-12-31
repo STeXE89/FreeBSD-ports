@@ -1,6 +1,6 @@
---- components/paint_preview/browser/paint_preview_client.cc.orig	2026-02-16 10:45:29 UTC
+--- components/paint_preview/browser/paint_preview_client.cc.orig	2026-11-17 21:17:00 UTC
 +++ components/paint_preview/browser/paint_preview_client.cc
-@@ -463,8 +463,8 @@ void PaintPreviewClient::CapturePaintPreview(
+@@ -465,8 +465,8 @@ void PaintPreviewClient::CapturePaintPreview(
    metadata->set_version(kPaintPreviewVersion);
    auto* chromeVersion = metadata->mutable_chrome_version();
    const auto& current_chrome_version = version_info::GetVersion();

@@ -1,4 +1,4 @@
---- crates/project/src/debugger/session.rs.orig	2026-01-29 22:37:26 UTC
+--- crates/project/src/debugger/session.rs.orig	2026-12-16 15:10:32 UTC
 +++ crates/project/src/debugger/session.rs
 @@ -495,6 +495,8 @@ impl RunningMode {
                      }

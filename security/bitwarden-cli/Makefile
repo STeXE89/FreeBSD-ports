@@ -1,6 +1,6 @@
 PORTNAME=	bitwarden-cli
 DISTVERSIONPREFIX=	cli-v
-DISTVERSION=	2026.2.0
+DISTVERSION=	2026.11.2
 PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://nodejs.org/dist/v${PKG_NODE_VER}/:node
@@ -17,7 +17,7 @@ LICENSE_FILE_BITWARDEN=	${WRKSRC}/LICENSE_BITWARDEN.txt
 LICENSE_FILE_GPLv3=	${WRKSRC}/LICENSE_GPL.txt
 LICENSE_PERMS_BITWARDEN=none
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 
 LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 		libzstd.so:archivers/zstd \
@@ -31,8 +31,8 @@ LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 RUN_DEPENDS=	xdg-open:devel/xdg-utils \
 		ca_root_nss>0:security/ca_root_nss
 
-USES=		electron:env gmake localbase:ldflags nodejs:22,build \
-		pkgconfig python:build sqlite ssl
+USES=		gmake localbase:ldflags nodejs:22,build npm:npm pkgconfig \
+		python:build sqlite ssl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	bitwarden
@@ -53,7 +53,6 @@ PORTDOCS=	CONTRIBUTING.md README.md SECURITY.md
 
 OPTIONS_DEFINE=	DOCS
 
-USE_ELECTRON=	npm:npm prefetch extract
 PKG_NODE_VER=	22.15.1
 PKG_FETCH_VER=	3.5
 PKG_NODE_CONFIGURE_ARGS=--openssl-use-def-ca-store \
@@ -69,7 +68,15 @@ PKG_NODE_CONFIGURE_ARGS=--openssl-use-def-ca-store \
 			--shared-zlib \
 			--shared-zstd \
 			--with-intl=system-icu
-NODE_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/:S/i386/ia32/}
+NODE_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/:S/i386/ia32/:S/powerpc64le/ppc64/}
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+# pin npm platform gate to x64 so the prefetched node-modules archive
+# matches the distinfo checksum generated on amd64
+NPM_FETCH_FLAGS+=	--cpu x64
+.endif
 
 post-patch:
 	# apply FreeBSD patches for node
@@ -96,14 +103,14 @@ pre-build:
 			npm_config_runtime=node \
 			npm_config_target=${PKG_NODE_VER} \
 			npm_config_nodedir=${WRKDIR}/node-v${PKG_NODE_VER} \
-			node-gyp rebuild; \
+			npm exec node-gyp rebuild; \
 	done
 
 do-build:
 	cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		npm run build:bit:prod
 	cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} \
-		npx pkg . --targets node${NODEJS_VERSION}-freebsd-${NODE_ARCH} --output ./dist/bw
+		npm exec -- pkg . --targets node${NODEJS_VERSION}-freebsd-${NODE_ARCH} --output ./dist/bw
 	cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		./dist/bw completion --shell zsh > _bw
 

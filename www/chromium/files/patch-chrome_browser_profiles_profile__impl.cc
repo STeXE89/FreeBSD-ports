@@ -1,6 +1,15 @@
---- chrome/browser/profiles/profile_impl.cc.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/profiles/profile_impl.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/profiles/profile_impl.cc
-@@ -266,6 +266,10 @@
+@@ -274,7 +274,7 @@
+ #include "chrome/browser/safe_browsing/safe_browsing_service.h"
+ #endif
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_BSD)
+ #include "chrome/browser/gapis/gapis_service_factory.h"
+ #include "components/gapis/gapis_service.h"
+ #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
+@@ -283,6 +283,10 @@
  #include "chrome/browser/themes/theme_service_factory.h"
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -11,16 +20,34 @@
  using bookmarks::BookmarkModel;
  using content::BrowserThread;
  using content::DownloadManagerDelegate;
-@@ -603,7 +607,7 @@ void ProfileImpl::LoadPrefsForNormalStartup(bool async
+@@ -672,7 +676,7 @@ void ProfileImpl::LoadPrefsForNormalStartup(bool async
    policy_provider = GetUserCloudPolicyManagerAsh();
  #else  // !BUILDFLAG(IS_CHROMEOS)
    {
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-     ProfileManager* profile_manager = g_browser_process->profile_manager();
-     ProfileAttributesEntry* entry =
-         profile_manager->GetProfileAttributesStorage()
-@@ -874,7 +878,17 @@ void ProfileImpl::DoFinalInit(CreateMode create_mode) 
+     if (GetTestingCloudPolicyManagerFactory()) {
+       auto result = GetTestingCloudPolicyManagerFactory().Run(this);
+       if (std::holds_alternative<
+@@ -691,7 +695,7 @@ void ProfileImpl::LoadPrefsForNormalStartup(bool async
+ #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+ 
+     if (!cloud_policy_manager) {
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+       ProfileAttributesEntry* entry = nullptr;
+       if (g_browser_process->profile_manager()) {
+         entry = g_browser_process->profile_manager()
+@@ -884,7 +888,7 @@ void ProfileImpl::DoFinalInit(CreateMode create_mode) 
+   }
+ #endif
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_BSD)
+   // Bootstrap and initialize the Gapis service.
+   if (gapis::GapisService* gapis_service =
+           GapisServiceFactory::GetForProfile(this)) {
+@@ -986,7 +990,17 @@ void ProfileImpl::DoFinalInit(CreateMode create_mode) 
  }
  
  base::FilePath ProfileImpl::last_selected_directory() {

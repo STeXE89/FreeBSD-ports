@@ -11,7 +11,10 @@
 #
 
 PORTNAME?=	webengine
-DISTVERSION=	${QT6_VERSION}
+DISTVERSION=	${QT6_WEBENGINE_VERSION}
+# Uncomment and bump when shipping a mid-cycle Chromium security rollup tarball.
+# Comment out when bumping QT6_WEBENGINE_VERSION in Mk/Uses/qt.mk.
+#SECURITY_ROLLUP_REV=	1
 # This is the parent port of print/qt6-pdf. Please always keep 'PORTREVISION?='
 # and reset the value to '0' only after increasing QT6_VERSION in Mk/Uses/qt.mk.
 PORTREVISION?=	0
@@ -22,9 +25,11 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT?=	Qt 6 library to render web content
 
 # 32-bit platforms are not supported by upstream, but we're limping them along.
-ONLY_FOR_ARCHS=	aarch64 amd64 armv7 i386
+ONLY_FOR_ARCHS=	aarch64 amd64 armv7 i386 powerpc64le
 
-BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers
+BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers \
+		${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclonedx-python-lib@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}spdx-tools>=0.8.3:misc/py-spdx-tools@${PY_FLAVOR}
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libnss3.so:security/nss \
 		libopenjp2.so:graphics/openjpeg \
@@ -40,8 +45,7 @@ USE_XORG=	x11 xcb xcomposite xcursor xdamage xext xfixes xi xkbfile \
 
 CONFIGURE_ENV=	NODEJS_EXECUTABLE="${LOCALBASE}/bin/node"
 
-CMAKE_ON=	QT_FEATURE_webengine_system_ffmpeg \
-		QT_FEATURE_webengine_proprietary_codecs
+CMAKE_ARGS=	-DQWELibClang_LLVM_BIN_PATH="${LOCALBASE}/bin"
 
 .if defined(BUILD_QTPDF)
 CMAKE_ON+=	QT_FEATURE_qtpdf_build
@@ -72,15 +76,19 @@ LIB_DEPENDS+=	libabsl_base.so:devel/abseil \
 		libvpx.so:multimedia/libvpx \
 		libwebp.so:graphics/webp
 
-USES+=		bison gnome gperf jpeg minizip xorg
+USES+=		bison gnome gperf jpeg minizip nodejs:build,lts xorg
 USE_GL+=	gbm
 USE_QT+=	positioning quick3d:build webchannel
 USE_GNOME+=	glib20 libxml2 libxslt
 USE_XORG+=	x11 xcb xcomposite xcursor xdamage xext xfixes xi xkbfile \
 		xrandr xrender xscrnsaver xshmfence xtst
 
-CMAKE_ON+=	QT_FEATURE_qtwebengine_build
-CMAKE_OFF+=	QT_FEATURE_qtpdf_build
+CMAKE_ON+=	QT_FEATURE_qtwebengine_build \
+		QT_FEATURE_webengine_extensions \
+		QT_FEATURE_webengine_proprietary_codecs \
+		QT_FEATURE_webengine_system_ffmpeg
+CMAKE_OFF+=	QT_FEATURE_qtpdf_build \
+		QT_FEATURE_webengine_precompiled_headers
 
 CXXFLAGS+=	-I${LOCALBASE}/include/libepoll-shim
 
@@ -108,10 +116,10 @@ MAKE_ENV+=	CC="${CC}" CXX="${CXX}"			\
 # real number of make jobs via MAKE_JOBS_NUMBER to ninja(1) to CONFIGURE_ENV.
 DO_MAKE_BUILD=	${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} -j1 ${MAKE_ARGS:N${DESTDIRNAME}=*}
 
-BINARY_ALIAS=	python3=${PYTHON_CMD}
+BINARY_ALIAS=	git=false python3=${PYTHON_CMD}
 
 .if !defined(BUILD_QTPDF)
-OPTIONS_DEFINE=		DRIVER PIPEWIRE
+OPTIONS_DEFINE=		DRIVER PIPEWIRE RUST
 OPTIONS_DEFAULT=	ALSA DRIVER PIPEWIRE
 OPTIONS_SINGLE=		AUDIO
 OPTIONS_SINGLE_AUDIO=	ALSA PULSEAUDIO SNDIO
@@ -138,6 +146,13 @@ PULSEAUDIO_LIB_DEPENDS=	libpulse.so:audio/pulseaudio
 PULSEAUDIO_CMAKE_ON=	-DQT_FEATURE_webengine_system_pulseaudio:BOOL=ON
 PULSEAUDIO_CMAKE_OFF=	-DQT_FEATURE_webengine_system_pulseaudio:BOOL=OFF
 
+RUST_DESC=		Build with Rust (experimental)
+RUST_BROKEN=		doesn't link
+RUST_BUILD_DEPENDS=	bindgen:devel/rust-bindgen-cli \
+			rustc:lang/rust
+RUST_USES=		llvm:lib,noexport
+RUST_CMAKE_BOOL=	QT_FEATURE_webengine_rust_build
+
 SNDIO_LIB_DEPENDS=	libsndio.so:audio/sndio
 SNDIO_CMAKE_ON=		-DQT_FEATURE_webengine_system_sndio:BOOL=ON
 SNDIO_CMAKE_OFF=	-DQT_FEATURE_webengine_system_sndio:BOOL=OFF
@@ -145,15 +160,17 @@ SNDIO_CMAKE_OFF=	-DQT_FEATURE_webengine_system_sndio:BOOL=OFF
 
 .include <bsd.port.options.mk>
 
-.if !defined(BUILD_QTPDF)
-.  if ${ARCH:Mi386}
-USES+=		nodejs:build,20
-.  else
-USES+=		nodejs:build,lts
-.  endif
-.endif
-
 post-extract:
+.if defined(SECURITY_ROLLUP_REV)
+	@${TAR} -xUf ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE} \
+		-C ${WRKSRC}/src/3rdparty
+	@if [ -f ${WRKSRC}/src/3rdparty/.security-rollup-deleted ]; then \
+		while IFS= read -r f; do \
+			${RM} -f "${WRKSRC}/src/3rdparty/$${f}"; \
+		done < ${WRKSRC}/src/3rdparty/.security-rollup-deleted; \
+		${RM} -f ${WRKSRC}/src/3rdparty/.security-rollup-deleted; \
+	fi
+.endif
 	@${MKDIR} ${WRKSRC}/src/3rdparty/chromium/media/audio/sndio \
 		${WRKSRC}/src/3rdparty/chromium/sandbox/policy/freebsd \
 		${WRKSRC}/src/3rdparty/chromium/sandbox/policy/openbsd
@@ -165,6 +182,13 @@ post-patch:
 	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|' \
 		${WRKSRC}/src/3rdparty/chromium/third_party/pdfium/core/fxge/linux/fx_linux_impl.cpp \
 		${WRKSRC}/src/3rdparty/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc
+.if defined(LLVM_VERSION)
+	@${REINPLACE_CMD} -e 's|%%LLVM_VERSION%%|${LLVM_VERSION}' \
+		${WRKSRC}/cmake/FindQWELibClang.cmake
+.else
+	@${REINPLACE_CMD} -e 's|%%LLVM_VERSION%%||' \
+		${WRKSRC}/cmake/FindQWELibClang.cmake
+.endif
 
 pre-configure:
 # We used to remove bundled libraries to be sure that webengine uses
@@ -191,6 +215,134 @@ post-install:
 post-install-DRIVER-on:
 	${STRIP_CMD} ${STAGEDIR}${QT_TOOLDIR}/webenginedriver
 
+.endif
+
+# Create a mid-cycle security rollup for the Chromium sources and generate a VuXML entry.
+# To run faster, apply for an NVD API key: https://nvd.nist.gov/developers/request-an-api-key
+# and call target with NVD_API_KEY=<your_api_key> or set NVD_API_KEY=<your_api_key> in
+# /etc/make.conf or set it in your environment.
+FREEFALL_HOST?=		freefall.freebsd.org
+FREEFALL_DISTDIR=	/home/kde/public_distfiles/KDE/Qt/qtwebengine/${QT6_WEBENGINE_VERSION}
+
+qtwebengine-create-security-rollup:
+	@if [ -z "${SECURITY_ROLLUP_REV}" ]; then \
+	    ${ECHO_CMD} "ERROR: Set SECURITY_ROLLUP_REV in Makefile or on the command line (e.g. SECURITY_ROLLUP_REV=1)."; \
+	    exit 1; \
+	fi
+	@${ECHO_CMD} "===> Creating mid-cycle security rollup tarball..."
+	@if ! command -v git >/dev/null 2>&1; then \
+	    ${ECHO_CMD} "ERROR: 'git' is not installed or not in PATH. Please install devel/git."; \
+	    exit 1; \
+	fi; \
+	${ECHO_CMD} "====> Determining base qtwebengine-chromium submodule hash from qtwebengine tag v${DISTVERSION}..."; \
+	tmp_repo=$$(${MKTEMP} -d -t qtwebengine_repo); \
+	cd "$${tmp_repo}" && git init --quiet && \
+	if ! git fetch --depth 1 --quiet https://code.qt.io/qt/qtwebengine.git "refs/tags/v${DISTVERSION}:refs/tags/v${DISTVERSION}" 2>/dev/null; then \
+	    ${ECHO_CMD} "====> code.qt.io failed. Falling back to GitHub for tag fetch..."; \
+	    if ! git fetch --depth 1 --quiet https://github.com/qt/qtwebengine.git "refs/tags/v${DISTVERSION}:refs/tags/v${DISTVERSION}" 2>/dev/null; then \
+	        ${ECHO_CMD} "ERROR: Could not fetch tag v${DISTVERSION} from code.qt.io or GitHub."; \
+	        cd - >/dev/null; ${RM} -rf "$${tmp_repo}"; exit 1; \
+	    fi; \
+	fi; \
+	base_hash=$$(git ls-tree refs/tags/v${DISTVERSION} src/3rdparty | ${AWK} '{print $$3}'); \
+	cd - >/dev/null; \
+	${RM} -rf "$${tmp_repo}"; \
+	if [ -z "$${base_hash}" ]; then \
+	    ${ECHO_CMD} "ERROR: Could not determine base qtwebengine-chromium submodule hash from qtwebengine tag v${DISTVERSION}."; \
+	    exit 1; \
+	fi; \
+	${ECHO_CMD} "====> Using qtwebengine-chromium base hash: $${base_hash}"; \
+	chromium_branch="${DISTVERSION:R:E}-based"; \
+	${ECHO_CMD} "====> Using qtwebengine-chromium branch: $${chromium_branch}"; \
+	${ECHO_CMD} "====> Fetching $${base_hash} and $${chromium_branch} from qtwebengine-chromium..."; \
+	tmp_chromium=$$(${MKTEMP} -d -t qtwebengine_chromium); \
+	stage_dir=$$(${MKTEMP} -d -t qtwebengine_rollup_stage); \
+	changed_list=$$(${MKTEMP} -t qt_sec_changed); \
+	deleted_list=$$(${MKTEMP} -t qt_sec_deleted); \
+	cleanup() { ${RM} -rf "$${tmp_chromium}" "$${stage_dir}" "$${changed_list}" "$${deleted_list}"; }; \
+	cd "$${tmp_chromium}" && git init --quiet && \
+	fetch_ok=0; \
+	for repo_url in https://code.qt.io/qt/qtwebengine-chromium.git https://github.com/qt/qtwebengine-chromium.git; do \
+	    if git fetch --depth 1 --quiet "$${repo_url}" "$${base_hash}" 2>/dev/null && \
+	       git fetch --depth 1 --quiet "$${repo_url}" "refs/heads/$${chromium_branch}" 2>/dev/null; then \
+	        fetch_ok=1; \
+	        break; \
+	    fi; \
+	    ${ECHO_CMD} "====> Fetch from $${repo_url} failed, trying fallback..."; \
+	done; \
+	if [ "$${fetch_ok}" -ne 1 ]; then \
+	    ${ECHO_CMD} "ERROR: Could not fetch $${base_hash} and $${chromium_branch} from code.qt.io or GitHub."; \
+	    cd - >/dev/null; cleanup; exit 1; \
+	fi; \
+	${ECHO_CMD} "====> Collecting changed, added, and deleted files..."; \
+	git -c core.quotePath=false diff --name-status --no-renames "$${base_hash}" FETCH_HEAD | \
+	${AWK} -F '\t' -v chg="$${changed_list}" -v del="$${deleted_list}" ' \
+	    $$2 ~ /\.(bat|cmd|gitignore|ps1|vcxproj|sln|sln\.tmpl)$$/ { next } \
+	    $$1 == "D" { print $$2 > del; next } \
+	    { print $$2 > chg } \
+	'; \
+	if [ ! -s "$${changed_list}" ] && [ ! -s "$${deleted_list}" ]; then \
+	    ${ECHO_CMD} "===> No changes found between $${base_hash} and $${chromium_branch}."; \
+	    cd - >/dev/null; cleanup; exit 0; \
+	fi; \
+	git read-tree FETCH_HEAD && \
+	if [ -s "$${changed_list}" ]; then \
+	    git checkout-index --prefix="$${stage_dir}/" --stdin < "$${changed_list}"; \
+	fi && \
+	if [ -s "$${deleted_list}" ]; then \
+	    ${CP} "$${deleted_list}" "$${stage_dir}/.security-rollup-deleted"; \
+	fi; \
+	cd - >/dev/null; \
+	${MKDIR} "${DISTDIR}/${DIST_SUBDIR}" && \
+	${TAR} -cJf "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" \
+	    --uid 0 --gid 0 -C "$${stage_dir}" .; \
+	cleanup; \
+	${ECHO_CMD} "===> Created ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}"; \
+	if [ -f "${FILESDIR}/generate-vuxml-entry.py" ]; then \
+	    current_year=$$(date +%Y); \
+	    vuxml_file="${.CURDIR:H:H}/security/vuxml/vuln/$${current_year}.xml"; \
+	    ${ECHO_CMD} "===> Generating VuXML entry in $${vuxml_file}..."; \
+	    tmp_vuxml=$$(${MKTEMP} -t qt_vuxml); \
+	    ${SETENV} NVD_API_KEY=${NVD_API_KEY} ${PYTHON_CMD} ${FILESDIR}/generate-vuxml-entry.py -f "$${vuxml_file}" "$${base_hash}" "$${chromium_branch}" "${PKGVERSION}" > "$${tmp_vuxml}"; \
+	    if [ -s "$${tmp_vuxml}" ]; then \
+	        if [ -f "$${vuxml_file}" ]; then \
+	            ${ECHO_CMD} "====> Prepending entry to $${vuxml_file}..."; \
+	            ${CAT} "$${tmp_vuxml}" "$${vuxml_file}" > "$${vuxml_file}.new"; \
+	            ${MV} "$${vuxml_file}.new" "$${vuxml_file}"; \
+	        else \
+	            ${ECHO_CMD} "====> Warning: $${vuxml_file} not found. Saving to ${.CURDIR}/vuxml_entry.xml instead. Maybe it's the new year and security/vuxml needs to be updated?"; \
+	            ${MV} "$${tmp_vuxml}" ${.CURDIR}/vuxml_entry.xml; \
+	        fi; \
+	    else \
+	        ${RM} -f "$${tmp_vuxml}"; \
+	    fi; \
+	else \
+	    ${ECHO_CMD} "====> Warning: ${FILESDIR}/generate-vuxml-entry.py not found. Skipping VuXML generation."; \
+	fi
+
+# Upload the generated security rollup tarball to freefall.
+# Usage: make qtwebengine-upload-security-rollup [FREEFALL_USER=yourlogin]
+qtwebengine-upload-security-rollup:
+	@if [ -z "${SECURITY_ROLLUP_REV}" ]; then \
+	    ${ECHO_CMD} "ERROR: Set SECURITY_ROLLUP_REV in Makefile or on the command line (e.g. SECURITY_ROLLUP_REV=1)."; \
+	    exit 1; \
+	fi
+	@if [ ! -f "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" ]; then \
+	    ${ECHO_CMD} "ERROR: ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE} not found. Run 'make qtwebengine-create-security-rollup' first."; \
+	    exit 1; \
+	fi
+	@${ECHO_CMD} "===> Uploading ${SECURITY_ROLLUP_DISTFILE} to ${FREEFALL_HOST}:${FREEFALL_DISTDIR}/..."
+	@remote="${FREEFALL_HOST}"; \
+	ssh "$${remote}" "mkdir -p '${FREEFALL_DISTDIR}'" && \
+	scp "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" \
+	    "$${remote}:${FREEFALL_DISTDIR}/${SECURITY_ROLLUP_DISTFILE}" && \
+	ssh "$${remote}" "chmod 664 '${FREEFALL_DISTDIR}/${SECURITY_ROLLUP_DISTFILE}'" && \
+	${ECHO_CMD} "===> Upload complete. Run 'make makesum' to update distinfo."
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == print/qt6-pdf || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == www/qt6-webengine
+USES+=		cpe
+CPE_PRODUCT=	qt
 .endif
 
 .include <bsd.port.mk>

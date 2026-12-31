@@ -1,7 +1,6 @@
 PORTNAME=	redis_exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.81.0
-PORTREVISION=	1
+DISTVERSION=	1.100.0
 CATEGORIES=	databases
 
 MAINTAINER=	arcade@b1t.name
@@ -12,15 +11,17 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
+USE_RC_SUBR=	${PORTNAME}
 
-USE_RC_SUBR=	redis_exporter
+GO_MODULE=	github.com/oliver006/${PORTNAME}
+GO_BUILDFLAGS=	-v -ldflags "${GO_LD_FLAGS:S|^|-X main.Build|}"
+DATETIMENOW=	%FT%T%z
+GO_LD_FLAGS=	Version=${DISTVERSION} \
+		Date=${DATETIMENOW:gmtime} \
+		CommitSha=15d287e
 
-GO_MODULE=	github.com/oliver006/redis_exporter
-GO_BUILDFLAGS=	-v -ldflags "${LD_FLAG_STRING}"
+TESTING_UNSAFE=	yes
 
-PLIST_FILES=	bin/redis_exporter
-
-LD_FLAG_X_PREFIX=	-X main
-LD_FLAG_STRING=		${LD_FLAG_X_PREFIX}.BuildVersion=${DISTVERSION}
+PLIST_FILES=	bin/${PORTNAME}
 
 .include <bsd.port.mk>

@@ -1,5 +1,6 @@
 PORTNAME=	trilogy
-PORTVERSION=	2.10.0
+PORTVERSION=	2.13.3
+PORTREVISION=	1
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
@@ -12,6 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-bigdecimal>=0:math/rubygem-bigdecimal
 
-USES=		gem ssl
+USES=		cpe gem ssl
+
+CPE_VENDOR=	trilogy_project
 
 .include <bsd.port.mk>

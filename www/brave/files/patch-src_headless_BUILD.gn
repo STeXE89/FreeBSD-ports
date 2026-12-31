@@ -1,0 +1,11 @@
+--- src/headless/BUILD.gn.orig	2026-11-24 12:50:30 UTC
++++ src/headless/BUILD.gn
+@@ -808,7 +808,7 @@ component("headless_shell_lib") {
+     "//v8",
+   ]
+ 
+-  if (!is_fuchsia) {
++  if (!is_fuchsia && !is_bsd) {
+     deps += [ "//components/crash/core/app" ]
+   }
+ 

@@ -1,0 +1,6 @@
+clout is a small Unix utility that colorizes the standard output and
+standard error streams of a command independently.
+
+It executes a command, captures its standard output and standard error
+through separate pipes, and writes each stream using a configurable ANSI
+color.  By default, stdout is green and stderr is red.

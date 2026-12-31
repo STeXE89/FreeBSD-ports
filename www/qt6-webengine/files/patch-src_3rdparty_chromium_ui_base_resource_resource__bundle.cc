@@ -1,6 +1,6 @@
---- src/3rdparty/chromium/ui/base/resource/resource_bundle.cc.orig	2025-08-15 18:30:00 UTC
+--- src/3rdparty/chromium/ui/base/resource/resource_bundle.cc.orig	2026-10-21 00:29:58 UTC
 +++ src/3rdparty/chromium/ui/base/resource/resource_bundle.cc
-@@ -924,7 +924,7 @@ ResourceScaleFactor ResourceBundle::GetMaxResourceScal
+@@ -1005,7 +1005,7 @@ ResourceScaleFactor ResourceBundle::GetMaxResourceScal
  }
  
  ResourceScaleFactor ResourceBundle::GetMaxResourceScaleFactor() const {

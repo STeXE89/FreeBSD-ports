@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc
-@@ -115,17 +115,17 @@
+@@ -118,17 +118,17 @@
  #endif
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -21,7 +21,7 @@
  #include "chrome/browser/ui/webui/whats_new/whats_new_ui.h"
  #endif
  
-@@ -274,7 +274,7 @@ void ChromeWebUIControllerFactory::GetFaviconForURL(
+@@ -269,7 +269,7 @@ void ChromeWebUIControllerFactory::GetFaviconForURL(
      const std::vector<int>& desired_sizes_in_pixel,
      favicon_base::FaviconResultsCallback callback) const {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -30,7 +30,7 @@
    if (page_url.SchemeIs(webapps::kIsolatedAppScheme)) {
      ReadIsolatedWebAppFaviconsFromDisk(profile, page_url, std::move(callback));
      return;
-@@ -414,7 +414,7 @@ base::RefCountedMemory* ChromeWebUIControllerFactory::
+@@ -446,7 +446,7 @@ ChromeWebUIControllerFactory::GetFaviconResourceBytes(
      return NewTabPageUI::GetFaviconResourceBytes(scale_factor);
    }
  
@@ -39,7 +39,7 @@
    if (page_url.host() == chrome::kChromeUIWhatsNewHost) {
      return WhatsNewUI::GetFaviconResourceBytes(scale_factor);
    }
-@@ -453,7 +453,7 @@ base::RefCountedMemory* ChromeWebUIControllerFactory::
+@@ -466,7 +466,7 @@ ChromeWebUIControllerFactory::GetFaviconResourceBytes(
    }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

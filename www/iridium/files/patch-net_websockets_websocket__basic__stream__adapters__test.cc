@@ -1,6 +1,6 @@
---- net/websockets/websocket_basic_stream_adapters_test.cc.orig	2026-03-24 16:59:08 UTC
+--- net/websockets/websocket_basic_stream_adapters_test.cc.orig	2026-11-17 21:17:00 UTC
 +++ net/websockets/websocket_basic_stream_adapters_test.cc
-@@ -1106,10 +1106,10 @@ TEST_F(WebSocketSpdyStreamAdapterTest,
+@@ -1158,10 +1158,10 @@ TEST_F(WebSocketSpdyStreamAdapterTest,
         OnCloseOkShouldBeTranslatedToConnectionClose) {
    spdy::SpdySerializedFrame response_headers(
        spdy_util_.ConstructSpdyResponseHeaders(1, ResponseHeaders(), false));

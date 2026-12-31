@@ -1,11 +1,11 @@
---- chrome/browser/ui/startup/bad_flags_prompt.cc.orig	2025-12-05 10:12:50 UTC
+--- chrome/browser/ui/startup/bad_flags_prompt.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/startup/bad_flags_prompt.cc
-@@ -111,7 +111,7 @@ const char* const kBadFlags[] = {
-     extensions::switches::kExtensionsOnExtensionURLs,
+@@ -129,7 +129,7 @@ const char* const kBadFlags[] = {
+     extensions::switches::kAllowlistedExtensionID,
  #endif
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
      // Speech dispatcher is buggy, it can crash and it can make Chrome freeze.
-     // http://crbug.com/327295
+     // http://crbug.com/40078530
      switches::kEnableSpeechDispatcher,

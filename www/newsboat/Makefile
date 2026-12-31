@@ -1,9 +1,9 @@
 PORTNAME=	newsboat
-DISTVERSION=	2.42
-PORTREVISION=	2
+DISTVERSION=	2.45.1
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://newsboat.org/releases/${DISTVERSION}/
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
+DISTFILES+=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	mt-bugs@markoturk.info
 COMMENT=	RSS feed reader for the text console
@@ -34,6 +34,8 @@ CARGO_INSTALL=		no
 CARGO_TARGET_DIR=	${WRKSRC}/target
 
 MAKE_ENV=	${CARGO_ENV}
+
+CXXFLAGS+=	-DNCURSES_WIDECHAR
 
 TESTING_UNSAFE=	tests fail if run as root
 

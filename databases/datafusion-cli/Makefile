@@ -1,6 +1,5 @@
 PORTNAME=	datafusion
-PORTVERSION=	52.1.0
-PORTREVISION=	1
+PORTVERSION=	56.1.0
 CATEGORIES=	databases
 PKGNAMESUFFIX=	-cli
 
@@ -13,7 +12,10 @@ WWW=		https://datafusion.apache.org/user-guide/cli/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
+BROKEN_i386=	rustc-LLVM ERROR: out of memory
+
 BUILD_DEPENDS=	protoc:devel/protobuf
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo llvm
 

@@ -1,5 +1,5 @@
 PORTNAME=	python-gvm
-DISTVERSION=	26.11.0
+DISTVERSION=	27.12.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,9 +8,10 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	The Greenbone Vulnerability Management Python API library
 WWW=		https://github.com/greenbone/python-gvm
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	greenbone

@@ -1,7 +1,6 @@
 PORTNAME=	mautrix-whatsapp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2512.0
-PORTREVISION=	4
+DISTVERSION=	0.2612.0
 CATEGORIES=	net-im
 
 MAINTAINER=	juw@posteo.de
@@ -23,5 +22,7 @@ WRKSRC_SUBDIR=	cmd/${PORTNAME}
 post-install:
 	${MKDIR} ${STAGEDIR}/${ETCDIR} \
 		 ${STAGEDIR}/var/log/mautrix-whatsapp
+	${INSTALL_DATA} ${FILESDIR}/config.yaml.sample \
+		${STAGEDIR}${ETCDIR}
 
 .include <bsd.port.mk>

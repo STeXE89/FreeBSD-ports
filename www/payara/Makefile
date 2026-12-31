@@ -1,6 +1,6 @@
 PORTNAME=	payara
 DISTVERSION=	7.2025.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www java
 MASTER_SITES=	https://repo1.maven.org/maven2/fish/payara/distributions/${PORTNAME}/${DISTVERSION}/
 
@@ -11,7 +11,8 @@ WWW=		https://www.payara.fish/
 LICENSE=	GPLv2 CDDL
 LICENSE_COMB=	dual
 
-USES=		java zip
+USES=		cpe java zip
+CPE_SW_EDITION=	community
 JAVA_VERSION=	21+
 USE_RC_SUBR=	${PORTNAME}
 

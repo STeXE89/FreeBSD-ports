@@ -41,9 +41,11 @@ share/locale/sk/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/sl/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/sv/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/tr/LC_MESSAGES/ghostwriter_qt.qm
+share/locale/ug/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/uk/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/zh_CN/LC_MESSAGES/ghostwriter_qt.qm
 share/locale/zh_TW/LC_MESSAGES/ghostwriter_qt.qm
+share/man/ar/man1/ghostwriter.1.gz
 share/man/ca/man1/ghostwriter.1.gz
 share/man/es/man1/ghostwriter.1.gz
 share/man/it/man1/ghostwriter.1.gz
@@ -53,5 +55,6 @@ share/man/pt_BR/man1/ghostwriter.1.gz
 share/man/ru/man1/ghostwriter.1.gz
 share/man/sl/man1/ghostwriter.1.gz
 share/man/sv/man1/ghostwriter.1.gz
+share/man/tr/man1/ghostwriter.1.gz
 share/man/uk/man1/ghostwriter.1.gz
 share/metainfo/org.kde.ghostwriter.metainfo.xml

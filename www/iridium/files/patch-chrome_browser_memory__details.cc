@@ -1,6 +1,6 @@
---- chrome/browser/memory_details.cc.orig	2025-12-10 15:04:57 UTC
+--- chrome/browser/memory_details.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/memory_details.cc
-@@ -334,7 +334,7 @@ void MemoryDetails::CollectChildInfoOnUIThread() {
+@@ -339,7 +339,7 @@ void MemoryDetails::CollectChildInfoOnUIThread() {
            });
      }
  

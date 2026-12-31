@@ -1,6 +1,6 @@
---- content/public/common/content_switches.cc.orig	2026-03-24 16:59:08 UTC
+--- content/public/common/content_switches.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/public/common/content_switches.cc
-@@ -355,6 +355,10 @@ const char kEnableIsolatedWebAppsInRenderer[] =
+@@ -354,6 +354,10 @@ const char kEnableIsolatedWebAppsInRenderer[] =
  // builds.
  const char kEnableLogging[]                 = "enable-logging";
  

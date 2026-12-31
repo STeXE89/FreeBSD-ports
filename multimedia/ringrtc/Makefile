@@ -1,7 +1,6 @@
 PORTNAME=	ringrtc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.65.2
-PORTREVISION=	1
+DISTVERSION=	2.76.0
 CATEGORIES=	multimedia
 MASTER_SITES=	LOCAL/mikael/ringrtc/:boringssl \
 		LOCAL/mikael/ringrtc/:build \
@@ -45,7 +44,7 @@ WWW=		https://github.com/signalapp/ringrtc
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	amd64
 
 BUILD_DEPENDS=	gn:devel/gn \
 		protoc:devel/protobuf
@@ -54,7 +53,7 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libharfbuzz.so:print/harfbuzz \
 		libpulse.so:audio/pulseaudio
 
-USES=		cargo gnome jpeg localbase:ldflags ninja pkgconfig python:build \
+USES=		cargo gnome jpeg llvm:min=21,build localbase:ldflags ninja pkgconfig python:build \
 		tar:xz
 USE_GNOME=	glib20
 USE_GITHUB=	yes
@@ -63,29 +62,33 @@ GH_TUPLE=	signalapp:ringrtc:${DISTVERSIONPREFIX}${DISTVERSION} \
 		signalapp:webrtc:${WEBRTC_REV}:webrtc
 
 # sh net-im/signal-desktop/get_deps.sh
-WEBRTC_REV=	7444f
+WEBRTC_REV=	8037f
 
 # modify webrtc_fetch.sh, then sh webrtc_fetch.sh
-BORINGSSL_REV=		db638238d29708a20b991af3b2488e45a8bbcf71
-BUILD_REV=		045565e91c7360951bddbd0618a20ea59cdd31f3
-BUILDTOOLS_REV=		3e6e75d1961a90054ee0e3030ee66b6a04164c10
-CATAPULT_REV=		04c85a1d0e324464c6be4b3d193b47cb6177d03a
-ICU_REV=		1b2e3e8a421efae36141a7b932b41e315b089af8
-LIBCUBEB_VER=		0.34.0
-LIBJPEG_TURBO_REV=	e14cbfaa85529d47f9f55b0f104a579c1061f9ad
-LIBSRTP_REV=		a52756acb1c5e133089c798736dd171567df11f5
-LIBVPX_REV=		8d00aca60b951444582b1373e4e47f0ca6e0871c
-LIBYUV_REV=		5b22f31cb5d39c1309a589f148678c2a217e75db
-NASM_REV=		e2c93c34982b286b27ce8b56dd7159e0b90869a2
-OPUS_REV=		55513e81d8f606bd75d0ff773d2144e5f2a732f5
-PERFETTO_REV=		d5bbee7afdf259af4212929ccbff467dd5349953
+BORINGSSL_REV=		d9cace2c916914c437a10bf987017ba7792c0d57
+BUILD_REV=		8a8d38839a9cfa81823701f32d67d66343d70876
+BUILDTOOLS_REV=		4277578aa9c45906e51ad33cac1a5a7ad5288010
+CATAPULT_REV=		1d18f6e11082de030c45fd55b556d15e3aa628a8
+ICU_REV=		8cc91d9b6ab9991802fd208ee03a69714fd0251c
+LIBCUBEB_VER=		0.38.0
+LIBJPEG_TURBO_REV=	640f254ad0fa03f6b1f29f89b7dd9366f2f6e533
+LIBSRTP_REV=		cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e
+LIBVPX_REV=		5ae5478f99abbe42101906d955458b3c98b587dd
+LIBYUV_REV=		26e56be0f984af3dae4d0c0ab7a0bac8ac20e1b0
+NASM_REV=		525a09a813be0f75b646ee93fc2a31c27b87d722
+OPUS_REV=		212d66c20944d0a0db91132f826a27dd0d5edd5d
+PERFETTO_REV=		de794788d545dcf05aacece46a7fb5385b52ac77
 PROTOBUFJS_REV=		e6d763860001ba1a76a63adcff5efb12b1c96024
-RE2_REV=		6569a9a3df256f4c0c3813cb8ee2f8eef6e2c1fb
-TESTING_REV=		c030c132cbab406942fb208b7180f8846aa4abf1
-THIRD_PARTY_REV=	de738129ebb915bbe34cdf06520c7050ef8aa9d9
-TOOLS_REV=		3b73a00861c1cc1d6308e20786f42045b77864cd
+RE2_REV=		972a15cedd008d846f1a39b2e88ce48d7f166cbd
+TESTING_REV=		b96dbc743d8b46742aed1bedf3e015eaeb9b2b09
+THIRD_PARTY_REV=	8f1da83155caaa0d454042bffcbcdb7f1fcae844
+TOOLS_REV=		cb56cfe8ee79eb6941be2be94b34bb222ff1b68f
 
-BINARY_ALIAS=	vpython3=${PYTHON_CMD}
+BINARY_ALIAS=	python3=${PYTHON_CMD} \
+		vpython3=${PYTHON_CMD} \
+		c++=${CXX} \
+		cxx=${CXX} \
+		cc=${CC}
 
 # Keep in sync with https://github.com/signalapp/ringrtc/blob/v2.53.0/bin/build-desktop#L130
 # Run "gn args out/release --list" for all variables.
@@ -114,8 +117,12 @@ GN_ARGS+=	rtc_build_examples=false \
 		use_system_harfbuzz=true \
 		use_system_libjpeg=true \
 		use_udev=false \
+		extra_cflags="${CFLAGS}" \
 		extra_cxxflags="${CXXFLAGS}" \
-		extra_ldflags="${LDFLAGS}"
+		extra_ldflags="${LDFLAGS}" \
+		use_thin_lto=true \
+		thin_lto_enable_optimizations=true \
+		is_debug=false
 
 MAKE_ARGS=	-C out/${BUILDTYPE}
 
@@ -159,9 +166,8 @@ post-extract:
 	${MV} ${WRKDIR}/tools ${WEBRTCDIR}
 
 post-patch:
-	${REINPLACE_CMD} "s|LOCALBASE|${LOCALBASE}|" \
-		${WEBRTCDIR}/build/toolchain/gcc_toolchain.gni \
-		${WEBRTCDIR}/buildtools/third_party/libc++/BUILD.gn
+	${REINPLACE_CMD} "s|%%LLVM_PREFIX%%|${LLVM_PREFIX}|g" \
+		${WEBRTCDIR}/build/toolchain/gcc_toolchain.gni
 	${RM} -r ${CARGO_VENDOR_DIR}/cubeb-sys-${LIBCUBEB_VER}/libcubeb/src/cubeb-pulse-rs
 
 	${ECHO_CMD} "# Generated from 'DEPS'" > ${WEBRTCDIR}/build/config/gclient_args.gni
@@ -172,6 +178,16 @@ pre-build:
 	cd ${WEBRTCDIR} && \
 		${SETENV} ${CONFIGURE_ENV} gn gen out/release --args='${GN_ARGS}'
 
+# after:
+# https://github.com/signalapp/webrtc/commit/4d1a574afc3a286433ff14399dc5a4a2db6e6dc5
+# https://github.com/signalapp/ringrtc/commit/6ce85e90017b224d07bdc190ce2871ceaf5fcb5a
+# https://github.com/signalapp/webrtc/commit/37c2ad2fce0f776ce21714f71871befd0d349e63
+# the api folder was removed but ringrtc/rffi/api is still in use in various place
+# https://github.com/signalapp/webrtc/blob/8037a/rtc_base/logging.h#L72  
+
+	${MKDIR} ${WEBRTCDIR}/ringrtc/rffi/api
+	cd ${WRKSRC}/src/rust/src/webrtc_include && ${COPYTREE_SHARE} . ${WEBRTCDIR}/ringrtc/rffi/api
+	
 # build webrtc first, ringrtc needs libwebrtc.a
 	cd ${WEBRTCDIR} \
 		&& ${MAKE_ENV} CC=ccache CXX=ccache ninja -C out/release

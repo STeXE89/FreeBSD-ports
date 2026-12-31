@@ -1,6 +1,6 @@
 PORTNAME=	yara
-DISTVERSION=	4.5.0
 DISTVERSIONPREFIX=	v
+DISTVERSION=	4.6.0
 CATEGORIES=	security
 
 MAINTAINER=	antoine@FreeBSD.org
@@ -16,7 +16,6 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	VirusTotal
 
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ARGS=	--enable-cuckoo --enable-dex --enable-dotnet --enable-macho --enable-magic
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check

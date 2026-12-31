@@ -1,5 +1,5 @@
 PORTNAME=	parallel
-PORTVERSION=	1.27.0
+PORTVERSION=	2.3.1
 CATEGORIES=	sysutils rubygems
 MASTER_SITES=	RG
 

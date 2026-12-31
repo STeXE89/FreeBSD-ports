@@ -1,6 +1,5 @@
 PORTNAME=	snappymail
-DISTVERSION=	2.38.2
-PORTREVISION=	5
+DISTVERSION=	3.3.3
 CATEGORIES=	mail www
 MASTER_SITES=	https://github.com/the-djmaze/snappymail/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -24,7 +23,7 @@ NO_BUILD=	yes
 
 NO_WRKSUBDIR=	yes
 
-PLIST_SUB=	VER="${PORTVERSION}" \
+PLIST_SUB=	VER="${DISTVERSION}" \
 		WWWGRP="${WWWGRP}" \
 		WWWOWN="${WWWOWN}"
 

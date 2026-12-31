@@ -1,6 +1,6 @@
---- content/browser/service_host/utility_process_host.cc.orig	2026-03-24 16:59:08 UTC
+--- content/browser/service_host/utility_process_host.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/browser/service_host/utility_process_host.cc
-@@ -64,7 +64,7 @@
+@@ -66,7 +66,7 @@
  #include "content/browser/v8_snapshot_files.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "base/files/file_util.h"
  #include "base/files/scoped_file.h"
  #include "base/pickle.h"
-@@ -93,7 +93,7 @@ namespace content {
+@@ -99,7 +99,7 @@ namespace content {
  
  namespace {
  
@@ -18,7 +18,7 @@
  base::ScopedFD PassNetworkContextParentDirs(
      std::vector<base::FilePath> network_context_parent_dirs) {
    base::Pickle pickle;
-@@ -501,7 +501,7 @@ bool UtilityProcessHost::StartProcess() {
+@@ -544,7 +544,7 @@ bool UtilityProcessHost::StartProcess() {
        GetV8SnapshotFilesToPreload(*cmd_line));
  #endif  // BUILDFLAG(IS_POSIX)
  
@@ -27,7 +27,7 @@
    // The network service should have access to the parent directories
    // necessary for its usage.
    if (options_.sandbox_type_ == sandbox::mojom::Sandbox::kNetwork) {
-@@ -519,7 +519,7 @@ bool UtilityProcessHost::StartProcess() {
+@@ -562,7 +562,7 @@ bool UtilityProcessHost::StartProcess() {
        video_capture::mojom::VideoCaptureService::Name_) {
      bool pass_gpu_buffer_flag =
          switches::IsVideoCaptureUseGpuMemoryBufferEnabled();

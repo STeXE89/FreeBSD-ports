@@ -1,7 +1,10 @@
 PORTNAME=	angie-module-auth-jwt
-MODULE_VERSION=	0.9.0
-MODULE_PORTREVISION=	3
+MODULE_VERSION=	0.17.0
+MODULE_PORTREVISION=	0
 GH_TUPLE=	kjdev:nginx-auth-jwt:${MODULE_VERSION}:module
+GH_TUPLE+=	kjdev:nxe-json:0.6.0:nxe_json/../nginx-auth-jwt-${MODULE_VERSION}/nxe-json
+GH_TUPLE+=	kjdev:nxe-jwx:0.8.0:nxe_jwx/../nginx-auth-jwt-${MODULE_VERSION}/nxe-jwx
+GH_TUPLE+=	kjdev:nxe-phase:0.2.0:nxe_phase/../nginx-auth-jwt-${MODULE_VERSION}/nxe-phase
 
 COMMENT=	Angie auth-jwt dynamic module
 WWW=		https://github.com/kjdev/nginx-auth-jwt/

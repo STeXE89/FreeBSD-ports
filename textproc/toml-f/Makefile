@@ -1,5 +1,6 @@
 PORTNAME=	toml-f
-DISTVERSION=	0.4.2
+DISTVERSION=	0.5.2
+PORTREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -11,12 +12,13 @@ WWW=		https://toml-f.github.io/toml-f/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE-MIT
 
-BROKEN_aarch64=	cannot find an intrinsic module named 'ieee_arithmetic'
-
 USES=		cmake:testing fortran tar:xz
 USE_LDCONFIG=	yes
 
+CMAKE_ARGS=	-Dtoml-f-dependency-method=subproject
 CMAKE_ON=	BUILD_SHARED_LIBS
-CMAKE_TESTING_ON=	FREEBSD_BUILD_TESTS
+CMAKE_TESTING_ON=	BUILD_TESTING
+
+# tests as of 0.5.2: 100% tests passed, 0 tests failed out of 6
 
 .include <bsd.port.mk>

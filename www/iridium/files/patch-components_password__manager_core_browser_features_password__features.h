@@ -1,8 +1,8 @@
---- components/password_manager/core/browser/features/password_features.h.orig	2026-03-24 16:59:08 UTC
+--- components/password_manager/core/browser/features/password_features.h.orig	2026-11-17 21:17:00 UTC
 +++ components/password_manager/core/browser/features/password_features.h
-@@ -164,7 +164,7 @@ BASE_DECLARE_FEATURE(kProactivelyDownloadModelForPassw
- // control locale/country server side.
- BASE_DECLARE_FEATURE(kReduceRequirementsForPasswordChange);
+@@ -211,7 +211,7 @@ BASE_DECLARE_FEATURE(kPreventPasswordManagerOnFederate
+ // vault passphrase type.
+ BASE_DECLARE_FEATURE(kRecordPasswordReadiness);
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

@@ -1,0 +1,15 @@
+TIMESTAMP = 1797979797
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/go.mod) = 0ac5b07c8bce3e99d6bee90b9635ede745065c5750c246914305b8c4a2c6a3db
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/go.mod) = 31672
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/auditbeat-9.5.9-darwin-x86_64.tar.gz) = 7a7de4c185fe0cd465adac95342b16ce4de45b5b059e3ff12bdd2c972e03fb42
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/auditbeat-9.5.9-darwin-x86_64.tar.gz) = 37157039
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/filebeat-9.5.9-darwin-x86_64.tar.gz) = 0760fe07465d379c8b639867ca64f8be141e4693edd817e34aaf9f76879aa6eb
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/filebeat-9.5.9-darwin-x86_64.tar.gz) = 58823642
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/heartbeat-9.5.9-darwin-x86_64.tar.gz) = fdd4f35fdcb8baa2ed8d27306c8412f3fc078038b408d40f3cd95761488e0acf
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/heartbeat-9.5.9-darwin-x86_64.tar.gz) = 36724700
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/metricbeat-9.5.9-darwin-x86_64.tar.gz) = 5130fca1c976010f6a0bb918d4539173da15d327130fd3661fe3666b7eaa52e4
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/metricbeat-9.5.9-darwin-x86_64.tar.gz) = 61253648
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/packetbeat-9.5.9-darwin-x86_64.tar.gz) = ff66919e5f467db56f47a00386d89e983336740a15e57f28abc6fc872c96e4f4
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/packetbeat-9.5.9-darwin-x86_64.tar.gz) = 38171206
+SHA256 (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/elastic-beats-v9.5.9_GH0.tar.gz) = 903c9dd0080d936a2c9c15bab19319c3ba331b2b174e4b60d1981436d9b5f03e
+SIZE (go/sysutils_beats95/elastic-beats-v9.5.9_GH0/elastic-beats-v9.5.9_GH0.tar.gz) = 108138257

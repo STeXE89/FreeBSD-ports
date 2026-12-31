@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/profiles/profile_menu_coordinator.cc.orig	2026-01-16 14:21:21 UTC
+--- chrome/browser/ui/views/profiles/profile_menu_coordinator.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/ui/views/profiles/profile_menu_coordinator.cc
 @@ -86,7 +86,7 @@ void ProfileMenuCoordinator::ShowWithPromoResults(
        ->NotifyFeaturePromoFeatureUsed(

@@ -1,8 +1,9 @@
 PORTNAME=	mame
-DISTVERSION=	0.286
+DISTVERSION=	0.289
+PORTREVISION=	1
 CATEGORIES=	emulators games
 
-MAINTAINER=	laurent.chardon@gmail.com
+MAINTAINER=	laurent@FreeBSD.org
 COMMENT=	MAME: a multi-purpose emulation framework
 WWW=		https://mamedev.org/
 
@@ -32,7 +33,7 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libutf8proc.so:textproc/utf8proc \
 		libzstd.so:archivers/zstd
 
-USES=		compiler:c++17-lang gmake jpeg llvm:min=16 localbase \
+USES=		compiler:c++17-lang gmake jpeg llvm:min=17 localbase \
 		pkgconfig python:build sdl sqlite:3 xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	mamedev
@@ -68,7 +69,9 @@ MAKE_ENV=	FORCE_DRC_C_BACKEND=1 \
 		USE_SYSTEM_LIB_ZSTD=1 \
 		USE_TAPTUN=1
 
+# for LZMA AES support
 CFLAGS_aarch64=	-march=armv8-a+crc+crypto
+CFLAGS_armv7=	-march=armv8-a+aes
 
 EXTRACT_AFTER_ARGS=	${_DIST_EXCLUDES:S,^,--exclude ,}
 
@@ -77,7 +80,7 @@ SUB_FILES=	mame.ini pkg-message plugin.ini ui.ini
 PORTDOCS=	*
 
 OPTIONS_DEFINE=			DOCS
-OPTIONS_DEFAULT=		MAME
+OPTIONS_DEFAULT=		MAME TOOLS
 OPTIONS_DEFAULT+=		${ARCH:Mamd64:C/.+/SSE2/}
 OPTIONS_GROUP=			EMULATORS EXTRATOOLS HARDWARE
 OPTIONS_GROUP_EMULATORS=	MAME MAMENL MAMEVIRTUAL NLS QTDEBUGGER
@@ -106,7 +109,7 @@ SSE2_DESC=			Build with Streaming SIMD Extensions 2
 TOOLS_DESC=			Tools for archiving, development, and multimedia
 
 DEBUG_MAKE_ENV=				DEBUG=1 \
-					OPTIMIZE=g \
+					SYMBOLS=1 \
 					STRIP_SYMBOLS=0
 DEBUG_MAKE_ENV_OFF=			STRIP_SYMBOLS=1
 # Attempt to avoid address space exhaustion during linking, specifically
@@ -139,8 +142,7 @@ OPENMP_MAKE_ENV=			OPENMP=1
 OPENMP_MAKE_ENV_OFF=			OPENMP=0
 QTDEBUGGER_USES=			qt:6
 QTDEBUGGER_USE=				QT=base,tools:build
-QTDEBUGGER_MAKE_ENV=			QT_HOME="${PREFIX}" \
-					USE_QTDEBUG=1
+QTDEBUGGER_MAKE_ENV=			USE_QTDEBUG=1
 QTDEBUGGER_MAKE_ENV_OFF=		USE_QTDEBUG=0
 SIZE_OPTIMIZED_CFLAGS_MAKE_ENV=		OPTIMIZE=s
 SIZE_OPTIMIZED_CFLAGS_CXXFLAGS=		-Os
@@ -190,16 +192,12 @@ _TOOLS_MANUALS=		-name *.1 -depth 1 -type f -and -not -type d -and -not \
 MAKE_ENV+=		PTR64=1
 .endif
 
-.if ${ARCH} == aarch64 || ${ARCH} == armv7
-EXTRA_PATCHES+=		${PATCHDIR}/extra-patch-3rdparty_lzma_C_AesOpt.c
-.endif
-
 # Compiling with -pg (PROFILE) causes the linker to run out of memory on i386,
 # build with less profiling data:
 .if ${ARCH:Mi386}
-DEBUG_MAKE_ENV=		PROFILER=1
+DEBUG_MAKE_ENV+=	PROFILER=1
 .else
-DEBUG_MAKE_ENV=		PROFILE=1
+DEBUG_MAKE_ENV+=	PROFILE=1
 .endif
 
 .if empty(PORT_OPTIONS:MMAME) && empty(PORT_OPTIONS:MMAMENL) && \
@@ -220,8 +218,7 @@ post-patch:
 		${WRKSRC}/src/frontend/mame/ui/icorender.cpp
 # Patch build to use GENie from Ports:
 	${REINPLACE_CMD} -e 's|%%GENIE_PREFIX%%|${PREFIX}/bin/|' \
-		${WRKSRC}/makefile \
-		${WRKSRC}/3rdparty/bx/makefile
+		${WRKSRC}/makefile
 
 do-build-DOCS-on:
 	(cd ${WRKSRC}/docs && \

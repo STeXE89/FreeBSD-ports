@@ -1,6 +1,6 @@
 PORTNAME=	andwatch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.2.0
+DISTVERSION=	2.4.0
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	dennypage@me.com
@@ -9,12 +9,9 @@ WWW=		https://github.com/dennypage/andwatch
 
 LICENSE=	BSD2CLAUSE
 
-BROKEN_FreeBSD_13=	Does not build
+LIB_DEPENDS=	libcurl.so:ftp/curl
 
-LIB_DEPENDS=	libsqlite3.so:databases/sqlite3 \
-		libcurl.so:ftp/curl
-
-USES=		localbase:ldflags
+USES=		localbase:ldflags sqlite
 USE_GITHUB=	yes
 GH_ACCOUNT=	dennypage
 

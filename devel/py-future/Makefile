@@ -1,6 +1,5 @@
 PORTNAME=	future
-PORTVERSION=	0.18.3
-PORTREVISION=	1
+DISTVERSION=	1.0.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,12 +11,18 @@ WWW=		https://python-future.org/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		python:2.7+
-USE_PYTHON=	autoplist concurrent distutils
+USES=		cpe python
+USE_PYTHON=	autoplist concurrent distutils pytest
+
+CPE_VENDOR=	pythoncharmers
+CPE_PRODUCT=	python-future
 
 NO_ARCH=	yes
 
+DEPRECATED=	Outlived it's purpose
+EXPIRATION_DATE=	2027-03-31
+
 do-test:
-	@cd ${WRKSRC} && ${PYTHON_CMD} ${PYDISTUTILS_SETUP} test
+	@cd ${WRKSRC} && ${PYTHON_CMD} -m pytest tests
 
 .include <bsd.port.mk>

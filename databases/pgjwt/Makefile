@@ -1,9 +1,10 @@
 PORTNAME=	pgjwt
 PORTVERSION=	0.2.0.20230302
+PORTREVISION=	1
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
-MAINTAINER=	lukas.engelhardt@gmx.de
+MAINTAINER=	develuke@gmx.de
 COMMENT=	PostgreSQL implementation of JSON Web Tokens
 WWW=		https://github.com/michelp/pgjwt
 

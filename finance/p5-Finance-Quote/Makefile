@@ -1,7 +1,8 @@
 PORTNAME=	Finance-Quote
-PORTVERSION=	1.67
+PORTVERSION=	1.72
 CATEGORIES=	finance perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:BPSCHUCK
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -37,8 +38,7 @@ RUN_DEPENDS=	p5-Date-Range>=0:devel/p5-Date-Range \
 		p5-URI>=3.31:net/p5-URI \
 		p5-Web-Scraper>=0:www/p5-Web-Scraper \
 		p5-XML-LibXML>=0:textproc/p5-XML-LibXML \
-		p5-YAML-PP>=0:textproc/p5-YAML-PP \
-		p5-libwww>=6.48:www/p5-libwww
+		p5-YAML-PP>=0:textproc/p5-YAML-PP
 TEST_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
 		p5-Date-Range>=0:devel/p5-Date-Range \
 		p5-Date-Simple>=0:devel/p5-Date-Simple \
@@ -52,5 +52,7 @@ USES=		perl5
 USE_PERL5=	configure
 
 NO_ARCH=	yes
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 
 .include <bsd.port.mk>

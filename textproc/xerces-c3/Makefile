@@ -1,5 +1,6 @@
 PORTNAME=	xerces-c
 PORTVERSION=	3.3.0
+PORTREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	APACHE/xerces/c/3/sources
 PKGNAMESUFFIX=	3
@@ -25,8 +26,8 @@ USE_LDCONFIG=	yes
 
 PLIST_SUB=	MAJOR_VER=${PORTVERSION:R}
 
-CPE_PRODUCT=	xerces-c++
 CPE_VENDOR=	apache
+CPE_PRODUCT=	xerces-c++
 
 .include <bsd.port.pre.mk>
 

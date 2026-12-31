@@ -1,5 +1,5 @@
 PORTNAME=	tomcat-native
-DISTVERSION=	2.0.14
+DISTVERSION=	2.0.17
 CATEGORIES=	www java
 MASTER_SITES=	https://archive.apache.org/dist/tomcat/tomcat-connectors/native/${PORTVERSION}/source/
 PKGNAMESUFFIX=	2
@@ -11,12 +11,12 @@ WWW=		https://tomcat.apache.org/native-doc/
 
 LICENSE=	APACHE20
 
-IGNORE_FreeBSD_13=		Does not build on FreeBSD 13.x due to OpenSSL 1.1.1
-
 LIB_DEPENDS=	libapr-1.so:devel/apr1
 
-USES=		java libtool ssl
+USES=		cpe java:build libtool ssl
 USE_LDCONFIG=	yes
+CPE_VENDOR=	apache
+CPE_PRODUCT=	tomcat_native
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-apr=${LOCALBASE} \

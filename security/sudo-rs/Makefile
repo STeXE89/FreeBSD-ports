@@ -1,6 +1,6 @@
 PORTNAME=	sudo-rs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.13
+DISTVERSION=	0.2.16
 PORTREVISION=	1
 CATEGORIES=	security
 
@@ -13,9 +13,12 @@ LICENSE_COMB=	dual
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
-USES=		cargo
+USES=		cargo cpe
 USE_GITHUB=	yes
 GH_ACCOUNT=	trifectatechfoundation
+
+CPE_VENDOR=	trifectatech
+CPE_PRODUCT=	sudo
 
 FLAVORS=		default coexist
 FLAVOR?=		${FLAVORS:[1]}
@@ -41,7 +44,18 @@ SUB_FILES=	sudoers
 PLIST_SUB+=	RS_SUFFIX=${RS_SUFFIX}
 PORTDOCS=	CHANGELOG.md CONTRIBUTING.md COPYRIGHT LICENSE-* README.md SECURITY.md
 
-OPTIONS_DEFINE=	DOCS
+OPTIONS_DEFINE=	DOCS NLS
+OPTIONS_SUB=	yes
+
+.include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MNLS}
+USES+=			gettext
+CARGO_FEATURES+=	gettext
+RUSTFLAGS+=		-L ${LOCALBASE}/lib
+.endif
+
+CARGO_ENV+=	"SUDO_RS_SUDOERS_PATH=${LOCALBASE}/etc"
 
 post-install:
 	${MV} ${STAGEDIR}${PREFIX}/bin/visudo ${STAGEDIR}${PREFIX}/sbin/visudo${RS_SUFFIX}
@@ -66,5 +80,11 @@ post-install:
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	cd ${WRKSRC} && ${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
+
+post-install-NLS-on:
+.for lang in de es nl pl zh_CN
+	cd ${WRKSRC}/po && msgfmt ${lang}.po -o sudo-rs.mo
+	${INSTALL_DATA} ${WRKSRC}/po/sudo-rs.mo ${STAGEDIR}${PREFIX}/share/locale/${lang}/LC_MESSAGES/
+.endfor
 
 .include <bsd.port.mk>

@@ -1,8 +1,8 @@
 PORTNAME=	viennarna
-DISTVERSION=	2.7.0
-PORTREVISION=	3
+DISTVERSION=	2.8.0
+PORTREVISION=	1
 CATEGORIES=	biology
-MASTER_SITES=	https://www.tbi.univie.ac.at/RNA/download/sourcecode/2_7_x/
+MASTER_SITES=	https://www.tbi.univie.ac.at/RNA/download/sourcecode/2_8_x/
 DISTNAME=	ViennaRNA-${DISTVERSION}
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -21,13 +21,14 @@ BUILD_DEPENDS=	bash:shells/bash \
 BUILD_DEPENDS+=	swig:devel/swig \
 		xxd:sysutils/xxd
 LIB_DEPENDS=	libdlib.so:science/dlib-cpp \
+		libgif.so:graphics/giflib \
 		libgmp.so:math/gmp \
 		libgsl.so:math/gsl \
 		liblapack.so:math/lapack \
 		libmpfr.so:math/mpfr
 
 USES=		autoreconf bison compiler:c++17-lang fortran gmake \
-		libtool localbase perl5 pkgconfig xorg # w/out autoreconf -lstdc++ is present in configure and Makefiles and this causes link failure
+		libtool localbase perl5 pkgconfig sqlite xorg # w/out autoreconf -lstdc++ is present in configure and Makefiles and this causes link failure
 USE_XORG=	ice x11 xext # only for build
 
 GNU_CONFIGURE=	yes
@@ -56,11 +57,20 @@ post-configure: # remove -lstdc++ from .pc file
 
 post-extract:
 	# remove bundled dlib to ensure we use system version
-	@${RM} -rf ${WRKSRC}/src/dlib-19.24
+	@${RM} -rf ${WRKSRC}/src/dlib-*
 
 post-install:
 	# remove stray files
 	@${RM} ${STAGEDIR}/RNA/RNAconsensus.py
 	@${RMDIR} ${STAGEDIR}/RNA
+
+# tests as of 2.8.0:
+# TOTAL: 131
+# PASS:  131
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
 
 .include <bsd.port.mk>

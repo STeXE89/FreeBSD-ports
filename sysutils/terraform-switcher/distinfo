@@ -1,5 +1,5 @@
-TIMESTAMP = 1768344708
-SHA256 (go/sysutils_terraform-switcher/terraform-switcher-v1.13.0/v1.13.0.mod) = 4b6172c55e7f652b1f6fc8e4ff766baa32f7360453b86c7bc05a2294e766b3a6
-SIZE (go/sysutils_terraform-switcher/terraform-switcher-v1.13.0/v1.13.0.mod) = 2402
-SHA256 (go/sysutils_terraform-switcher/terraform-switcher-v1.13.0/v1.13.0.zip) = 1924b0ea3ccc538ffdff8c1da175042dd35a0efaca3b958de4660e6eace340b3
-SIZE (go/sysutils_terraform-switcher/terraform-switcher-v1.13.0/v1.13.0.zip) = 4915452
+TIMESTAMP = 1782626762
+SHA256 (go/sysutils_terraform-switcher/terraform-switcher-v1.19.0/v1.19.0.mod) = c3d09b1725110016c67348062015925039afae5d05fde6f8aac5333e698ba7a5
+SIZE (go/sysutils_terraform-switcher/terraform-switcher-v1.19.0/v1.19.0.mod) = 2207
+SHA256 (go/sysutils_terraform-switcher/terraform-switcher-v1.19.0/v1.19.0.zip) = b185b58d01624d21cb68d1c72f30b6ba0338ed2bfe703664580a56b8155c967c
+SIZE (go/sysutils_terraform-switcher/terraform-switcher-v1.19.0/v1.19.0.zip) = 4933518

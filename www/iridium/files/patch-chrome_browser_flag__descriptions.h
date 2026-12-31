@@ -1,8 +1,8 @@
---- chrome/browser/flag_descriptions.h.orig	2026-03-24 16:59:08 UTC
+--- chrome/browser/flag_descriptions.h.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/flag_descriptions.h
-@@ -8311,6 +8311,18 @@ inline constexpr char kEnableOktaSSOName[] =
- inline constexpr char kEnableOktaSSODescription[] =
-     "Enables native support for Okta SSO on managed MacOS devices.";
+@@ -8810,6 +8810,18 @@ inline constexpr char kAntivirusTelemetryForDownloadsD
+     "Enables antivirus product info to be included in Safe Browsing download "
+     "pings.";
  
 +#if BUILDFLAG(IS_BSD)
 +inline constexpr char kAudioBackendName[] =

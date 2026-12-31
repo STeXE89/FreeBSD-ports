@@ -1,5 +1,5 @@
 PORTNAME=	gotify-server
-PORTVERSION=	2.9.1
+PORTVERSION=	3.2.0
 DISTVERSIONPREFIX=	v
 PORTREVISION=	1
 CATEGORIES=	net
@@ -13,13 +13,21 @@ WWW=		https://github.com/gotify/server
 
 LICENSE=	MIT
 
-BROKEN_i386=	Build does not succeed (timeout in poudriere)
+ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS_REASON=	Npm cache only for amd64 generated
 
 BUILD_DEPENDS=	yarn${NODEJS_SUFFIX}>=1.10.0:www/yarn${NODEJS_SUFFIX} \
-		
-USES=		go:modules nodejs:build
+
+USES=		cpe go:modules nodejs:build
+USE_GITHUB=	yes
+GH_ACCOUNT=	gotify
+GH_PROJECT=	server
 USE_RC_SUBR=	gotify_server
+GO_MOD_DIST=	github
 GO_MODULE=	github.com/gotify/server/v2
+
+CPE_VENDOR=	gotify
+CPE_PRODUCT=	server
 
 _BUILD_DATE=	$$(date -u "+%Y-%m-%d-%H%M UTC")
 #GO_TARGET=     ./
@@ -30,7 +38,7 @@ GO_BUILDFLAGS=	-buildmode=pie -modcacherw \
 		-X 'main.BuildDate=${_BUILD_DATE}' \
 		-X 'main.Mode=prod'"
 
-.include <bsd.port.pre.mk>
+MAKE_ENV+=	NODE_OPTIONS=--openssl-legacy-provider
 
 USERS=		gotify
 GROUPS=		gotify
@@ -40,7 +48,7 @@ PLIST_FILES=	bin/gotify-server
 post-patch:
 	# setup yarnrc for offline node_modules installatio
 	@${ECHO_CMD} 'yarn-offline-mirror "${WRKDIR}/yarn-offline-cache"' >> ${WRKSRC}/ui/.yarnrc
-	
+
 pre-build:
 	@cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_DOWNLOAD=true yarn install --offline
 	@cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} yarn build
@@ -51,15 +59,15 @@ pre-install:
 
 do-install:
 	@${INSTALL_PROGRAM} ${WRKDIR}/bin/gotify-server ${STAGEDIR}${PREFIX}/bin/gotify-server
-	@${MV} ${WRKSRC}/config.example.yml ${WRKSRC}/config.yml.sample
+	@${MV} ${WRKSRC}/gotify-server.env.example ${WRKSRC}/server.env.sample
 	@${MKDIR} ${STAGEDIR}${ETCDIR}
-.for x in config.yml.sample
+.for x in server.env.sample
 	@${CP} ${WRKSRC}/${x} ${STAGEDIR}${ETCDIR}/${x}
 .endfor
 	@${MKDIR} ${STAGEDIR}/var/db/gotify
 
 post-install:
-	@${ECHO} "@sample ${ETCDIR}/config.yml.sample" >> ${TMPPLIST}
+	@${ECHO} "@sample ${ETCDIR}/server.env.sample" >> ${TMPPLIST}
 	@${ECHO_CMD} "@owner gotify" >> ${TMPPLIST}
 	@${ECHO_CMD} "@group gotify" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir /var/db/gotify" >> ${TMPPLIST}
@@ -80,4 +88,4 @@ make-yarn-cache: patch
 	@${ECHO_CMD} upload ${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX}
 	#@${ECHO_CMD} scp work/gotify-server-yarn-offline-cache-*.tar.gz mfechner@freefall.freebsd.org:public_distfiles/
 
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

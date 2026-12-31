@@ -1,30 +1,34 @@
 PORTNAME=	bambootracker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.5
+PORTREVISION=	3
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/BambooTracker/BambooTracker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	BambooTracker-src-${DISTVERSIONPREFIX}${DISTVERSION}
+
+PATCH_SITES=	https://github.com/BambooTracker/BambooTracker/commit/
+PATCHFILES=	2f767ae71cb2d3729da00fc9a9dd0f9b2ada40f6.patch:-p1 # Fix compatibility with RtMidi 6.1.0: https://github.com/BambooTracker/BambooTracker/pull/566
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Music tracker for the Yamaha YM2608 (OPNA) sound chip
 WWW=		https://github.com/rerrahkr/BambooTracker
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	librtaudio.so:audio/rtaudio \
 		librtmidi.so:audio/rtmidi
 
-USES=		compiler:c++14-lang desktop-file-utils gl qmake qt:5 \
+USES=		compiler:c++17-lang desktop-file-utils gl pkgconfig qmake qt:6 \
 		shared-mime-info xorg
 
 USE_GL=		gl
-USE_QT=		buildtools core gui multimedia network widgets \
-		linguisttools:build
+USE_QT=		5compat base tools:build
 
 # Required since:
 # https://github.com/BambooTracker/BambooTracker/pull/509
-QMAKE_ARGS+=	CONFIG+="no_warnings_are_errors"
+QMAKE_ARGS+=	CONFIG+="no_warnings_are_errors" CONFIG+=system_rtaudio \
+		CONFIG+=system_rtmidi
 
 DATADIR=	${PREFIX}/share/BambooTracker
 DOCSDIR=	${PREFIX}/share/doc/BambooTracker

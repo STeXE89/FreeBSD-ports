@@ -1,5 +1,5 @@
 PORTNAME=	compat15x
-PORTVERSION=	15.0.1500068.20251213
+PORTVERSION=	15.0.1500068.20260814
 CATEGORIES=	misc
 MASTER_SITES=	LOCAL/arrowd
 PKGNAMESUFFIX=	-${ARCH}
@@ -8,7 +8,7 @@ DISTNAME=	${PORTNAME}-${ARCH}-${PORTVERSION}
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Convenience package to install the compat15x libraries
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		tar:xz
 NO_BUILD=	yes
@@ -19,6 +19,7 @@ TARGET32_DIR=	${PREFIX}/lib32/compat
 USE_LDCONFIG=	${TARGET_DIR}
 
 COMPAT_LIBS=	libtpool.so.2 \
+		libusb.so.3 \
 		libuutil.so.2
 
 OPTIONS_DEFINE=	COMPAT32

@@ -1,6 +1,6 @@
---- components/search_engines/template_url_service.cc.orig	2026-03-13 06:02:14 UTC
+--- components/search_engines/template_url_service.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/search_engines/template_url_service.cc
-@@ -3600,7 +3600,7 @@ bool TemplateURLService::MatchesDefaultSearchProvider(
+@@ -3708,7 +3708,7 @@ bool TemplateURLService::MatchesDefaultSearchProvider(
  std::unique_ptr<EnterpriseSearchManager>
  TemplateURLService::GetEnterpriseSearchManager(PrefService* prefs) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

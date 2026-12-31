@@ -1,7 +1,6 @@
 PORTNAME=	fresh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.12
-PORTREVISION=	1
+DISTVERSION=	0.5.13
 CATEGORIES=	editors
 
 MAINTAINER=	lwhsu@FreeBSD.org
@@ -20,6 +19,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	sinelaw
 
 WRKSRC_SUBDIR=	crates/fresh-editor
+CARGO_VENDOR_DIR=	${WRKDIR}/cargo-crates
 
 PLIST_FILES=	bin/fresh
 

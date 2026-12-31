@@ -1,21 +1,23 @@
 PORTNAME=	clickhouse
 DISTVERSIONPREFIX=	v
-DISTVERSION=	25.11.1.558
-DISTVERSIONSUFFIX=-stable
+DISTVERSION=	26.8.23.6
+DISTVERSIONSUFFIX=-lts
 CATEGORIES=	databases
 DIST_SUBDIR=	${PORTNAME}
 
-# implicit-approval+: bofh
-MAINTAINER=	pi@FreeBSD.org
+# implicit-approval+: pi
+MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Fast open-source OLAP database management system
 WWW=		https://clickhouse.com/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
-ONLY_FOR_ARCHS=	aarch64 amd64
-ONLY_FOR_ARCHS_REASON=	only supported on aarch64 and amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	only supported on aarch64, amd64 and powerpc64le
 
 BUILD_DEPENDS=	bash:shells/bash \
+	gfind:misc/findutils \
+	ggrep:textproc/gnugrep \
 	nasm:devel/nasm
 RUN_DEPENDS=	bash:shells/bash
 .if defined(MAINTAINER_MODE)
@@ -33,8 +35,7 @@ USE_PERL5=	build
 USE_RC_SUBR=	${PORTNAME}
 
 SHEBANG_FILES=	tests/clickhouse-test \
-		tests/queries/0_stateless/02010_lc_native.python \
-		tests/queries/0_stateless/02203_shebang
+		tests/queries/0_stateless/02010_lc_native.python
 SHEBANG_GLOB=	*.expect *.py *.python *.sh
 SHEBANG_LANG=	clickhouse-local expect
 clickhouse-local_OLD_CMD=	/usr/bin/clickhouse-local
@@ -46,7 +47,8 @@ CMAKE_ARGS=	-DCMAKE_CXX_STANDARD=20 \
 		-DNO_WERROR=1 \
 		-DCOMPILER_CACHE=disabled \
 		-DPARALLEL_COMPILE_JOBS=${MAKE_JOBS_NUMBER} \
-		-DPARALLEL_LINK_JOBS=${MAKE_JOBS_NUMBER}
+		-DPARALLEL_LINK_JOBS=${MAKE_JOBS_NUMBER} \
+		-DUSE_SYSTEM_COMPILER_RT=ON
 CMAKE_OFF=	ENABLE_PARQUET ENABLE_THINLTO ENABLE_UTILS
 
 .if defined(WITH_DEBUG)
@@ -74,11 +76,21 @@ RUST_CMAKE_BOOL=	ENABLE_RUST
 TEST_RUN_DEPENDS=	expect>0:lang/expect
 TEST_CMAKE_BOOL=	ENABLE_TESTS
 
+BINARY_ALIAS=	find=${LOCALBASE}/bin/gfind \
+		grep=${LOCALBASE}/bin/ggrep
+
+# Required by StringZilla when used from outside the StringZilla build
+CFLAGS_aarch64+=-DSZ_USE_NEON=1
+
 .include <bsd.port.options.mk>
 
 .if ${OPSYS} == FreeBSD
 USES+=	llvm:min=21
 CFLAGS+=-Wno-error=int-conversion
+.endif
+
+.if ${ARCH:Mpowerpc64*} && ${OSVERSION} < 1600028
+EXTRA_PATCHES+=	${PATCHDIR}/extra-patch-contrib_llvm-project_libunwind_src_DwarfInstructions.hpp
 .endif
 
 .if ${OPSYS} == FreeBSD
@@ -91,9 +103,24 @@ SUB_LIST+=	LEGACY_LIMITS="" \
 
 SOVERSION=	${PORTVERSION}
 
+PORTSCOUT=		limit:.^v.*-lts$
+
 post-patch:
 	@${REINPLACE_CMD} -e 's|/var/lib/clickhouse|/var/db/clickhouse|;s|/var/log/clickhouse-server|/var/log/clickhouse|;s|/etc/clickhouse-server|${PREFIX}/etc/clickhouse-server|' ${WRKSRC}/programs/server/config.xml
+	@${REINPLACE_CMD} -e 's|^ROOT_PATH.*|ROOT_PATH=${WRKSRC}|' ${WRKSRC}/utils/list-licenses/list-licenses.sh
+	${CP} -R ${WRKSRC}/contrib/rapidjson/contrib/natvis ${WRKSRC}/contrib/natvis
 	cd ${WRKSRC}/contrib/openldap-cmake && ${LN} -s freebsd_x86_64 freebsd_aarch64
+	@${REINPLACE_CMD} -e '/clickhouse-docker-init/d; /add_subdirectory \(docker-init\)/d' ${WRKSRC}/programs/CMakeLists.txt
+	@${REINPLACE_CMD} -e '/mainEntryClickHouseDockerInit/d' ${WRKSRC}/programs/main.cpp
+
+.if ${ARCH} == powerpc64le
+# Bundled pre-generated POWER8 asm lacks the little-endian fixups
+pre-configure:
+.  for f in aes/aesp8-ppc modes/ghashp8-ppc modes/aes-gcm-ppc
+	${PERL} ${WRKSRC}/contrib/openssl/crypto/${f:H}/asm/${f:T}.pl linux64le \
+		${WRKSRC}/contrib/openssl-cmake/asm/crypto/${f}.s
+.  endfor
+.endif
 
 post-install:
 	@${RM} ${STAGEDIR}${PREFIX}/bin/config-processor
@@ -125,17 +152,21 @@ _make-touples:
 	_TMPDIR=$$(mktemp -d -t clickhouse-submods); \
 	trap 'rm -rf "$${_TMPDIR}"' EXIT INT TERM; \
 	_OUTFILE="$$(pwd)/Makefile.submodules"; \
+	set -- -sS; \
+	if [ -n "$${GH_TOKEN}" ]; then \
+		set -- "$$@" -H "Authorization: Bearer $${GH_TOKEN}"; \
+	fi; \
 	${ECHO_CMD} "===> Resolving tag $${_TAG}"; \
-	_COMMIT=$$(${FETCH_CMD} -qo - "$${_API}/git/refs/tags/$${_TAG}" \
+	_COMMIT=$$(curl "$$@" "$${_API}/git/refs/tags/$${_TAG}" \
 	  | jq -r 'if type=="array" then .[0].object.sha else .object.sha end'); \
 	${ECHO_CMD} "===> Commit: $${_COMMIT}"; \
 	${ECHO_CMD} "===> Fetching contrib tree"; \
-	${FETCH_CMD} -qo - "$${_API}/git/trees/$${_COMMIT}?recursive=1" \
-	  | jq -r '.tree[] | select(.path|startswith("contrib/")) | select(.type=="commit") | "\(.path) \(.sha)"' \
-	  > "$${_TMPDIR}/tree.txt"; \
+	curl "$$@" "$${_API}/git/trees/$${_COMMIT}?recursive=1" \
+	 | jq -er '.tree[] | select(.path|startswith("contrib/")) | select(.type=="commit") | "\(.path) \(.sha)"' \
+	 > "$${_TMPDIR}/tree.txt"; \
 	${ECHO_CMD} "===> Fetching .gitmodules"; \
-	${FETCH_CMD} -qo "$${_TMPDIR}/.gitmodules" \
-	  "https://raw.githubusercontent.com/$${_REPO}/$${_TAG}/.gitmodules" 2>/dev/null || true; \
+	curl -so "$${_TMPDIR}/.gitmodules" \
+	 "https://raw.githubusercontent.com/$${_REPO}/$${_TAG}/.gitmodules" 2>/dev/null || true; \
 	${SED} -e 's/\r$$//' "$${_TMPDIR}/.gitmodules" > "$${_TMPDIR}/.gitmodules.lf"; \
 	${AWK} '/^[[:space:]]*path[[:space:]]*=/ { \
 			gsub(/^[[:space:]]*path[[:space:]]*=[[:space:]]*/, "", $$0); \
@@ -148,15 +179,13 @@ _make-touples:
 	${ECHO_CMD} "===> Generating Makefile.gh-touples"; \
 	${AWK} 'NR==FNR { urls[$$1]=$$2; next } \
 		{ path=$$1; sha=$$2; url=urls[path]; if (url == "") next; \
-		  n=split(url, parts, "/"); org=parts[n-1]; repo=parts[n]; sub(/\.git$$/, "", repo); \
-		  org_repl=org; repo_repl=repo; gsub(/[-.]/, "_", org_repl); gsub(/[-.]/, "_", repo_repl); \
-		  printf("GH_TUPLE+=\t%s:%s:%s:%s_%s/%s\n", \
-		         org, repo, substr(sha,1,8), org_repl, repo_repl, path); }' \
+		 n=split(url, parts, "/"); org=parts[n-1]; repo=parts[n]; sub(/\.git$$/, "", repo); \
+		 org_repl=org; repo_repl=repo; gsub(/[-.]/, "_", org_repl); gsub(/[-.]/, "_", repo_repl); \
+		 printf("GH_TUPLE+=\t%s:%s:%s:%s_%s/%s\n", \
+		        org, repo, substr(sha,1,8), org_repl, repo_repl, path); }' \
 		"$${_TMPDIR}/modules.txt" "$${_TMPDIR}/tree.txt" > "$${_OUTFILE}"; \
 	${ECHO_CMD} "===> Writing $${_OUTFILE} completed"
-	${REINPLACE_CMD} -e 's|unum-cloud:usearch|unum-cloud:USearch|' \
-		${.CURDIR}/Makefile.submodules
-	${RM} ${.CURDIR}/Makefile.submodules.bak
+	if [ -f ${.CURDIR}/Makefile.submodules.bak ]; then ${RM} ${.CURDIR}/Makefile.submodules.bak; fi
 .endif
 
 .include <bsd.port.mk>

@@ -1,5 +1,5 @@
 PORTNAME=	jellyfin
-DISTVERSION=	10.11.6
+DISTVERSION=	12.4
 CATEGORIES=	multimedia
 EXTRACT_ONLY+=	${PORTNAME}-${PORTNAME}-${GH_TAGNAME}_GH0.tar.gz \
 		${PORTNAME}-${PORTNAME}-web-${GH_TAGNAME}_GH0.tar.gz
@@ -14,18 +14,20 @@ LICENSE_COMB=	multi
 FETCH_DEPENDS=	npm:www/npm${NODEJS_SUFFIX}
 BUILD_DEPENDS=	npm:www/npm${NODEJS_SUFFIX} \
 		dotnet:lang/dotnet
-LIB_DEPENDS=	libSkiaSharp.so:graphics/libskiasharp
+LIB_DEPENDS=	libSkiaSharp.so:graphics/libskiasharp \
+		libharfbuzz.so:print/harfbuzz
 RUN_DEPENDS=	ca_root_nss>0:security/ca_root_nss \
-		ffmpeg>0:multimedia/ffmpeg \
+		dejavu>0:x11-fonts/dejavu \
+		jellyfin-ffmpeg8:multimedia/jellyfin-ffmpeg \
 		icu>0:devel/icu \
 		krb5>0:security/krb5 \
 		libinotify>0:devel/libinotify \
-		libunwind>0:devel/libunwind \
+		${LOCALBASE}/lib/libunwind.so.11:devel/libunwind-devel \
 		mediainfo>0:multimedia/mediainfo
 TEST_DEPENDS=	npm:www/npm${NODEJS_SUFFIX} \
 		dotnet:lang/dotnet
 
-USES=		nodejs:24,build sqlite:3 ssl elfctl
+USES=		cpe nodejs:24,build sqlite:3 ssl elfctl
 
 USE_GITHUB=	nodefault
 GH_ACCOUNT=	jellyfin:server,ui
@@ -49,40 +51,46 @@ GROUPS=		jellyfin
 DOTNET_ENV=	DOTNET_CLI_HOME=/tmp
 
 #json files must be replaced every time DISTVERSION is updated
-PREFETCH_FILE=	${PORTNAME}-${DISTVERSION}-node${NODEJS_VERSION}-modules${EXTRACT_SUFX}
 PREFETCH_TIMESTAMP=	61171200
-DOTNET_RUNTIME=		${OPSYS:tl}.${OSREL:R}-${ARCH:S|amd64|x64|:C|aarch64|arm64|}
+DOTNET_RUNTIME=		${OPSYS:tl}.${OSREL:R}-${ARCH:S|amd64|x64|:C|aarch64|arm64|:S|powerpc64le|ppc64le|}
 
 .include "nuget.mk"
 
-# We need ARCH to be defined, which can only happen after options.mk
+# Always list both arch tarballs in DISTFILES so make makesum checksums both.
+# Only extract the one matching the current ARCH.
+# files/packagejsons/ are copies of upstream with optionalDependencies removed
+# (sass-embedded pulls native binaries unavailable on FreeBSD).
+FILE_AMD64=		${PORTNAME}-${DISTVERSION}-node${NODEJS_VERSION}-amd64-modules.tar.gz
+FILE_ARM64=		${PORTNAME}-${DISTVERSION}-node${NODEJS_VERSION}-arm64-modules.tar.gz
+DISTFILES+=		${FILE_AMD64}:prefetch ${FILE_ARM64}:prefetch
+
 .include <bsd.port.options.mk>
 
-.if ${ARCH} == amd64 || make(makesum)
-FILE_AMD64=		${PORTNAME}-${DISTVERSION}-node${NODEJS_VERSION}-amd64-modules.tar.gz
-DISTFILES+=		${FILE_AMD64}:prefetch
+# The web UI build runs no native node module, so powerpc64le can use the
+# amd64 tarball.
+.if ${ARCH} == amd64 || ${ARCH} == powerpc64le
 EXTRACT_ONLY+=		${FILE_AMD64}
-COMBIARCH+=		x64 ${FILE_AMD64}
+.elif ${ARCH} == aarch64
+EXTRACT_ONLY+=		${FILE_ARM64}
+MAKE_ENV+=		NODE_OPTIONS="--max-old-space-size=3072"
 .endif
 
-.if ${ARCH} == aarch64 || make(makesum)
-FILE_ARM64=		${PORTNAME}-${DISTVERSION}-node${NODEJS_VERSION}-arm64-modules.tar.gz
-DISTFILES+=		${FILE_ARM64}:prefetch
-EXTRACT_ONLY+=		${FILE_AMD64}
-COMBIARCH+=		arm64 ${FILE_ARM64}
+.if ${ARCH} == powerpc64le
+PLIST_SUB+=		CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=		CORECLR= MONO="@comment "
 .endif
 
-# We need NODEJS_VERSION to be expanded before assigning it so MAKESUM_DEP and NODEJS_VERSION
-# is only expanded after pre.mk
+# We need NODEJS_VERSION to be expanded before assigning it
 .include <bsd.port.pre.mk>
 
-.for c f in ${COMBIARCH}
+.for c f in x64 ${FILE_AMD64} arm64 ${FILE_ARM64}
 ${DISTDIR}/$f:
 	${MKDIR} ${WRKDIR}/ui/node-modules-cache; \
 	${CP} -R ${FILESDIR}/packagejsons/* ${WRKDIR}/ui/node-modules-cache; \
 	cd ${WRKDIR}/ui/node-modules-cache && \
 	${SETENV} HOME=${WRKDIR} \
-		npm ci --ignore-scripts --no-progress --no-audit --no-fund --cpu=$c; \
+		npm ci --allow-remote=root --ignore-scripts --no-progress --no-audit --no-fund --cpu=$c; \
 	${FIND} ${WRKDIR}/ui/node-modules-cache -depth 1 -print | \
 		${GREP} -v node_modules | ${XARGS} ${RM} -r; \
 	${FIND} ${WRKDIR}/ui/node-modules-cache -type d -exec ${CHMOD} 755 {} ';'; \
@@ -131,7 +139,7 @@ do-install:
 post-install:
 	@${ECHO_CMD} "libe_sqlite3.so libsqlite3.so" \
 		>${STAGEDIR}${PREFIX}/etc/libmap.d/jellyfin.conf
+	${LN} -sf ${LOCALBASE}/lib/libharfbuzz.so \
+		${STAGEDIR}${LOCALBASE}/jellyfin/libHarfBuzzSharp.so
 
 .include <bsd.port.post.mk>
-
-makesum: ${PREFETCH_DEP}

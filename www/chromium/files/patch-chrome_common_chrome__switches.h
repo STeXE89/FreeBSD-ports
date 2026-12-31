@@ -1,20 +1,20 @@
---- chrome/common/chrome_switches.h.orig	2026-03-13 06:02:14 UTC
+--- chrome/common/chrome_switches.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/common/chrome_switches.h
-@@ -294,7 +294,7 @@ extern const char kDebugPrint[];
+@@ -1056,7 +1056,7 @@ inline constexpr char kDebugPrint[] = "debug-print";
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
 -    BUILDFLAG(IS_WIN)
 +    BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
- extern const char kEnableNewAppMenuIcon[];
- extern const char kGuest[];
- #endif
-@@ -319,7 +319,7 @@ extern const char kGlicGuestUrlPresetPreprod[];
- extern const char kGlicGuestUrlPresetProd[];
- #endif
+ // Causes the browser to launch directly in guest mode.
+ inline constexpr char kGuest[] = "guest";
+ 
+@@ -1131,7 +1131,7 @@ inline constexpr char kGlicGuestUrlPresetPreprod[] =
+ 
+ inline constexpr char kGlicGuestUrlPresetProd[] = "glic-guest-url-preset-prod";
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
- extern const char kListApps[];
- extern const char kProfileBaseName[];
- extern const char kProfileManagementAttributes[];
+ // Writes open and installed web apps for each profile to the specified file
+ // without launching a new browser window or tab. Pass a absolute file path
+ // to specify where to output the information. Can be used together with

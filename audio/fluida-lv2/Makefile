@@ -1,11 +1,11 @@
 PORTNAME=	fluida
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.5
+DISTVERSION=	0.9.6
 CATEGORIES=	audio
-PKGNAMESUFFIX=	-lv2
 MASTER_SITES=	https://github.com/brummer10/Fluida.lv2/releases/download/v${DISTVERSION}/
-DIST_SUBDIR=	${PORTNAME}
+PKGNAMESUFFIX=	-lv2
 DISTNAME=	Fluida.lv2-${DISTVERSIONFULL}-src
+DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Fluidsynth as LV2 plugin
@@ -15,7 +15,7 @@ LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	lv2>0:audio/lv2 \
-		xxd:editors/vim
+		xxd:sysutils/xxd
 LIB_DEPENDS=	libfluidsynth.so:audio/fluidsynth
 
 USES=		compiler:c++11-lang gettext-runtime gmake gnome localbase pkgconfig tar:xz xorg

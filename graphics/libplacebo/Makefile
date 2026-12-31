@@ -1,6 +1,7 @@
 PORTNAME=	libplacebo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	7.360.1
+DISTVERSION=	7.387.0
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -19,6 +20,7 @@ GL_ACCOUNT=	videolan
 GH_TUPLE=	fastfloat:fast_float:v8.2.2:fast_float/3rdparty/fast_float
 MESON_DISABLED=	d3d11 libdovi
 MESON_FALSE=	demos
+MESON_ARGS=	-Dvulkan-sdk="${LOCALBASE}"
 
 OPTIONS_DEFINE=	LCMS2 LIBUNWIND OPENGL TEST VULKAN XXHASH
 OPTIONS_DEFAULT=LCMS2 LIBUNWIND OPENGL SHADERC XXHASH
@@ -28,7 +30,7 @@ OPTIONS_EXCLUDE+=	${ARCH:Naarch64:Namd64:Narmv[67]:Ni386:Npowerpc64:Npowerpc64le
 OPTIONS_SUB=	yes
 
 GLSLANG_DESC=		glslang SPIR-V compiler
-GLSLANG_BUILD_DEPENDS=	glslang>0:graphics/glslang
+GLSLANG_LIB_DEPENDS=	libglslang.so:graphics/glslang
 GLSLANG_MESON_ENABLED=	glslang
 GLSLANG_IMPLIES=	VULKAN
 
@@ -65,7 +67,7 @@ post-patch:
 	@${REINPLACE_CMD} -e 's,/usr/share,${PREFIX}/share,' \
 		${WRKSRC}/src/vulkan/utils_gen.py
 # https://github.com/mesonbuild/meson/issues/7746
-	@${REINPLACE_CMD} "s,static:,dirs: '${LOCALBASE}/lib'\, &," \
+	@${REINPLACE_CMD} "/find.*glslang.*static/s/)/, dirs: vulkan_lib_dirs)/" \
 		${WRKSRC}/src/glsl/meson.build
 # Extract (snapshot) version from port version instead of meson.build
 	@${REINPLACE_CMD} -e "s/'git'/'${FALSE}'/" \

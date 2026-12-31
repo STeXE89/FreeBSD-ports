@@ -1,3 +1,3 @@
-TIMESTAMP = 1694949477
-SHA256 (postgresql/psqlodbc-16.00.0000.tar.gz) = afd892f89d2ecee8d3f3b2314f1bd5bf2d02201872c6e3431e5c31096eca4c8b
-SIZE (postgresql/psqlodbc-16.00.0000.tar.gz) = 946997
+TIMESTAMP = 1798377127
+SHA256 (postgresql-interfaces-psqlodbc-REL-18_00_0010_GH0.tar.gz) = 474f95c8a2bc306e770f54af3cf1e7a3de1c73023a4b8543b99a8c0eb55b931f
+SIZE (postgresql-interfaces-psqlodbc-REL-18_00_0010_GH0.tar.gz) = 1193040

@@ -1,11 +1,10 @@
 PORTNAME=	proxy2ch
-DISTVERSION=	20250614
-PORTREVISION=	1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	20261129
 CATEGORIES=	japanese www
-MASTER_SITES=	https://codeberg.org/NanashiNoGombe/${PORTNAME}/archive/v${DISTVERSION}${EXTRACT_SUFX}?dummy=/
 
-MAINTAINER=	mew14930xvi@inbox.lv
-COMMENT=	Proxy server for 5ch.net, bbspink.com and talk.jp
+MAINTAINER=	mce@FreeBSD.org
+COMMENT=	Proxy server for 5ch.io, bbspink.com and talk.jp
 WWW=		https://codeberg.org/NanashiNoGombe/proxy2ch/
 
 LICENSE=	MIT
@@ -14,7 +13,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libcurl.so:ftp/curl
 
 USES=		gmake iconv:wchar_t localbase:ldflags ssl
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	NanashiNoGombe
 USE_RC_SUBR=	${PORTNAME}
+
+WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 
 PLIST_FILES=	${DOCSDIR_REL}/README.md sbin/${PORTNAME}
 

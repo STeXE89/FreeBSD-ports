@@ -1,13 +1,16 @@
 PORTNAME=	pipewire
-DISTVERSION=	1.6.2
+DISTVERSION=	1.6.12
 CATEGORIES=	multimedia
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Server and user space API to deal with multimedia pipelines
 WWW=		https://pipewire.org/
 
+PATCH_SITES=	https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/
+PATCHFILES=	db8bb8d489c55f9e8993c1c77c11e11268ef55dc.patch:-p1
+
 LICENSE=	MIT
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	v4l_compat>0:multimedia/v4l_compat \
 		${LOCALBASE}/include/fftw3.f:math/fftw3
@@ -68,7 +71,7 @@ ONNX_DESC=		ONNX filter-graph plugin
 ONNX_LIB_DEPENDS=	libonnxruntime.so:misc/onnxruntime
 ONNX_MESON_ENABLED=	onnxruntime
 
-PULSEAUDIO_DESC=		Enable PulseAudio emulation
+PULSEAUDIO_DESC=		Enable streaming to a remote PulseAudio daemon
 PULSEAUDIO_MESON_ENABLED=	libpulse
 PULSEAUDIO_LIB_DEPENDS=		libpulse.so:audio/pulseaudio
 

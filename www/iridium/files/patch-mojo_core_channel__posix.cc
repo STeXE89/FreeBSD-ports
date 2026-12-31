@@ -1,6 +1,6 @@
---- mojo/core/channel_posix.cc.orig	2026-02-16 10:45:29 UTC
+--- mojo/core/channel_posix.cc.orig	2026-11-17 21:17:00 UTC
 +++ mojo/core/channel_posix.cc
-@@ -610,6 +610,13 @@ void Channel::OfferChannelUpgrade() {
+@@ -643,6 +643,13 @@ void Channel::OfferChannelUpgrade() {
    }
    static_cast<ChannelLinux*>(this)->OfferSharedMemUpgrade();
  }

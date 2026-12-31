@@ -1,15 +1,15 @@
---- content/browser/browser_child_process_host_impl.cc.orig	2026-02-16 10:45:29 UTC
+--- content/browser/browser_child_process_host_impl.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/browser/browser_child_process_host_impl.cc
-@@ -292,6 +292,8 @@ void BrowserChildProcessHostImpl::LaunchWithoutExtraCo
-       switches::kIPCConnectionTimeout,
+@@ -308,6 +308,8 @@ void BrowserChildProcessHostImpl::LaunchWithoutExtraCo
        switches::kLogBestEffortTasks,
+       switches::kPartitionAllocSchedulerLoopQuarantine,
        switches::kPerfettoDisableInterning,
 +      switches::kDisableUnveil,
 +      switches::kTrk,
    };
    cmd_line->CopySwitchesFrom(browser_command_line, kForwardSwitches);
  
-@@ -649,7 +651,7 @@ void BrowserChildProcessHostImpl::OnProcessLaunched() 
+@@ -662,7 +664,7 @@ void BrowserChildProcessHostImpl::OnProcessLaunched() 
            ->child_process());
  #endif
  

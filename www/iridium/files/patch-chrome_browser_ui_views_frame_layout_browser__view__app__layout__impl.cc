@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/layout/browser_view_app_layout_impl.cc.orig	2026-03-24 16:59:08 UTC
+--- chrome/browser/ui/views/frame/layout/browser_view_app_layout_impl.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/ui/views/frame/layout/browser_view_app_layout_impl.cc
-@@ -386,7 +386,7 @@ void BrowserViewAppLayoutImpl::DoPostLayoutVisualAdjus
+@@ -401,7 +401,7 @@ void BrowserViewAppLayoutImpl::DoPostLayoutVisualAdjus
  #elif BUILDFLAG(IS_WIN)
      label.SetSubpixelRenderingEnabled(false);
      label.SetAutoColorReadabilityEnabled(false);

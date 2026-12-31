@@ -5,10 +5,8 @@
     SUBDIR += coccinella
     SUBDIR += concord
     SUBDIR += conduit
-    SUBDIR += convey
+    SUBDIR += continuwuity
     SUBDIR += coyim
-    SUBDIR += cutegram
-    SUBDIR += debugtox
     SUBDIR += deltachat-desktop
     SUBDIR += dendrite
     SUBDIR += dino
@@ -16,6 +14,7 @@
     SUBDIR += dissent
     SUBDIR += echat
     SUBDIR += ejabberd
+    SUBDIR += faro
     SUBDIR += farstream
     SUBDIR += finch
     SUBDIR += flare
@@ -25,6 +24,7 @@
     SUBDIR += gajim
     SUBDIR += gloox
     SUBDIR += gomuks
+    SUBDIR += gomuks-legacy
     SUBDIR += gotktrix
     SUBDIR += gotosocial
     SUBDIR += gurk-rs
@@ -61,6 +61,7 @@
     SUBDIR += matterbridge
     SUBDIR += matterhorn
     SUBDIR += matterircd
+    SUBDIR += mautrix-signal
     SUBDIR += mautrix-whatsapp
     SUBDIR += mbpurple
     SUBDIR += mcabber
@@ -88,10 +89,10 @@
     SUBDIR += p5-Net-XMPP2
     SUBDIR += p5-Protocol-XMPP
     SUBDIR += p5-SOAP-Transport-JABBER
+    SUBDIR += parla
     SUBDIR += pecl-stomp2
     SUBDIR += pidgin
     SUBDIR += pidgin-bot-sentry
-    SUBDIR += pidgin-fetion
     SUBDIR += pidgin-hotkeys
     SUBDIR += pidgin-latex
     SUBDIR += pidgin-libnotify
@@ -121,8 +122,8 @@
     SUBDIR += py-slack-sdk
     SUBDIR += py-slackeventsapi
     SUBDIR += py-slixmpp
+    SUBDIR += py-smpplib
     SUBDIR += py-toxcore-c
-    SUBDIR += py-unmessage
     SUBDIR += py-zapzap
     SUBDIR += qTox
     SUBDIR += quaternion
@@ -141,12 +142,12 @@
     SUBDIR += signal-desktop
     SUBDIR += slack-term
     SUBDIR += snac
-    SUBDIR += spectral
     SUBDIR += ssh-chat
     SUBDIR += sshout
-    SUBDIR += tde2e
     SUBDIR += tdlib
+    SUBDIR += tdlib-purple
     SUBDIR += teams
+    SUBDIR += tele
     SUBDIR += telegram-cli
     SUBDIR += telegram-desktop
     SUBDIR += telegramqml
@@ -171,12 +172,12 @@
     SUBDIR += toxic
     SUBDIR += toxins
     SUBDIR += tuba
+    SUBDIR += tuwunel
     SUBDIR += twirssi
     SUBDIR += uTox
     SUBDIR += vqcc-gtk
     SUBDIR += xmpp-client
     SUBDIR += yume
-    SUBDIR += zkgroup
     SUBDIR += zoom
 
 .include <bsd.port.subdir.mk>

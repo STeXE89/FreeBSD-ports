@@ -1,0 +1,3 @@
+TIMESTAMP = 1797660522
+SHA256 (opentelemetry_instrumentation_aiohttp_client-0.67b2.tar.gz) = 40cfd99e0ddbd97674678a868cec3f506b7ec668b32b33ee5d261befe7828d5e
+SIZE (opentelemetry_instrumentation_aiohttp_client-0.67b2.tar.gz) = 18940

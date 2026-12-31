@@ -1,5 +1,5 @@
-TIMESTAMP = 1773168344
-SHA256 (go/textproc_qo/qo-v0.3.1/v0.3.1.mod) = 6df9839f26841510d0566037b050c39a70ea03a5e6229d69dd9210aaa642ff45
-SIZE (go/textproc_qo/qo-v0.3.1/v0.3.1.mod) = 28636
-SHA256 (go/textproc_qo/qo-v0.3.1/v0.3.1.zip) = e76b604facfae6d8b95f3a7c7463c51d20a8ed09206841c99671f843ff2b8c7f
-SIZE (go/textproc_qo/qo-v0.3.1/v0.3.1.zip) = 758530
+TIMESTAMP = 1798153342
+SHA256 (go/textproc_qo/qo-v1.0.0/v1.0.0.mod) = e93096e194a6bf70ce39e3bcb758fbf0e72e312dc5d5c44e3d42e13a0899f331
+SIZE (go/textproc_qo/qo-v1.0.0/v1.0.0.mod) = 1803
+SHA256 (go/textproc_qo/qo-v1.0.0/v1.0.0.zip) = 3f1ec2a7faeb08b61da5dbce47b228234a25630bc5c6cd38bb1200aabf9621d2
+SIZE (go/textproc_qo/qo-v1.0.0/v1.0.0.zip) = 497340

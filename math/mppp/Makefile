@@ -1,7 +1,6 @@
 PORTNAME=	mppp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.3
-PORTREVISION=	7
+DISTVERSION=	3.0.0
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -25,12 +24,11 @@ TEST_ARGS=	-DMPPP_BUILD_TESTS=ON
 BENCHMARK_ARGS=	-DMPPP_BUILD_BENCHMARKS=ON -DMPPP_BENCHMARK_FLINT=ON -DMPPP_BENCHMARK_BOOST=ON
 
 OPTIONS_DEFINE=			ARB FMT MPC MPFR SERIALIZATION
-OPTIONS_DEFAULT=		ARB FMT MPC MPFR SERIALIZATION
+OPTIONS_DEFAULT=		FMT MPC MPFR SERIALIZATION
 
-ARB_DESC=			Enable features relying on Arb
-ARB_CMAKE_BOOL=			MPPP_WITH_ARB
-ARB_LIB_DEPENDS=		libarb.so:math/arb \
-				libflint.so:math/flint2
+ARB_DESC=			Enable features relying on Arb (requires math/flint >= 3)
+ARB_CMAKE_BOOL=			MPPP_WITH_FLINT
+ARB_LIB_DEPENDS=		libflint.so:math/flint
 ARB_IMPLIES=			MPFR
 
 FMT_DESC=			Enable support for the fmt library
@@ -61,5 +59,7 @@ benchmarks: build # additionally depends on boost-libs
 		${SETENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS} ${BENCHMARK_ARGS} ${CMAKE_SOURCE_PATH} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} benchmark
+
+# tests as of 3.0.0: 100% tests passed, 0 tests failed out of 93
 
 .include <bsd.port.mk>

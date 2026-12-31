@@ -30,6 +30,7 @@
     SUBDIR += calibre
     SUBDIR += calindori
     SUBDIR += cartotheque
+    SUBDIR += cfait
     SUBDIR += cfiles
     SUBDIR += chart
     SUBDIR += cherrytree
@@ -40,6 +41,7 @@
     SUBDIR += coolreader
     SUBDIR += copyq
     SUBDIR += coregarage
+    SUBDIR += cosmic-screenshot
     SUBDIR += countdown
     SUBDIR += crengine-ng
     SUBDIR += crqt-ng
@@ -69,6 +71,7 @@
     SUBDIR += ganttproject
     SUBDIR += gcal
     SUBDIR += genius
+    SUBDIR += gitte
     SUBDIR += glabels
     SUBDIR += gnome-calendar
     SUBDIR += gnome-characters
@@ -82,36 +85,28 @@
     SUBDIR += gnome-planner
     SUBDIR += gnome-pomodoro
     SUBDIR += gnome-screenshot
-    SUBDIR += gnome-shell-extension-audio-output-switcher
     SUBDIR += gnome-shell-extension-coverflow
     SUBDIR += gnome-shell-extension-dashtodock
     SUBDIR += gnome-shell-extension-dashtopanel
-    SUBDIR += gnome-shell-extension-filesmenu
     SUBDIR += gnome-shell-extension-hidetopbar
     SUBDIR += gnome-shell-extension-lockkeys
     SUBDIR += gnome-shell-extension-manager
-    SUBDIR += gnome-shell-extension-mediaplayer
-    SUBDIR += gnome-shell-extension-panel-osd
     SUBDIR += gnome-shell-extension-recent-items
     SUBDIR += gnome-shell-extension-simple-weather
-    SUBDIR += gnome-shell-extension-trash
-    SUBDIR += gnome-shell-extension-weather
-    SUBDIR += gnome-shell-extension-windowoverlay-icons
     SUBDIR += gnome-shell-extra-extensions
     SUBDIR += gnome-sound-recorder
-    SUBDIR += gnome-todo
     SUBDIR += gnome-tweaks
     SUBDIR += gnome-utils
     SUBDIR += gnome-weather
     SUBDIR += gnote
     SUBDIR += gnotime
     SUBDIR += gnustep-wrapper
+    SUBDIR += gnutrition
     SUBDIR += go-for-it
     SUBDIR += goesimage
     SUBDIR += gpicker
     SUBDIR += grantlee-editor
     SUBDIR += grantleetheme
-    SUBDIR += growl-for-linux
     SUBDIR += gsimplecal
     SUBDIR += gtimer
     SUBDIR += gucharmap
@@ -136,10 +131,10 @@
     SUBDIR += jot
     SUBDIR += just
     SUBDIR += kaddressbook
+    SUBDIR += kaichat
     SUBDIR += kalarm
     SUBDIR += kanbanapp
     SUBDIR += kcharselect
-    SUBDIR += kchmviewer
     SUBDIR += kdeconnect-kde
     SUBDIR += kdepim
     SUBDIR += kdepim-addons
@@ -151,6 +146,7 @@
     SUBDIR += kmail
     SUBDIR += kmail-account-wizard
     SUBDIR += kodaskanna
+    SUBDIR += komodo
     SUBDIR += kongress
     SUBDIR += kontact
     SUBDIR += korganizer
@@ -159,7 +155,6 @@
     SUBDIR += ktimetracker
     SUBDIR += kweather
     SUBDIR += kweathercore
-    SUBDIR += latte-dock
     SUBDIR += lazycli
     SUBDIR += libcprime
     SUBDIR += libkdepim
@@ -178,6 +173,7 @@
     SUBDIR += lumina-photo
     SUBDIR += lumina-screenshot
     SUBDIR += lumina-textedit
+    SUBDIR += lxqt-clip
     SUBDIR += lxqt-notificationd
     SUBDIR += maliit-framework
     SUBDIR += maliit-keyboard
@@ -189,7 +185,6 @@
     SUBDIR += menumaker
     SUBDIR += merkuro
     SUBDIR += meteo
-    SUBDIR += mindforger
     SUBDIR += moregroupware
     SUBDIR += mozo
     SUBDIR += mybee-qt
@@ -205,10 +200,8 @@
     SUBDIR += notification-daemon
     SUBDIR += notify-osd
     SUBDIR += orage
-    SUBDIR += owncloudclient
     SUBDIR += p5-Data-ICal
     SUBDIR += p5-Data-ICal-DateTime
-    SUBDIR += p5-Goo
     SUBDIR += pal
     SUBDIR += parcellite
     SUBDIR += peaclock
@@ -223,6 +216,9 @@
     SUBDIR += plasma6-milou
     SUBDIR += plasma6-sddm-kcm
     SUBDIR += plasma6-xdg-desktop-portal-kde
+    SUBDIR += plasma6lts-milou
+    SUBDIR += plasma6lts-sddm-kcm
+    SUBDIR += plasma6lts-xdg-desktop-portal-kde
     SUBDIR += plopfolio
     SUBDIR += podman-desktop
     SUBDIR += preferences
@@ -236,10 +232,11 @@
     SUBDIR += py-i3-gnome-pomodoro
     SUBDIR += py-khal
     SUBDIR += py-khard
-    SUBDIR += py-paperless
+    SUBDIR += py-mss
     SUBDIR += py-paperless-ngx
     SUBDIR += py-py3status
     SUBDIR += py-pystash
+    SUBDIR += py-qmd
     SUBDIR += py-send2trash
     SUBDIR += py-taskw
     SUBDIR += py-term-background
@@ -249,6 +246,7 @@
     SUBDIR += py-vobject
     SUBDIR += py-vorta
     SUBDIR += qlipper
+    SUBDIR += qmd
     SUBDIR += qmediamanager
     SUBDIR += qownnotes
     SUBDIR += qtfeedback
@@ -260,8 +258,8 @@
     SUBDIR += rubygem-shellplay
     SUBDIR += rubygem-taskjuggler
     SUBDIR += rwpspread
-    SUBDIR += semantik
     SUBDIR += sigi
+    SUBDIR += sigye
     SUBDIR += simpleagenda
     SUBDIR += skim
     SUBDIR += sliderule
@@ -276,7 +274,6 @@
     SUBDIR += sysctlview
     SUBDIR += systempreferences
     SUBDIR += taskd
-    SUBDIR += tasksh
     SUBDIR += taskwarrior
     SUBDIR += taskwarrior-tui
     SUBDIR += tatuin
@@ -291,6 +288,7 @@
     SUBDIR += tpb
     SUBDIR += treeline
     SUBDIR += treesheets
+    SUBDIR += uchmviewer
     SUBDIR += ultralist
     SUBDIR += virt-manager
     SUBDIR += vit
@@ -326,6 +324,7 @@
     SUBDIR += zanshin
     SUBDIR += zim
     SUBDIR += zk
+    SUBDIR += znotes
     SUBDIR += zorro
 
 .include <bsd.port.subdir.mk>

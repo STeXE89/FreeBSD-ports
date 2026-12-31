@@ -1,3 +1,3 @@
-TIMESTAMP = 1773349089
-SHA256 (logstash-9.3.1-darwin-x86_64.tar.gz) = a1df7a46f36fc950ca99e2ec3a223f5b0a85b9532ee1eae6ea2822ededdcd039
-SIZE (logstash-9.3.1-darwin-x86_64.tar.gz) = 450746985
+TIMESTAMP = 1790000000
+SHA256 (logstash-9.3.8-darwin-x86_64.tar.gz) = 243f8a2ee90e3310848f00d82bb1ed4fcac1b5dc863702a0cd3c5a6db4eecba6
+SIZE (logstash-9.3.8-darwin-x86_64.tar.gz) = 457600651

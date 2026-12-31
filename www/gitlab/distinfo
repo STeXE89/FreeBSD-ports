@@ -1,6 +1,9 @@
-TIMESTAMP = 1774160367
-SHA256 (gitlab-foss-v18.10.0.tar.bz2) = 7f3e5169833a2a7bf0acdee38011be6cb47c2c5fa43e15e1bd84a8a33b92f4e0
-SIZE (gitlab-foss-v18.10.0.tar.bz2) = 134822029
-TIMESTAMP = 1774160368
-SHA256 (gitlab-v18.10.0-ee.tar.bz2) = a95edbf2c3583bc3be4198dbef0b8c21622fce74a6d6fbbdcf285acafe00c095
-SIZE (gitlab-v18.10.0-ee.tar.bz2) = 153229618
+TIMESTAMP = 1797616074
+SHA256 (gitlab-foss-v19.7.0.tar.bz2) = 50b8e71bb82519243ebe5da654f6d37f215a01210792edb6e017a6cc2c2969e4
+SIZE (gitlab-foss-v19.7.0.tar.bz2) = 155994348
+TIMESTAMP = 1797616075
+SHA256 (gitlab-v19.7.0-ee.tar.bz2) = dd3973f28a0604844816a8122b357c5786aea8a7e8647f8f0cb0f7ce0ef5e060
+SIZE (gitlab-v19.7.0-ee.tar.bz2) = 186167678
+TIMESTAMP = 1797752734
+SHA256 (yarn-offline-cache-19.7.0.tar.xz) = df29f510e9a4a76fd1c254c7107141bb9a33d653ca4dbb0dc85f81ac21cd4fe5
+SIZE (yarn-offline-cache-19.7.0.tar.xz) = 181337100

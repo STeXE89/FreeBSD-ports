@@ -1,5 +1,5 @@
-TIMESTAMP = 1765348761
-SHA256 (go/sysutils_tflint/tflint-v0.60.0/v0.60.0.mod) = 68c9d1ea82d7ed31f263d5b31cdc6930580b6ddac1fac7fba94f2b8229e8d945
-SIZE (go/sysutils_tflint/tflint-v0.60.0/v0.60.0.mod) = 9944
-SHA256 (go/sysutils_tflint/tflint-v0.60.0/v0.60.0.zip) = ca386ef7858a7ed6ade31356a2de03b2be7dc60465beb6ff79a86f0c5cdf5260
-SIZE (go/sysutils_tflint/tflint-v0.60.0/v0.60.0.zip) = 1665225
+TIMESTAMP = 1792971664
+SHA256 (go/sysutils_tflint/tflint-v0.65.0/v0.65.0.mod) = 12a5d4cdbbfa91558b1aca5394554511e30dedb43b8c7566b40c70dcf4ef9426
+SIZE (go/sysutils_tflint/tflint-v0.65.0/v0.65.0.mod) = 9511
+SHA256 (go/sysutils_tflint/tflint-v0.65.0/v0.65.0.zip) = 8eef43ba325aebb85bf08e463712fae2be81a1609dfd14e40239dfe6fec9d563
+SIZE (go/sysutils_tflint/tflint-v0.65.0/v0.65.0.zip) = 1681910

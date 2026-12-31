@@ -1,6 +1,6 @@
---- chrome/browser/web_applications/policy/web_app_policy_manager.cc.orig	2026-02-16 10:45:29 UTC
+--- chrome/browser/web_applications/policy/web_app_policy_manager.cc.orig	2026-08-13 16:48:13 UTC
 +++ chrome/browser/web_applications/policy/web_app_policy_manager.cc
-@@ -123,7 +123,7 @@ GetPreinstalledWebAppsMappingForTesting() {
+@@ -125,7 +125,7 @@ GetPreinstalledWebAppsMappingForTesting() {
  namespace web_app {
  
  BASE_FEATURE(kDesktopPWAsForceUnregisterOSIntegration,

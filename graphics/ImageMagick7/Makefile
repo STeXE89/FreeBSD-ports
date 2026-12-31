@@ -1,11 +1,11 @@
 PORTNAME=	ImageMagick
-DISTVERSION=	7.1.2-16
+DISTVERSION=	7.1.2-39
 CATEGORIES=	graphics perl5
 MASTER_SITES=	https://ftp.acc.umu.se/mirror/imagemagick.org/ftp/releases/ \
 		https://mirror.dogado.de/imagemagick/releases/ \
 		https://mirror.checkdomain.de/imagemagick/releases/ \
 		https://ftp.icm.edu.pl/pub/unix/graphics/ImageMagick/releases/ \
-		https://imagemagick.org/archive/releases/
+		https://download.imagemagick.org/archive/releases/
 PKGNAMESUFFIX=	7
 
 MAINTAINER=	desktop@FreeBSD.org
@@ -13,7 +13,7 @@ COMMENT=	Image processing tools
 WWW=		https://imagemagick.org/
 
 LICENSE=	APACHE20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 LIB_DEPENDS=	libltdl.so:devel/libltdl	\
 		libzstd.so:archivers/zstd	\
@@ -34,7 +34,7 @@ USES=		cpe gettext-runtime gmake gnome libtool:keepla localbase \
 		pathfix perl5 pkgconfig:both shebangfix tar:xz
 CPE_PRODUCT=	imagemagick
 CPE_VENDOR=	imagemagick
-SHEBANG_FILES=	www/source/examples.pl
+SHEBANG_FILES=	www/source/examples.perl
 GNU_CONFIGURE=	yes
 CONFIGURE_ENV=	MAKE=${MAKE_CMD}
 CONFIGURE_ARGS=	--without-dps \
@@ -288,8 +288,13 @@ RUN_DEPENDS+=	gsfonts>=0:print/gsfonts
 .endif
 
 .if ${PORT_OPTIONS:MFFMPEG}
+. if ${FLAVOR:U} == x11
 BUILD_DEPENDS+=		ffmpeg:multimedia/ffmpeg
 RUN_DEPENDS+=		ffmpeg:multimedia/ffmpeg
+. else
+BUILD_DEPENDS+=		ffmpeg:multimedia/ffmpeg@nox11
+RUN_DEPENDS+=		ffmpeg:multimedia/ffmpeg@nox11
+. endif
 .endif
 
 .if ${PORT_OPTIONS:MDOCS}

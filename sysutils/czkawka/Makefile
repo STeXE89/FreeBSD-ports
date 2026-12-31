@@ -1,6 +1,6 @@
 PORTNAME=	czkawka
-DISTVERSION=	11.0.0
-PORTREVISION=	1
+DISTVERSION=	12.0.2
+PORTREVISION=	2
 CATEGORIES=	sysutils
 
 MAINTAINER=	uzsolt@FreeBSD.org
@@ -29,9 +29,16 @@ PLIST_FILES=	bin/${PORTNAME}_cli \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka-symbolic.svg \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka.Devel.svg \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka.svg \
-		share/icons/hicolor/scalable/apps/io.github.qarmin.czkawka.krokiet.svg \
+		share/icons/hicolor/scalable/apps/io.github.qarmin.krokiet.svg \
 		share/metainfo/com.github.qarmin.czkawka.metainfo.xml \
 		share/metainfo/io.github.qarmin.krokiet.metainfo.xml
+
+.include <bsd.port.pre.mk>
+
+.if ${ARCH:Marmv?}
+LTO_UNSAFE=	yes
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_LTO=false
+.endif
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/data/*.desktop \
@@ -43,4 +50,4 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/data/*.metainfo.xml \
 		${STAGEDIR}${PREFIX}/share/metainfo
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>

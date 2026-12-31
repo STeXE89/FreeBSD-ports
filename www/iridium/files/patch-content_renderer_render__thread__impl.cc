@@ -1,6 +1,6 @@
---- content/renderer/render_thread_impl.cc.orig	2026-03-24 16:59:08 UTC
+--- content/renderer/render_thread_impl.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/renderer/render_thread_impl.cc
-@@ -201,6 +201,8 @@
+@@ -207,6 +207,8 @@
  
  #if BUILDFLAG(IS_APPLE)
  #include <malloc/malloc.h>
@@ -9,8 +9,8 @@
  #else
  #include <malloc.h>
  #endif
-@@ -922,7 +924,7 @@ media::GpuVideoAcceleratorFactories* RenderThreadImpl:
-       /*lose_context_when_out_of_memory=*/true);
+@@ -994,7 +996,7 @@ media::GpuVideoAcceleratorFactories* RenderThreadImpl:
+           viz::command_buffer_metrics::ContextType::MEDIA);
  
    const bool enable_video_decode_accelerator =
 -#if BUILDFLAG(IS_LINUX)
@@ -18,7 +18,7 @@
        base::FeatureList::IsEnabled(media::kAcceleratedVideoDecodeLinux) &&
  #endif  // BUILDFLAG(IS_LINUX)
        !cmd_line->HasSwitch(switches::kDisableAcceleratedVideoDecode) &&
-@@ -931,7 +933,7 @@ media::GpuVideoAcceleratorFactories* RenderThreadImpl:
+@@ -1003,7 +1005,7 @@ media::GpuVideoAcceleratorFactories* RenderThreadImpl:
         gpu::kGpuFeatureStatusEnabled);
  
    const bool enable_video_encode_accelerator =
@@ -27,7 +27,7 @@
        base::FeatureList::IsEnabled(media::kAcceleratedVideoEncodeLinux) &&
  #else
        !cmd_line->HasSwitch(switches::kDisableAcceleratedVideoEncode) &&
-@@ -1620,7 +1622,7 @@ RenderThreadImpl::CreateMediaMojoCodecFactory(
+@@ -1750,7 +1752,7 @@ RenderThreadImpl::CreateMediaMojoCodecFactory(
      bool enable_video_encode_accelerator) {
    mojo::PendingRemote<media::mojom::VideoEncodeAcceleratorProvider>
        vea_provider;

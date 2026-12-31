@@ -62,6 +62,7 @@ IPV6_CONFIGURE_OFF=	--disable-inet6
 
 JACK_LIB_DEPENDS=	libjack.so:audio/jack
 JACK_CONFIGURE_OFF=	--disable-jack
+JACK_BROKEN=		does not compile with recent ffmpeg due to deprecated API
 
 JPEG_USES=		jpeg
 JPEG_CONFIGURE_OFF=	--disable-jpeg
@@ -138,6 +139,7 @@ V4L_CONFIGURE_ON=	--enable-tv-v4l1 --enable-tv-v4l2 --extra-libs="-lv4l1 -lv4l2"
 
 VDPAU_LIB_DEPENDS=	libvdpau.so:multimedia/libvdpau
 VDPAU_CONFIGURE_OFF=	--disable-vdpau
+VDPAU_BROKEN=		does not compile at present
 
 VPX_LIB_DEPENDS=	libvpx.so:multimedia/libvpx
 VPX_CONFIGURE_ENABLE=	libvpx-lavc

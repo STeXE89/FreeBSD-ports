@@ -1,5 +1,5 @@
 PORTNAME=	check_mk_agent
-PORTVERSION=	2.4.0p20
+PORTVERSION=	2.5.0p15
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://raw.githubusercontent.com/Checkmk/checkmk/${_TAG}/agents/:agent \
 		https://raw.githubusercontent.com/Checkmk/checkmk/${_TAG}/doc/agents/:doc \
@@ -21,8 +21,11 @@ RUN_DEPENDS=	bash:shells/bash \
 		statgrab:devel/libstatgrab \
 		wget:ftp/wget
 
-USES=		perl5 python:run shebangfix
+USES=		cpe perl5 python:run shebangfix
 USE_PERL5=	run
+CPE_PRODUCT=	checkmk
+CPE_VERSION=	${PORTVERSION:C/p.*//}
+CPE_UPDATE=	${PORTVERSION:C/^[^p]*//}
 
 SHEBANG_FILES=	${_CHECKMK_AGENT}
 
@@ -48,14 +51,12 @@ OPTIONS_DEFINE=	DOCS
 _CHECKMK_AGENT=		${PORTNAME}.freebsd
 _CHECKMK_LIBDIR=	${PREFIX}/lib/check_mk_agent
 _CHECKMK_CONFDIR=	${PREFIX}/etc/check_mk
-_CHECKMK_VARDIR=	/var/db/check_mk_agent
-_TAG=			7e6a4f8
+_TAG=			9a826f7
 
 post-patch:
 	@${REINPLACE_CMD} \
 		-e 's|/usr/local/lib/check_mk_agent|${_CHECKMK_LIBDIR}|' \
-		-e 's|/etc/check_mk|${_CHECKMK_CONFDIR}|' \
-		-e 's|/var/lib/check_mk_agent|${_CHECKMK_VARDIR}|' \
+		-e 's|/usr/local/etc/check_mk|${_CHECKMK_CONFDIR}|' \
 		-e 's|/usr/local|${LOCALBASE}|g' \
 		${WRKSRC}/${_CHECKMK_AGENT}
 

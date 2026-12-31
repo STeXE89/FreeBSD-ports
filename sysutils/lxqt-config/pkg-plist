@@ -182,6 +182,7 @@ share/icons/hicolor/48x48/apps/brightnesssettings.svg
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_en_GB.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_es.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_et.qm
+%%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_eu.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_fi.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_fr.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-file-associations/lxqt-config-file-associations_gl.qm
@@ -271,6 +272,7 @@ share/icons/hicolor/48x48/apps/brightnesssettings.svg
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_de.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_el.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_en_GB.qm
+%%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_eo.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_es.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_et.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_eu.qm
@@ -302,9 +304,11 @@ share/icons/hicolor/48x48/apps/brightnesssettings.svg
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_si.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_sk_SK.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_sl.qm
+%%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_sr.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_sv.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_tr.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_uk.qm
+%%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_vi.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_zh_CN.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-locale/lxqt-config-locale_zh_TW.qm
 %%LXQT_TRANSLATIONS%%/lxqt-config-monitor/lxqt-config-monitor_ar.qm

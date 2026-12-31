@@ -1,7 +1,6 @@
 PORTNAME=	primp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.3
-PORTREVISION=	1
+DISTVERSION=	2.1.0
 CATEGORIES=	www
 #MASTER_SITES=	PYPI # conflicts with USES=cargo
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -34,13 +33,11 @@ CARGO_TEST=	no
 
 BINARY_ALIAS=	cc=${FILESDIR}/cc
 
-TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ENV=	${MAKE_ENV} \
+		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ARGS=	--disable-plugin-autoload -p asyncio
 TEST_WRKSRC=	${WRKSRC}/tests
 
-# tests as of 1.1.3:
-# Results (12.34s):
-#          3 failed
-#        765 passed
-#          3 warnings
+# tests as of 2.1.0: 625 passed in 27.95s
 
 .include <bsd.port.mk>

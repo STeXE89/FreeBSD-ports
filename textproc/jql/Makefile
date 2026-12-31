@@ -1,6 +1,6 @@
 PORTNAME=	jql
 DISTVERSIONPREFIX=	jql-v
-DISTVERSION=	8.0.10
+DISTVERSION=	9.0.6
 PORTREVISION=	1
 CATEGORIES=	textproc
 
@@ -11,118 +11,124 @@ WWW=		https://github.com/yamafaktory/jql
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE-MIT
 
+BROKEN_i386=	fails to link: ld: error: undefined symbol: __atomic_load
+
 USES=		cargo
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	yamafaktory
 
-CARGO_CRATES=	aho-corasick-1.1.4 \
+CARGO_CRATES=	aho-corasick-1.1.5 \
 		alloca-0.4.0 \
+		allocator-api2-0.2.22 \
 		anes-0.1.6 \
-		anstream-0.6.21 \
-		anstyle-1.0.13 \
-		anstyle-parse-0.2.7 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		anyhow-1.0.100 \
-		ar_archive_writer-0.2.0 \
-		autocfg-1.5.0 \
-		bumpalo-3.19.1 \
-		bytes-1.11.0 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		anyhow-1.0.105 \
+		ar_archive_writer-0.5.5 \
+		autocfg-1.5.1 \
+		bumpalo-3.20.4 \
 		cast-0.3.0 \
-		cc-1.2.53 \
-		cfg-if-1.0.4 \
+		cc-1.13.0 \
+		cfg-if-1.0.5 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
-		clap-4.5.54 \
-		clap_builder-4.5.54 \
-		clap_derive-4.5.49 \
-		clap_lex-0.7.7 \
-		colorchoice-1.0.4 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
+		colorchoice-1.0.6 \
 		colored_json-5.0.0 \
-		criterion-0.8.1 \
-		criterion-plot-0.8.1 \
-		crossbeam-deque-0.8.6 \
-		crossbeam-epoch-0.9.18 \
-		crossbeam-utils-0.8.21 \
+		criterion-0.8.2 \
+		criterion-plot-0.8.2 \
+		crossbeam-deque-0.8.8 \
+		crossbeam-epoch-0.9.21 \
+		crossbeam-utils-0.8.23 \
 		crunchy-0.2.4 \
-		either-1.15.0 \
-		equivalent-1.0.2 \
-		find-msvc-tools-0.1.8 \
+		either-1.19.0 \
+		equivalent-1.0.3 \
+		find-msvc-tools-0.1.17 \
+		float-cmp-0.10.0 \
+		foldhash-0.2.0 \
+		futures-core-0.3.34 \
+		futures-task-0.3.34 \
+		futures-util-0.3.34 \
 		half-2.7.1 \
+		halfbrown-0.4.0 \
 		hashbrown-0.16.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
-		indexmap-2.13.0 \
+		indexmap-2.14.2 \
 		is_terminal_polyfill-1.70.2 \
 		itertools-0.13.0 \
-		itoa-1.0.17 \
-		js-sys-0.3.85 \
-		libc-0.2.180 \
-		memchr-2.7.6 \
+		itoa-1.0.19 \
+		js-sys-0.3.107 \
+		libc-0.2.191 \
+		libmimalloc-sys-0.1.49 \
+		memchr-2.8.4 \
+		mimalloc-0.1.52 \
 		num-traits-0.2.19 \
-		object-0.32.2 \
-		once_cell-1.21.3 \
+		object-0.39.1 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
 		page_size-0.6.0 \
-		pin-project-lite-0.2.16 \
+		pin-project-lite-0.2.19 \
 		plotters-0.3.7 \
 		plotters-backend-0.3.7 \
 		plotters-svg-0.3.7 \
-		proc-macro2-1.0.105 \
-		psm-0.1.28 \
-		quote-1.0.43 \
-		rayon-1.11.0 \
+		proc-macro2-1.0.107 \
+		psm-0.1.32 \
+		quote-1.0.47 \
+		rayon-1.12.0 \
 		rayon-core-1.13.0 \
-		regex-1.12.2 \
-		regex-automata-0.4.13 \
-		regex-syntax-0.8.8 \
-		rustversion-1.0.22 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
+		rustversion-1.0.23 \
+		ryu-1.0.23 \
 		same-file-1.0.6 \
-		serde-1.0.228 \
-		serde_core-1.0.228 \
-		serde_derive-1.0.228 \
-		serde_json-1.0.149 \
+		serde-1.0.229 \
+		serde_core-1.0.229 \
+		serde_derive-1.0.229 \
+		serde_json-1.0.157 \
 		serde_stacker-0.1.14 \
-		shlex-1.3.0 \
-		stacker-0.1.22 \
+		shlex-2.0.1 \
+		simd-json-0.19.0 \
+		simdutf8-0.1.5 \
+		slab-0.4.12 \
+		stacker-0.1.25 \
 		strsim-0.11.1 \
-		syn-2.0.114 \
-		thiserror-2.0.18 \
-		thiserror-impl-2.0.18 \
+		syn-2.0.119 \
+		syn-3.0.10 \
+		thiserror-2.0.21 \
+		thiserror-impl-2.0.21 \
 		tinytemplate-1.2.1 \
-		tokio-1.49.0 \
-		tokio-macros-2.6.0 \
-		unicode-ident-1.0.22 \
+		unicode-ident-1.0.27 \
 		utf8parse-0.2.2 \
-		walkdir-2.5.0 \
-		wasm-bindgen-0.2.108 \
-		wasm-bindgen-macro-0.2.108 \
-		wasm-bindgen-macro-support-0.2.108 \
-		wasm-bindgen-shared-0.2.108 \
-		web-sys-0.3.85 \
+		value-trait-0.12.3 \
+		walkdir-2.5.1 \
+		wasm-bindgen-0.2.130 \
+		wasm-bindgen-macro-0.2.130 \
+		wasm-bindgen-macro-support-0.2.130 \
+		wasm-bindgen-shared-0.2.130 \
+		web-sys-0.3.107 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
 		winapi-util-0.1.11 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
 		windows-link-0.2.1 \
-		windows-sys-0.59.0 \
+		windows-link-0.101.0 \
 		windows-sys-0.61.2 \
-		windows-targets-0.52.6 \
-		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_msvc-0.52.6 \
-		windows_i686_gnu-0.52.6 \
-		windows_i686_gnullvm-0.52.6 \
-		windows_i686_msvc-0.52.6 \
-		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_msvc-0.52.6 \
-		winnow-0.7.14 \
+		windows-sys-0.101.0 \
+		winnow-1.0.5 \
 		yansi-1.0.1 \
-		zerocopy-0.8.33 \
-		zerocopy-derive-0.8.33 \
-		zmij-1.0.16
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
+		zmij-1.0.23
 PLIST_FILES=	bin/${PORTNAME}
 
 do-install:

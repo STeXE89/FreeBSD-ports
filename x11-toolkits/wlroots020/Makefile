@@ -1,5 +1,5 @@
 PORTNAME=	wlroots
-DISTVERSION=	0.20.0-rc5
+DISTVERSION=	0.20.3
 CATEGORIES=	x11-toolkits
 PKGNAMESUFFIX=	020
 
@@ -15,6 +15,7 @@ BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto \
 LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libwayland-server.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
+RUN_DEPENDS=	wayland-protocols>0:graphics/wayland-protocols
 
 USES=		compiler:c11 gl meson pkgconfig xorg
 USE_GITLAB=	yes

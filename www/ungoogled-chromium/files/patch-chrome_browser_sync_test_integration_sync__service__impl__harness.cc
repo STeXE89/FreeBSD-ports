@@ -1,6 +1,6 @@
---- chrome/browser/sync/test/integration/sync_service_impl_harness.cc.orig	2026-02-15 10:01:45 UTC
+--- chrome/browser/sync/test/integration/sync_service_impl_harness.cc.orig	2026-11-30 23:13:46 UTC
 +++ chrome/browser/sync/test/integration/sync_service_impl_harness.cc
-@@ -491,7 +491,7 @@ bool SyncServiceImplHarness::EnableHistorySyncNoWaitFo
+@@ -482,7 +482,7 @@ bool SyncServiceImplHarness::EnableHistorySyncNoWaitFo
    // Tabs and history are bundled together in the same toggle.
    service()->GetUserSettings()->SetSelectedType(
        syncer::UserSelectableType::kTabs, true);

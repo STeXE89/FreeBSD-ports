@@ -1,33 +1,33 @@
---- content/browser/renderer_host/render_process_host_impl_receiver_bindings.cc.orig	2026-03-15 18:32:51 UTC
+--- content/browser/renderer_host/render_process_host_impl_receiver_bindings.cc.orig	2026-11-17 11:49:09 UTC
 +++ content/browser/renderer_host/render_process_host_impl_receiver_bindings.cc
-@@ -52,7 +52,7 @@
- #include "third_party/blink/public/mojom/android_font_lookup/android_font_lookup.mojom.h"
- #endif
+@@ -59,7 +59,7 @@
+ #include "content/browser/renderer_host/p2p/socket_dispatcher_host.h"
+ #endif  // BUILDFLAG(IS_P2P_ENABLED)
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  #include "components/services/font/public/mojom/font_service.mojom.h"  // nogncheck
  #include "content/browser/font_service.h"  // nogncheck
  #endif
-@@ -74,7 +74,7 @@
+@@ -81,7 +81,7 @@
  #include "content/public/common/font_cache_win.mojom.h"
  #endif
  
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  #include "components/services/font_data/font_data_service_impl.h"
  #endif
  
-@@ -341,7 +341,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
+@@ -356,7 +356,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
      }
    }
  
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
    if (features::IsFontDataServiceEnabled()) {
      if (auto font_data_receiver =
              receiver.As<font_data_service::mojom::FontDataService>()) {
-@@ -352,7 +352,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
+@@ -367,7 +367,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
    }
  #endif
  
@@ -36,7 +36,7 @@
    if (auto font_receiver = receiver.As<font_service::mojom::FontService>()) {
      ConnectToFontService(std::move(font_receiver));
      return;
-@@ -380,7 +380,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
+@@ -395,7 +395,7 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHost
    }
  #endif
  

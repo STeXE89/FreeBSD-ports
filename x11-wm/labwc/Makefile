@@ -1,5 +1,5 @@
 PORTNAME=	labwc
-DISTVERSION=	0.9.6
+DISTVERSION=	0.20.4
 CATEGORIES=	x11-wm wayland
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -12,7 +12,7 @@ BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto \
 		wayland-protocols>=1.39:graphics/wayland-protocols
 LIB_DEPENDS=	libpng.so:graphics/png \
 		libwayland-server.so:graphics/wayland \
-		libwlroots-0.19.so:x11-toolkits/wlroots019 \
+		libwlroots-0.20.so:x11-toolkits/wlroots020 \
 		libinput.so:x11/libinput \
 		libxkbcommon.so:x11/libxkbcommon
 
@@ -22,6 +22,7 @@ USE_GITLAB=	nodefault
 USE_GNOME=	cairo libxml2 pango
 USE_XORG=	pixman
 GL_TUPLE=	https://gitlab.freedesktop.org:vyivel:libsfdo:v0.1.4:libsfdo/subprojects/libsfdo-basedir
+MESON_DISABLED=	systemd-session
 PLIST_FILES=	bin/${PORTNAME} \
 		bin/lab-sensible-terminal \
 		bin/labnag \
@@ -50,11 +51,13 @@ MANPAGES_PLIST_FILES=	share/man/man1/${PORTNAME}.1.gz \
 			share/man/man5/${PORTNAME}-actions.5.gz \
 			share/man/man5/${PORTNAME}-config.5.gz \
 			share/man/man5/${PORTNAME}-menu.5.gz \
-			share/man/man5/${PORTNAME}-theme.5.gz
+			share/man/man5/${PORTNAME}-theme.5.gz \
+			share/man/man7/${PORTNAME}-philosophy.7.gz
 
 NLS_USES=		gettext
 NLS_MESON_ENABLED=	nls
 NLS_PLIST_FILES=	share/locale/ar/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/az/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ca/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/cs/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/da/LC_MESSAGES/${PORTNAME}.mo \
@@ -68,15 +71,18 @@ NLS_PLIST_FILES=	share/locale/ar/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/fr/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/gl/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/he/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/hi/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/hr/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/hu/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/id/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/it/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ja/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ka/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/kab/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/kk/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ko/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/lt/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/lv/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ms/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/nl/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/pa/LC_MESSAGES/${PORTNAME}.mo \
@@ -85,7 +91,9 @@ NLS_PLIST_FILES=	share/locale/ar/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/pt_BR/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/ru/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/sk/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/sr_Latn/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/sv/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/te/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/tr/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/uk/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/vi/LC_MESSAGES/${PORTNAME}.mo \

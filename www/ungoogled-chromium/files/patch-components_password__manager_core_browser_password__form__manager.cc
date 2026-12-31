@@ -1,6 +1,6 @@
---- components/password_manager/core/browser/password_form_manager.cc.orig	2025-12-06 13:30:52 UTC
+--- components/password_manager/core/browser/password_form_manager.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/password_manager/core/browser/password_form_manager.cc
-@@ -235,7 +235,7 @@ bool ShouldUploadCrowdsourcingVotes(const FormOrDigest
+@@ -240,7 +240,7 @@ bool ShouldUploadCrowdsourcingVotes(const FormOrDigest
    return false;
  }
  
@@ -9,7 +9,7 @@
  bool ShouldShowKeychainErrorBubble(
      std::optional<PasswordStoreBackendError> backend_error) {
    if (!backend_error.has_value()) {
-@@ -936,7 +936,7 @@ void PasswordFormManager::OnFetchCompleted() {
+@@ -952,7 +952,7 @@ void PasswordFormManager::OnFetchCompleted() {
          error.value().type);
    }
  

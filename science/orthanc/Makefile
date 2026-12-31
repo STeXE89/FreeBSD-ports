@@ -5,7 +5,7 @@ CATEGORIES=	science
 MASTER_SITES=	https://orthanc.uclouvain.be/downloads/sources/orthanc/
 DISTNAME=	Orthanc-${PORTVERSION}
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	longros@FreeBSD.org
 COMMENT=	Lightweight DICOM server for healthcare and medical research
 WWW=		https://www.orthanc-server.com/
 
@@ -13,7 +13,8 @@ LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	protoc:devel/protobuf \
-		googletest>0:devel/googletest
+		googletest>0:devel/googletest \
+		dcmtk>=3.7.0_1:graphics/dcmtk
 LIB_DEPENDS=	libboost_atomic.so:devel/boost-libs \
 		libcivetweb.so:www/civetweb \
 		libcurl.so:ftp/curl \
@@ -24,12 +25,13 @@ LIB_DEPENDS=	libboost_atomic.so:devel/boost-libs \
 		libpugixml.so:textproc/pugixml \
 		libuuid.so:misc/libuuid
 
-USES=		cmake gnome iconv jpeg lua python:build sqlite ssl
+USES=		cmake cpe gnome iconv jpeg lua python:build sqlite ssl
+
+CPE_VENDOR=	orthanc-server
 
 USE_RC_SUBR=	orthanc
 
-# Keep in sync with graphics/dcmtk version
-CMAKE_ARGS=	-DDCMTK_DICTIONARY_DIR:STRING=${LOCALBASE}/share/dcmtk-3.6.9
+CMAKE_ARGS=	-DDCMTK_DICTIONARY_DIR:STRING=${LOCALBASE}/share/dcmtk
 CMAKE_ON=	USE_SYSTEM_BOOST USE_SYSTEM_CIVETWEB USE_SYSTEM_DCMTK \
 		USE_SYSTEM_GOOGLE_TEST USE_SYSTEM_JSONCPP USE_SYSTEM_LIBICONV \
 		USE_SYSTEM_LIBJPEG USE_SYSTEM_LIBPNG USE_SYSTEM_LUA \

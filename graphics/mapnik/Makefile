@@ -1,12 +1,15 @@
 PORTNAME=	mapnik
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.1.3
-PORTREVISION=	2
+DISTVERSION=	4.3.2
+PORTREVISION=	3
 CATEGORIES=	graphics geography
+
+PATCH_SITES=	https://github.com/mapnik/mapnik/commit/
+PATCHFILES=	af6f249333ee1c536a9765da9b90347b304b9e43.patch:-p1
 
 MAINTAINER=	hummeltech@sherpaguru.com
 COMMENT=	Free Toolkit For Developing Mapping Applications
-WWW=		http://www.mapnik.org/
+WWW=		https://www.mapnik.org/
 
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/COPYING
@@ -23,16 +26,17 @@ RUN_DEPENDS=	dejavu>0:x11-fonts/dejavu
 USE_GITHUB=	yes
 GH_TUPLE=	catchorg:Catch2:v2.13.10:catch2/test/catch2 \
 		mapbox:geometry.hpp:c83a2ab:geometry_hpp/deps/mapbox/geometry \
-		mapbox:polylabel:0121820:polylabel/deps/mapbox/polylabel \
 		mapbox:variant:a2a4858:variant/deps/mapbox/variant \
 		mapnik:mapnik-vector-tile:5a0cfbb:mapnik_vector_tile/deps/mapbox/mapnik-vector-tile \
+		mapnik:polylabel:1edc167:polylabel/deps/mapbox/polylabel \
 		mapnik:test-data:5716a27:test_data/test/data
 
-USES=		compiler:c++20-lang cmake:testing gnome pkgconfig
+USES=		compiler:c++20-lang cmake:testing cpe gnome pkgconfig ssl
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
 
 CMAKE_ARGS=	-DFONTS_INSTALL_DIR:PATH=share/fonts/dejavu
+CMAKE_OFF=	CMAKE_CXX_SCAN_FOR_MODULES
 CMAKE_ON=	USE_EXTERNAL_MAPBOX_PROTOZERO
 
 OPTIONS_DEFINE=		CAIRO DOCS JPEG PNG PROJ TIFF WEBP AVIF

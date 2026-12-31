@@ -1,11 +1,11 @@
 PORTNAME=	hotkeys
 PORTVERSION=	0.5.7.1
-PORTREVISION=	22
+PORTREVISION=	24
 CATEGORIES=	misc
 MASTER_SITES=	https://BSDforge.com/projects/source/misc/hotkeys/${PORTVERSION}/
 DISTNAME=	hotkeys_${PORTVERSION}
 
-MAINTAINER=	portmaster@BSDforge.com
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Allows usage of special keys on internet/multimedia keyboards
 WWW=		http://ypwong.org/hotkeys/
 
@@ -16,7 +16,7 @@ LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz \
 		libfreetype.so:print/freetype2 \
 		libfontconfig.so:x11-fonts/fontconfig
 
-USES=		bdb gettext-runtime gmake gnome xorg
+USES=		bdb:18 gettext-runtime gmake gnome xorg
 USE_GNOME=	glib20 libxml2 pango
 USE_XORG=	x11 xext xft xinerama xkbfile xmu
 

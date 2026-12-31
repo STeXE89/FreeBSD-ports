@@ -1,6 +1,5 @@
 PORTNAME=	h2o
-DISTVERSIONPREFIX=	v
-DISTVERSION=	2.3.0-dev.20260228
+DISTVERSION=	20261221
 CATEGORIES=	www
 
 MAINTAINER=	dch@FreeBSD.org
@@ -13,19 +12,21 @@ LICENSE_COMB=	multi
 BROKEN_armv6=	fails to compile: asm_arm.inc:139:36: '.syntax divided' arm assembly not supported
 BROKEN_armv7=	fails to compile: asm_arm.inc:139:36: '.syntax divided' arm assembly not supported
 
-LIB_DEPENDS=	libhiredis.so:databases/hiredis \
+LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
+		libhiredis.so:databases/hiredis \
+		libuv.so:devel/libuv \
 		libyaml.so:textproc/libyaml
 
 USES=		cmake compiler:c11 cpe pathfix perl5 pkgconfig shebangfix ssl
 CPE_VENDOR=	dena
 USE_GITHUB=	yes
-GH_TAGNAME=	725e54b
+GH_TAGNAME=	0272e6409b2d0fa5d1d135ae2983a1a729a92188
 USE_LDCONFIG=	YES
 USE_RC_SUBR=	${PORTNAME}
 
 SHEBANG_FILES=	share/h2o/start_server
 
-CMAKE_ON=	BUILD_SHARED_LIBS
+CMAKE_ON=	BUILD_SHARED_LIBS WITH_BROTLI
 
 EXTRACT_AFTER_ARGS=	--exclude deps/hiredis --exclude deps/yaml/include
 

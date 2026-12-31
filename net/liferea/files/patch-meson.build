@@ -1,0 +1,45 @@
+commit c82dc6867fe20995b4c9b8edc2aa84a3d0627a09
+Author: Christoph Moench-Tegeder <cmt@burggraben.net>
+
+    Adapt for FreeBSD ports
+    
+    - llvm/clang does not know about -Wno-analyzer-infinite-loop
+    - our libadwaita-1 is still at 1.8.5, but working fine with liferea
+
+diff --git meson.build meson.build
+index 1d1d5ced..a4412722 100644
+--- meson.build
++++ meson.build
+@@ -3,10 +3,10 @@ project('liferea', 'c',
+   meson_version: '>= 0.62.0'
+ )
+ 
+-add_project_arguments(
+-  '-Wno-analyzer-infinite-loop',
+-  language: 'c'
+-)
++# add_project_arguments(
++#   '-Wno-analyzer-infinite-loop',
++#   language: 'c'
++# )
+ 
+ gnome = import('gnome')
+ i18n = import('i18n')
+@@ -42,7 +42,7 @@ liferea_deps = [
+   dependency('glib-2.0', version: '>= 2.74.0'),
+   dependency('gsettings-desktop-schemas'),
+   dependency('gtk4', version: '>= 4.12.0'),
+-  dependency('libadwaita-1', version: '>=1.9'),
++  dependency('libadwaita-1', version: '>=1.8.5'),
+   dependency('json-glib-1.0', version: '>= 1.6'),
+   dependency('libxml-2.0', version: '>= 2.6.12'),
+   dependency('libxslt', version: '>= 1.1.19'),
+@@ -143,7 +143,7 @@ endforeach
+ 
+ install_subdir('plugins', install_dir: libdir)
+ install_subdir('css', install_dir: datadir)
+-install_subdir('opml', install_dir: datadir)
++install_subdir('opml', install_dir: datadir, exclude_files: ['update.sh'])
+ install_subdir('resources/help', install_dir: datadir)
+ 
+ dbus_service_file = configure_file(

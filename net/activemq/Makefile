@@ -1,11 +1,10 @@
 PORTNAME=	activemq
-DISTVERSION=	6.2.0
-PORTREVISION=	1
+DISTVERSION=	6.4.1
 CATEGORIES=	net java
 MASTER_SITES=	APACHE/${PORTNAME}/${DISTVERSION}
 DISTNAME=	apache-${PORTNAME}-${DISTVERSION}-bin
 
-MAINTAINER=	james@elstone.net
+MAINTAINER=	vvd@FreeBSD.org
 COMMENT=	Messaging and Integration Patterns provider
 WWW=		https://activemq.apache.org
 
@@ -14,17 +13,22 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cpe java
 CPE_VENDOR=	apache
-JAVA_VERSION=	21 17
+JAVA_VERSION=	17+
 USE_RC_SUBR=	${PORTNAME}
 
 NO_ARCH=	yes
 NO_BUILD=	yes
-SUB_LIST=	JAVA_HOME=${JAVA_HOME}
+SUB_LIST=	JAVA_HOME=${JAVA_HOME} \
+		AMQUSER=${USERS:[1]} \
+		AMQGROUP=${GROUPS:[1]}
 
 WRKSRC=		${WRKDIR}/apache-${PORTNAME}-${DISTVERSION}
 
 USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
+
+PLIST_SUB=	AMQUSER=${USERS:[1]} \
+		AMQGROUP=${GROUPS:[1]}
 
 PORTDATA=	*
 PORTDOCS=	*
@@ -36,10 +40,10 @@ do-install:
 	${REINPLACE_CMD} -i '' -e 's|$${sys:activemq.data}/audit.log|$${sys:activemq.logs}/audit.log|g; \
 			s|$${sys:activemq.data}/activemq.log|$${sys:activemq.logs}/activemq.log|g' \
 		${WRKSRC}/conf/log4j2.properties
-	${MKDIR} ${STAGEDIR}${ETCDIR} \
+	${MKDIR} ${STAGEDIR}${ETCDIR}/jetty \
 		 ${STAGEDIR}${DATADIR}/bin \
 		 ${STAGEDIR}/var/db/${PORTNAME}
-	cd ${WRKSRC}/conf && for f in *; do \
+	cd ${WRKSRC}/conf && for f in *.* jetty/*; do \
 		${INSTALL_DATA} ${WRKSRC}/conf/$$f ${STAGEDIR}${ETCDIR}/$$f.sample; \
 	done
 	${INSTALL_SCRIPT} ${WRKSRC}/bin/activemq* ${STAGEDIR}${DATADIR}/bin

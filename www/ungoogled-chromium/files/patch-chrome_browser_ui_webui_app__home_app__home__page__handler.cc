@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/app_home/app_home_page_handler.cc.orig	2026-01-16 13:40:34 UTC
+--- chrome/browser/ui/webui/app_home/app_home_page_handler.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/ui/webui/app_home/app_home_page_handler.cc
-@@ -62,7 +62,7 @@
+@@ -65,7 +65,7 @@
  #include "ui/base/window_open_disposition_utils.h"
  #include "url/gurl.h"
  

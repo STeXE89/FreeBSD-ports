@@ -1,5 +1,6 @@
 PORTNAME=	nettle
 PORTVERSION=	3.10.2
+PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	GNU \
 		https://www.lysator.liu.se/~nisse/archive/
@@ -33,13 +34,6 @@ OPTIONS_DEFINE=	DOCS EXAMPLES
 EXAMPLES_CFLAGS=	-I${OPENSSLINC}
 EXAMPLES_USES=		ssl
 EXAMPLES_EXTRA_PATCHES_OFF=	${PATCHDIR}/extra-patch-Makefile.in
-
-.include <bsd.port.options.mk>
-
-.if ${ARCH} == "mips64"
-post-patch:
-	@${REINPLACE_CMD} -e 's|__sgi|__unix__|' ${WRKSRC}/configure
-.endif
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/lib*.so

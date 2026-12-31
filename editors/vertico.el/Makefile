@@ -1,36 +1,39 @@
 PORTNAME=	vertico.el
-DISTVERSION=	2.5
-PORTREVISION=	1
+DISTVERSION=	2.15
 CATEGORIES=	editors elisp
-PKGNAMESUFFIX=	${EMACS_PKGNAMESUFFIX}
 
-MAINTAINER=	pat@patmaddox.com
+MAINTAINER=	patmaddox@FreeBSD.org
 COMMENT=	VERTical Interactive COmpletion for Emacs
 WWW=		https://github.com/minad/vertico
 
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	compat.el${EMACS_PKGNAMESUFFIX}>=30.1.0.0:misc/compat.el@${EMACS_FLAVOR}
+RUN_DEPENDS=	compat.el>=31.0.0.0:misc/compat.el
 
-USES=		emacs
+USES=		emacs:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	minad
 GH_PROJECT=	vertico
 
+CONFLICTS_INSTALL=	vertico.el-emacs_*
+
 NO_ARCH=	yes
 
-ELISP_FILES=	${WRKSRC}/*.el ${WRKSRC}/extensions/*.el
+ELISP_FILES=	${WRKSRC}/*.el
 
 OPTIONS_DEFINE=	DOCS
 
+post-extract:
+	${MV} ${WRKSRC}/extensions/*.el ${WRKSRC}
+
 do-build:
-	${EMACS_CMD} -q --batch -L ${WRKSRC} -L ${WRKSRC}/extensions \
-		-f batch-byte-compile ${ELISP_FILES}
+	${EMACS_CMD} -q --batch -f loaddefs-generate-batch \
+		${WRKSRC}/vertico-autoloads.el ${WRKSRC}
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}/vertico
-	${INSTALL_DATA} ${ELISP_FILES} ${ELISP_FILES:S/.el$$/.elc/} \
+	${INSTALL_DATA} ${ELISP_FILES} \
 		${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}/vertico
 
 post-install-DOCS-on:

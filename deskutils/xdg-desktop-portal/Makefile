@@ -1,5 +1,5 @@
 PORTNAME=	xdg-desktop-portal
-DISTVERSION=	1.20.3
+DISTVERSION=	1.22.2
 CATEGORIES=	deskutils
 
 MAINTAINER=	arrowd@FreeBSD.org
@@ -16,11 +16,14 @@ LIB_DEPENDS=	libfuse3.so:filesystems/fusefs-libs3 \
 		libpipewire-0.3.so:multimedia/pipewire \
 		libportal.so:deskutils/libportal
 
-USES=		gettext-tools gmake gnome gstreamer meson pkgconfig \
+USES=		cpe gettext-tools gmake gnome gstreamer meson pkgconfig \
 		python:build shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	flatpak
 USE_GNOME=	gdkpixbuf glib20
+USE_GITLAB=	nodefault
+GL_TUPLE=	https://gitlab.gnome.org:arrowd:libglnx:c210033e145361b5f5125d79dff4f901c01aa3f7:libglnx/subprojects/libglnx \
+		https://gitlab.gnome.org:GNOME:gvdb:c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab:gvdb/subprojects/gvdb
 
 SHEBANG_FILES=	src/generate-method-info.py
 
@@ -36,6 +39,8 @@ OPTIONS_SUB=	yes
 
 MANPAGES_BUILD_DEPENDS=	rst2man:textproc/py-docutils
 MANPAGES_MESON_ENABLED=	man-pages
+
+CPE_VENDOR=	flatpak
 
 post-install:
 	@${RM} -r ${STAGEDIR}${PREFIX}/lib/systemd

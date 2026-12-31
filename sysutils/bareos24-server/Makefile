@@ -1,7 +1,7 @@
 PORTNAME=	bareos
 DISTVERSIONPREFIX=	Release/
-DISTVERSION=	24.0.8
-PORTREVISION?=	1
+DISTVERSION=	24.0.13
+PORTREVISION?=	0
 CATEGORIES?=	sysutils
 PKGNAMEPREFIX?=	#
 PKGNAMESUFFIX?=	24-server
@@ -10,7 +10,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT?=	Backup archiving recovery open sourced (server)
 WWW=		https://www.bareos.org/
 
-LICENSE=	AGPLv3 LGPL3
+LICENSE=	AGPL-3.0-only LGPL-3.0-only
 LICENSE_COMB=	multi
 
 CONFLICTS?=	bareos23-server bareos-server
@@ -53,7 +53,7 @@ NDMP_DESC=		Enable build of NDMP support
 SCSICRYPTO_DESC=	Build LTO AME crypto plugin
 
 .if ${PKGNAMESUFFIX} == "24-server"
-ONLY_FOR_ARCHS=		aarch64 amd64
+ONLY_FOR_ARCHS=		aarch64 amd64 powerpc64 powerpc64le
 
 OPTIONS_DEFINE=		MTX PYTHON LMDB NDMP NLS SCSICRYPTO
 OPTIONS_DEFAULT+=	LMDB PGSQL SCSICRYPTO

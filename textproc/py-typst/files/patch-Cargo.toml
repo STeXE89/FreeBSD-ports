@@ -1,12 +1,10 @@
---- Cargo.toml.orig	2025-12-19 20:11:31 UTC
+--- Cargo.toml.orig	2026-07-14 18:17:29 UTC
 +++ Cargo.toml
-@@ -27,8 +27,7 @@ typst-kit = { version = "0.14.1", features = [
- typst = "0.14.1"
- typst-kit = { version = "0.14.1", features = [
-   "downloads",
--  "embed-fonts",
+@@ -31,7 +31,6 @@ typst-kit = { version = "0.15.0", features = [
+   "scan-fonts",
+   "system-downloader",
+   "system-packages",
 -  "vendor-openssl",
-+  "embed-fonts"
  ] }
- typst-pdf = "0.14.1"
- typst-svg = "0.14.1"
+ typst-pdf = "0.15.0"
+ typst-svg = "0.15.0"

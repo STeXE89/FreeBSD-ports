@@ -1,5 +1,6 @@
 PORTNAME=	libmicrohttpd
-DISTVERSION=	1.0.2
+DISTVERSION=	1.0.11
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	GNU
 
@@ -10,17 +11,21 @@ WWW=		https://www.gnu.org/software/libmicrohttpd/
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		cpe libtool localbase pathfix
-USE_LDCONFIG=	yes
+USES=		cpe libtool localbase pathfix pkgconfig
 CPE_VENDOR=	gnu
+USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
 
-INFO=		libmicrohttpd libmicrohttpd-tutorial
-INSTALL_TARGET=	install-strip
-TEST_TARGET=	check
+LDFLAGS+=	-lexecinfo
 
-CONFIGURE_ARGS=	--disable-examples
+INFO=		libmicrohttpd libmicrohttpd-tutorial
+
+TEST_TARGET=	check
+INSTALL_TARGET=	install-strip
+
+CONFIGURE_ARGS=		--disable-examples \
+			--disable-static
 
 OPTIONS_DEFINE=		GNUTLS TESTCURL
 OPTIONS_DEFAULT=	GNUTLS

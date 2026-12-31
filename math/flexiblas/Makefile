@@ -1,14 +1,13 @@
 PORTNAME=	flexiblas
-PORTVERSION=	3.5.0
-DISTVERSIONPREFIX=	v
+PORTVERSION=	3.6.0
 CATEGORIES=	math
-#MASTER_SITES=	https://csc.mpi-magdeburg.mpg.de/mpcsc/software/flexiblas/
+MASTER_SITES=	https://github.com/mpimd-csc/flexiblas/releases/download/v${PORTVERSION}/
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	BLAS and LAPACK wrapper library with runtime exchangable backends
 WWW=		https://www.mpi-magdeburg.mpg.de/projects/flexiblas
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-or-later
 
 LIB_DEPENDS=	libblas.so:math/blas	\
 		libblis.so:math/blis	\
@@ -17,10 +16,10 @@ LIB_DEPENDS=	libblas.so:math/blas	\
 USES=		cmake:testing fortran python tar:xz
 CMAKE_ARGS=	-DLTO:BOOL=OFF
 
-USE_GITLAB=	yes
-GL_SITE=	https://gitlab.mpi-magdeburg.mpg.de/
-GL_ACCOUNT=	software
-GL_PROJECT=	${PORTNAME}-release
+#USE_GITLAB=	yes
+#GL_SITE=	https://gitlab.mpi-magdeburg.mpg.de/
+#GL_ACCOUNT=	software
+#GL_PROJECT=	${PORTNAME}-release
 
 CONFIGURE_ENV=	PYTHON_EXECUTABLE=${PYTHON_CMD}
 USE_LDCONFIG=	yes
@@ -40,11 +39,16 @@ EXAMPLES_CMAKE_OFF=	-DEXAMPLES:BOOL=OFF
 
 .if exists(${LOCALBASE}/lib/libatlas.so)
 LIB_DEPENDS+=	libatlas.so:math/atlas
-PLIST_SUB+=	OPENBLAS="@comment " ATLAS=""
+PLIST_SUB+=	OPENBLASOPENMP="@comment " OPENBLASPTHREAD="@comment " ATLAS=""
 .else
 LIB_DEPENDS+=	libcblas.so:math/cblas	\
 		libopenblas.so:math/openblas
-PLIST_SUB+=	OPENBLAS="" ATLAS="@comment "
+PLIST_SUB+=	ATLAS="@comment "
+.if exists(/usr/include/omp.h)
+PLIST_SUB+=	OPENBLASOPENMP="" OPENBLASPTHREAD="@comment " ATLAS="@comment "
+.else
+PLIST_SUB+=	OPENBLASOPENMP="@comment " OPENBLASPTHREAD="" ATLAS="@comment "
+.endif
 .endif
 
 post-install:

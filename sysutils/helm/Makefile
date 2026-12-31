@@ -1,5 +1,5 @@
 PORTNAME=	helm
-PORTVERSION=	3.20.1
+PORTVERSION=	3.22.2
 DISTVERSIONPREFIX=	v
 CATEGORIES=	sysutils
 
@@ -11,12 +11,12 @@ LICENSE=	APACHE20
 
 RUN_DEPENDS=	kubectl:sysutils/kubectl
 
-USES=		cpe go:1.25+,modules tar:xz
+USES=		cpe go:modules tar:xz
 
 GO_MODULE=	github.com/${PORTNAME}/${PORTNAME}/v3
 GO_PKGNAME=	k8s.io/helm
 GO_BUILDFLAGS=	-ldflags="-X helm.sh/helm/v3/internal/version.version=v${PORTVERSION} \
-		-X helm.sh/helm/v3/internal/version.gitCommit=a2369ca71c0ef633bf6e4fccd66d634eb379b371"
+		-X helm.sh/helm/v3/internal/version.gitCommit=408a02119ceab973b89c93f17bd2b00400dc9ae5"
 GO_TARGET=	./cmd/${PORTNAME}
 
 PLIST_FILES=	${GO_TARGET:C/.\/cmd/bin/}

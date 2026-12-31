@@ -1,8 +1,8 @@
 PORTNAME=	mujs
-DISTVERSION=	1.3.8
+DISTVERSION=	1.3.11
 PORTREVISION=	1
 CATEGORIES=	lang devel
-MASTER_SITES=	https://codeberg.org/ccxvii/mujs/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/ \
+MASTER_SITES=	https://mujs.com/downloads/ \
 		https://www.unicode.org/Public/16.0.0/ucd/:unicode
 DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 DISTFILES=	UnicodeData.txt:unicode \
@@ -27,9 +27,7 @@ USE_LDCONFIG=	yes
 
 CPE_VENDOR=	artifex
 
-WRKSRC=		${WRKDIR}/${PORTNAME}
-
-LDFLAGS=	-Wl,-soname=libmujs.so
+LDFLAGS+=	-Wl,-soname=libmujs.so
 
 ALL_TARGET=	build/release/mujs \
 		build/release/libmujs.so \

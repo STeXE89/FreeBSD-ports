@@ -1,6 +1,6 @@
 PORTNAME=	tar
 DISTVERSION=	1.35
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	archivers sysutils
 MASTER_SITES=	GNU
 PKGNAMEPREFIX=	g
@@ -9,7 +9,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	GNU version of the traditional tape archiver
 WWW=		https://www.gnu.org/software/tar/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		charsetfix cpe iconv:${STATIC_ARGS} localbase tar:xz

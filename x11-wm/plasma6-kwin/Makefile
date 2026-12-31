@@ -1,21 +1,27 @@
 PORTNAME=	kwin
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	2
 CATEGORIES=	x11-wm kde kde-plasma
+PATCH_SITES=	https://invent.kde.org/plasma/kwin/-/commit/
+PATCHFILES=	610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch:-p1
 
 COMMENT=	Easy to use, but flexible, Wayland Compositor
 MAINTAINER=	kde@FreeBSD.org
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/input.h:devel/evdev-proto \
 		hwdata>0:misc/hwdata \
-		wayland-protocols>0:graphics/wayland-protocols
+		vulkan-headers>=0:graphics/vulkan-headers \
+		wayland-protocols>0:graphics/wayland-protocols \
+		Xwayland:x11-servers/xwayland
 LIB_DEPENDS=	libdisplay-info.so:sysutils/libdisplay-info \
 		libdrm.so:graphics/libdrm \
 		libepoxy.so:graphics/libepoxy \
 		libinput.so:x11/libinput \
 		liblcms2.so:graphics/lcms2 \
 		libpipewire-0.3.so:multimedia/pipewire \
-		libqaccessibilityclient-qt6.so:accessibility/libqaccessibilityclient@qt6 \
+		libqaccessibilityclient-qt6.so:accessibility/libqaccessibilityclient \
 		libudev.so:devel/libudev-devd \
+		libvulkan.so:graphics/vulkan-loader \
 		libwayland-client.so:graphics/wayland \
 		libxcb-icccm.so:x11/xcb-util-wm \
 		libxcb-keysyms.so:x11/xcb-util-keysyms \
@@ -34,11 +40,10 @@ USE_KDE=	auth colorscheme config \
 		notifications package runner service svg wayland widgetsaddons \
 		windowsystem xmlgui \
 		ecm:build plasma-wayland-protocols:build \
-		aurorae:run breeze:run
+		aurorae:run breeze:run milou:run
 USE_QT=		base declarative multimedia sensors tools wayland
 USE_XORG=	ice sm x11 xcb xext xi
 
-DATADIR=	${PREFIX}/share/kwin-wayland
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 SHEBANG_FILES=	src/plugins/strip-effect-metadata.py
 

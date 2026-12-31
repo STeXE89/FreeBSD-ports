@@ -1,53 +1,48 @@
 PORTNAME=	bbdb
-DISTVERSIONPREFIX=	v
-DISTVERSION=	3.2.2a
-PORTREVISION=	12
+DISTVERSION=	3.3.0
 CATEGORIES=	databases elisp
-PKGNAMESUFFIX=	${EMACS_PKGNAMESUFFIX}
+# Savannah has been unreliable and github.com/emacsmirror/bbdb no longer mirrors
+# tags, so host the cgit snapshot of the v3.3.0 tag.
+MASTER_SITES=	LOCAL/jrm
 
-MAINTAINER=	emacs@FreeBSD.org
+MAINTAINER=	jrm@FreeBSD.org
 COMMENT=	Big Brother Database
 WWW=		https://savannah.nongnu.org/projects/bbdb/
 
 LICENSE=	GPLv3+
 
-BUILD_DEPENDS=	texi2dvi:print/texinfo
-
-USES=		autoreconf emacs
-USE_GITHUB=	yes
-GH_ACCOUNT=	emacsmirror
-GH_TAGNAME=	a50c89a
+USES=		autoreconf emacs:build gmake makeinfo
 
 BBDB_LISPDIR=	${EMACS_SITE_LISPDIR}/${PORTNAME}
 GNU_CONFIGURE=	yes
 
-CONFLICTS_INSTALL=	bbdb bbdb-emacs_* # share/doc/bbdb/bbdb.pdf
+CONFLICTS_INSTALL=	bbdb-emacs_*
 
-# Do not install the info file.  Upstream has yet to add any real content to it.
-#INFO=		bbdb
-PORTDOCS=	bbdb.pdf
 NO_ARCH=	yes
+
+INFO=		bbdb
 PLIST_SUB+=	BBDB_LISPDIR=${BBDB_LISPDIR}
+PORTDOCS=	bbdb.pdf
 
-OPTIONS_DEFINE=	DOCS
-DOCS_USES=	tex
-DOCS_USE=	TEX=latex:build
-DOCS_CONFIGURE_ENABLE=	docs
+OPTIONS_DEFINE=		DOCS
+DOCS_USES=		tex
+DOCS_USE=		TEX=latex:build
+DOCS_CONFIGURE_ENABLE=	pdf
 
-# See http://lists.nongnu.org/archive/html/bbdb-user/2018-11/msg00003.html
-.if ${FLAVOR:U} != devel_full && ${FLAVOR:U} != devel_nox
-post-configure:
-	${REINPLACE_CMD} -e '/[[:blank:]]*--eval '\''(setq byte-compile-dest-file-function (lambda (_) "$$@"))'\'' \\/d' \
-		${WRKSRC}/lisp/Makefile
-.endif
+# Upstream's bbdb-loaddefs.el is not picked up by the FreeBSD autoload loader,
+# which only loads *-autoloads.el.  Generate this after the upstream build,
+# which refuses to run if bbdb-autoloads.el exists.
+post-build:
+	${EMACS_CMD} -q --batch --eval '(loaddefs-generate \
+		"${WRKSRC}/lisp" "${WRKSRC}/lisp/bbdb-autoloads.el" \
+		(list "${WRKSRC}/lisp/bbdb-loaddefs.el"))'
 
 do-install:
-	@${MKDIR} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}
-	${INSTALL_DATA} ${WRKSRC}/lisp/*.el ${WRKSRC}/lisp/*.elc \
-		${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}
-# Do not install the info file.  Upstream has yet to add any real content to it.
-#	${INSTALL_DATA} ${WRKSRC}/doc/${PORTNAME}.info \
-#		${STAGEDIR}${PREFIX}/${INFO_PATH}
+	@${MKDIR} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR} ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/lisp/*.el ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}
+	${INSTALL_DATA} ${WRKSRC}/doc/${PORTNAME}.info ${STAGEDIR}${PREFIX}/${INFO_PATH}
+	${INSTALL_DATA} ${WRKSRC}/tex/bbdb.sty ${STAGEDIR}${DATADIR}
+	${RM} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}/bbdb-genloaddefs.el
 
 do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

@@ -1,12 +1,17 @@
 PORTNAME=	pinot
-PORTVERSION=	1.23
+PORTVERSION=	1.24
+PORTREVISION=	3
 CATEGORIES=	deskutils
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Personal search and metasearch for the Free Desktop
 WWW=		https://github.com/FabriceColin/pinot/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on expired and vulnerable textproc/antiword
+EXPIRATION_DATE=2026-12-31
 
 BUILD_DEPENDS=	desktop-file-install:devel/desktop-file-utils	\
 		update-mime-database:misc/shared-mime-info
@@ -36,9 +41,9 @@ RUN_DEPENDS=	update-mime-database:misc/shared-mime-info	\
 USE_GITHUB=	yes
 GH_ACCOUNT=	FabriceColin
 
-USES=		compiler:c++11-lang autoreconf gettext gnome libarchive	\
+USES=		compiler:c++17-lang autoreconf gettext gnome libarchive	\
 		libtool localbase pkgconfig python shebangfix sqlite:3 ssl xorg
-USE_CXXSTD=	c++11
+USE_CXXSTD=	c++17
 USE_XORG=	pixman
 USE_GNOME=	atkmm cairo cairomm gdkpixbuf glibmm gtk30 gtkmm30	\
 		libsigc++20 libxml2 pangomm

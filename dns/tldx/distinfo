@@ -1,5 +1,5 @@
-TIMESTAMP = 1768661190
-SHA256 (go/dns_tldx/tldx-v1.3.4/v1.3.4.mod) = ccf1bb8a8b3354386fdcabf4a67fec169af17fcfcf700fe9d5d1067fab0dc156
-SIZE (go/dns_tldx/tldx-v1.3.4/v1.3.4.mod) = 2414
-SHA256 (go/dns_tldx/tldx-v1.3.4/v1.3.4.zip) = 1d8e81775e276f7d5e586b00a87e545bb7f16aa96d7a140bde87116b857dfdeb
-SIZE (go/dns_tldx/tldx-v1.3.4/v1.3.4.zip) = 6370027
+TIMESTAMP = 1797616637
+SHA256 (go/dns_tldx/tldx-v1.7.0/v1.7.0.mod) = 83570a7a558eff8fb023bce7d6040c25e00614ddffa2aa5d0ceb3208c1a46776
+SIZE (go/dns_tldx/tldx-v1.7.0/v1.7.0.mod) = 2370
+SHA256 (go/dns_tldx/tldx-v1.7.0/v1.7.0.zip) = b86fab2249acda67a409ed17e1e3218b538d68d4a3266b78c5e73d28ad4e2917
+SIZE (go/dns_tldx/tldx-v1.7.0/v1.7.0.zip) = 5957903

@@ -1,6 +1,6 @@
---- ui/base/resource/resource_bundle.cc.orig	2026-01-14 08:33:23 UTC
+--- ui/base/resource/resource_bundle.cc.orig	2026-10-18 13:29:39 UTC
 +++ ui/base/resource/resource_bundle.cc
-@@ -996,7 +996,7 @@ void ResourceBundle::ReloadFonts() {
+@@ -1004,7 +1004,7 @@ void ResourceBundle::ReloadFonts() {
  }
  
  ResourceScaleFactor ResourceBundle::GetMaxResourceScaleFactor() const {

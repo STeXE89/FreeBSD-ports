@@ -1,6 +1,6 @@
 PORTNAME=	please
 DISTVERSIONPREFIX=	v
-DISTVERSION=	17.28.0
+DISTVERSION=	17.37.0
 PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://raw.githubusercontent.com/thought-machine/please/${DISTVERSIONFULL}/
@@ -11,7 +11,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	High-performance extensible build system for reproducible builds
 WWW=		https://please.build/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	armv7 i386
@@ -22,7 +22,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		git:devel/git \
 		protoc:devel/protobuf
 
-USES=		go:modules
+USES=		go:1.27+,modules
 GO_MODULE=	github.com/thought-machine/please
 GO_TARGET=	src/please.go:please \
 		tools/build_langserver/langserver_main.go:build_langserver \

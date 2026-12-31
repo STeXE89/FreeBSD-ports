@@ -1,7 +1,6 @@
 PORTNAME=	gosec
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.22.10
-PORTREVISION=	6
+DISTVERSION=	2.31.0
 CATEGORIES=	security devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,6 +15,8 @@ USES=		go:modules
 
 GO_MODULE=	github.com/securego/gosec/v2
 GO_TARGET=	./cmd/${PORTNAME}
+# TestRules uses sample Go code that imports modules not vendored in the project
+GO_TESTFLAGS+=	-skip TestRules
 
 PLIST_FILES=	bin/${PORTNAME}
 

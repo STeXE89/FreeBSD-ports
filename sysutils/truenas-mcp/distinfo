@@ -1,0 +1,5 @@
+TIMESTAMP = 1798111605
+SHA256 (go/sysutils_truenas-mcp/truenas-mcp-v1.0.2/v1.0.2.mod) = d69937beccbed52e3aaa17ee89e8ed3ffea9920b040d59afe7c1f9d1299d6ba9
+SIZE (go/sysutils_truenas-mcp/truenas-mcp-v1.0.2/v1.0.2.mod) = 1521
+SHA256 (go/sysutils_truenas-mcp/truenas-mcp-v1.0.2/v1.0.2.zip) = 1fdffb01fa6b39eee7e3908fb22711b969ed4b9ccb96b73acdb1ba138f4c0f48
+SIZE (go/sysutils_truenas-mcp/truenas-mcp-v1.0.2/v1.0.2.zip) = 1588867

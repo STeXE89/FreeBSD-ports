@@ -1,6 +1,5 @@
 PORTNAME=	protobuf-java
-DISTVERSION=	4.33.5
-PORTREVISION=	1
+DISTVERSION=	4.36.0
 CATEGORIES=	devel java
 MASTER_SITES=	https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/${DISTVERSION}/
 EXTRACT_SUFX=	.jar
@@ -13,7 +12,9 @@ WWW=		https://protobuf.dev/ \
 
 LICENSE=	BSD3CLAUSE
 
-USES=		java
+USES=		cpe java
+CPE_UPDATE=	-
+CPE_VENDOR=	google
 
 EXTRACT_CMD=	${CP}
 EXTRACT_BEFORE_ARGS=

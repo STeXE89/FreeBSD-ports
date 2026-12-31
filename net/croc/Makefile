@@ -1,7 +1,6 @@
 PORTNAME=	croc
-PORTVERSION=	10.3.1
 DISTVERSIONPREFIX=	v
-PORTREVISION=	5
+DISTVERSION=	11.7.5
 CATEGORIES=	net
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -11,10 +10,11 @@ WWW=		https://github.com/schollz/croc
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	schollz
 USE_RC_SUBR=	croc
 
-GO_MODULE=	github.com/schollz/croc/v10
+GO_MODULE=	github.com/schollz/croc/v11
 
 PLIST_FILES=	bin/croc
 

@@ -1,7 +1,6 @@
 PORTNAME=	pgmetrics
-PORTVERSION=	1.19.0
+PORTVERSION=	1.20.0
 DISTVERSIONPREFIX=v
-PORTREVISION=	2
 CATEGORIES=	databases
 
 MAINTAINER=	girgen@FreeBSD.org
@@ -10,7 +9,7 @@ WWW=		https://pgmetrics.io/
 
 LICENSE=	APACHE20
 
-USES=		go:modules,1.25+
+USES=		go:modules
 
 GO_MODULE=	github.com/rapidloop/pgmetrics
 

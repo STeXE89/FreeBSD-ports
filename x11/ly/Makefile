@@ -1,10 +1,9 @@
 PORTNAME=	ly
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.2
+DISTVERSION=	1.5.1
 CATEGORIES=	x11
-MASTER_SITES=	https://codeberg.org/fairyglade/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
-MAINTAINER=	bapt@FreeBSD.org
+MAINTAINER=	kenrap@FreeBSD.org
 COMMENT=	TUI (ncurses-like) display manager for X and Wayland
 WWW=		https://codeberg.org/fairyglade/ly
 
@@ -13,11 +12,11 @@ LICENSE_FILE=	${WRKSRC}/license.md
 
 USES=		zig pkgconfig xorg
 USE_XORG=	xcb
-WRKSRC=		${WRKDIR}/${PORTNAME}
 
 SUB_FILES=	pkg-message
 
-USE_GITHUB=	yes
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	fairyglade
 
 ZIG_ARGS=	-Dprefix_directory="${PREFIX}" \
 		-Dconfig_directory="${PREFIX}/etc" \
@@ -36,7 +35,7 @@ post-install:
 	${REINPLACE_CMD} 's,$$PREFIX_DIRECTORY,${PREFIX},g; \
 		s,$$CONFIG_DIRECTORY,${PREFIX}/etc,g ; \
 		s,^brightness_down_cmd = .*,brightness_down_cmd = /usr/bin/backlight - 10, ; \
-		s,^brightness_up_cmd = .*,brightness_down_cmd = /usr/bin/backlight + 10, ; \
+		s,^brightness_up_cmd = .*,brightness_up_cmd = /usr/bin/backlight + 10, ; \
 		s,$$PLATFORM_SHUTDOWN_ARG,-p,g' \
 		${WRKSRC}/res/config.ini
 	${INSTALL_DATA} ${WRKSRC}/res/config.ini ${STAGEDIR}${ETCDIR}/config.ini.sample

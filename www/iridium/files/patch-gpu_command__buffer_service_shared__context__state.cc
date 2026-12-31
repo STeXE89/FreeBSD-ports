@@ -1,29 +1,29 @@
---- gpu/command_buffer/service/shared_context_state.cc.orig	2026-02-16 10:45:29 UTC
+--- gpu/command_buffer/service/shared_context_state.cc.orig	2026-11-17 21:17:00 UTC
 +++ gpu/command_buffer/service/shared_context_state.cc
-@@ -61,7 +61,7 @@
+@@ -68,7 +68,7 @@
  #include "gpu/vulkan/vulkan_implementation.h"
  #include "gpu/vulkan/vulkan_util.h"
  
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
  #include "gpu/command_buffer/service/external_semaphore_pool.h"
  #endif
  
-@@ -304,7 +304,7 @@ SharedContextState::SharedContextState(
+@@ -307,7 +307,7 @@ SharedContextState::SharedContextState(
+ #endif
    ) {
      if (vk_context_provider_) {
- #if BUILDFLAG(ENABLE_VULKAN) && \
--    (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN))
-+    (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD))
+-#if BUILDFLAG(ENABLE_VULKAN) && (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA))
++#if BUILDFLAG(ENABLE_VULKAN) && (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD))
        external_semaphore_pool_ = std::make_unique<ExternalSemaphorePool>(this);
  #endif
      }
-@@ -345,7 +345,7 @@ SharedContextState::~SharedContextState() {
+@@ -347,7 +347,7 @@ SharedContextState::~SharedContextState() {
+     UnbindCacheFromCurrentOpenGLContext();
    }
  
- #if BUILDFLAG(ENABLE_VULKAN) && \
--    (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN))
-+    (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD))
+-#if BUILDFLAG(ENABLE_VULKAN) && (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA))
++#if BUILDFLAG(ENABLE_VULKAN) && (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD))
    external_semaphore_pool_.reset();
  #endif
  

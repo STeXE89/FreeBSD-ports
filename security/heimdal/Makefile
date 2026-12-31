@@ -1,6 +1,6 @@
 PORTNAME=	heimdal
 PORTVERSION=	7.8.0
-PORTREVISION=	8
+PORTREVISION=	12
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/heimdal/heimdal/releases/download/${DISTNAME}/
 
@@ -62,11 +62,11 @@ OPTIONS_SUB=	yes
 IPV6_CONFIGURE_WITH=	ipv6
 
 BDB_DESC=		Enable BerkeleyDB KDC backend support
-BDB_USES=		bdb:5 localbase
-BDB_CONFIGURE_ENV=	ac_cv_header_db${BDB_VER}_db_h=yes \
-			ac_cv_func_db_create=yes \
+BDB_USES=		bdb:18 localbase
+BDB_CONFIGURE_ENV=	ac_cv_func_db_create=yes \
 			ac_cv_funclib_db_create="-l${BDB_LIB_NAME}"
-BDB_CONFIGURE_ON=	--disable-ndbm-db
+BDB_CONFIGURE_ON=	--disable-ndbm-db \
+			--with-berkeley-db-include="${BDB_INCLUDE_DIR}"
 BDB_CONFIGURE_ENV_OFF=	ac_cv_header_db_h=yes \
 			ac_cv_func_db_create=no \
 			ac_cv_funclib_db_create=no
@@ -74,7 +74,9 @@ BDB_CONFIGURE_OFF=	--enable-ndbm-db
 
 LMDB_DESC=		Enable LMDB KDC backend support
 LMDB_CONFIGURE_ENABLE=	mdb_db
-LMDB_LIB_DEPENDS=	liblmdb.so:databases/lmdb
+LMDB_CPPFLAGS=		-I${LOCALBASE}/lmdb0/include
+LMDB_LDFLAGS=		-L${LOCALBASE}/lmdb0/lib
+LMDB_LIB_DEPENDS=	liblmdb0.so:databases/lmdb0
 
 SQLITE_DESC=		Enable SQLite KDC backend support
 SQLITE_USES=		sqlite

@@ -1,8 +1,7 @@
 PORTNAME=	tsduck
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.43
-DISTVERSIONSUFFIX=	-4549
-PORTREVISION=	4
+DISTVERSION=	3.46
+DISTVERSIONSUFFIX=	-5001
 CATEGORIES=	multimedia
 
 MAINTAINER=	thierry@lelegard.fr
@@ -10,8 +9,7 @@ COMMENT=	Reference framework for MPEG transport streams
 WWW=		https://tsduck.io
 
 LICENSE=	BSD2CLAUSE
-
-BROKEN_FreeBSD_13=	requires OpenSSL 3.0
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	bash:shells/bash \
 		coreutils>0:sysutils/coreutils \
@@ -22,7 +20,6 @@ BUILD_DEPENDS=	bash:shells/bash \
 		rubygem-asciidoctor>0:textproc/rubygem-asciidoctor \
 		rubygem-rouge>0:textproc/rubygem-rouge \
 		str>0:devel/str
-
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libpcsclite.so:devel/pcsc-lite \
 		librist.so:multimedia/librist \
@@ -42,11 +39,6 @@ BINARY_ALIAS=	python=${PYTHON_CMD}
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_SUB=	yes
-
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MDOCS}
-ALL_TARGET+=	docs-html
-.endif
+DOCS_VARS=	ALL_TARGET+=docs-html
 
 .include <bsd.port.mk>

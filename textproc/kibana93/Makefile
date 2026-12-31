@@ -1,10 +1,11 @@
 PORTNAME=	kibana
-DISTVERSION=	9.3.1
+DISTVERSION=	9.3.8
 DISTVERSIONSUFFIX=	-linux-x86_64
+PORTREVISION=	1
 CATEGORIES=	textproc www
 MASTER_SITES=	https://artifacts.elastic.co/downloads/kibana/ \
 		LOCAL/vvd/elastic
-PKGNAMESUFFIX=	93
+PKGNAMESUFFIX=	${DISTVERSION:R:S|.||}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	elastic@FreeBSD.org
@@ -12,6 +13,9 @@ COMMENT=	Browser-based analytics and search interface to Elasticsearch (${DISTVE
 WWW=		https://www.elastic.co/products/kibana
 
 LICENSE=	APACHE20
+
+DEPRECATED=	Support for ${DISTVERSION:R}.x has ended 04 Aug 2026 - use ${PORTNAME}94 or ${PORTNAME}95 instead
+EXPIRATION_DATE=	2026-12-31
 
 BUILD_DEPENDS=	npm-node${NODEJS_VERSION}>=11.10.0:www/npm-node${NODEJS_VERSION}
 LIB_DEPENDS=	libre2.so:devel/re2 \
@@ -25,11 +29,11 @@ GH_TUPLE=	nodejs:nan:v${_NODE_NAN_VER}:node_nan \
 		uhop:node-re2:${_NODE_RE2_VER}:node_re2
 USE_RC_SUBR=	${PORTNAME}
 
-CONFLICTS=	${PORTNAME}8 ${PORTNAME}91 ${PORTNAME}92
+CONFLICTS=	${PORTNAME}*
 
 WWWDIR=		${PREFIX}/www/${PORTNAME}${PKGNAMESUFFIX}
 
-PORTSCOUT=	limit:^9\.3\.
+PORTSCOUT=	limit:^${DISTVERSION:R:S|.|\.|}\.
 
 SUB_FILES=	pkg-deinstall pkg-message
 SUB_LIST=	BINDIR=${PREFIX}/bin \
@@ -54,9 +58,9 @@ BINS=	kibana-encryption-keys kibana-health-gateway kibana-keystore \
 
 #######################################################################
 # Set node-nan version here
-_NODE_NAN_VER=	2.25.0
+_NODE_NAN_VER=	2.29.0
 # Set node-re version here
-_NODE_RE2_VER=	1.23.3
+_NODE_RE2_VER=	1.26.1
 #######################################################################
 
 _NODECMD=	${LOCALBASE}/bin/node --version

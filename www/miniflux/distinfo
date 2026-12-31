@@ -1,5 +1,5 @@
-TIMESTAMP = 1773671266
-SHA256 (go/www_miniflux/miniflux-v2-2.2.18_GH0/go.mod) = 77e3fc6ca3a12e35a8389dd17b015da8be211f1bfa5e9fc172c70c0750567953
-SIZE (go/www_miniflux/miniflux-v2-2.2.18_GH0/go.mod) = 1540
-SHA256 (go/www_miniflux/miniflux-v2-2.2.18_GH0/miniflux-v2-2.2.18_GH0.tar.gz) = 1d8307872f648937b6108286840fb3785171cc4a2b97454f76fcf8751c382f4f
-SIZE (go/www_miniflux/miniflux-v2-2.2.18_GH0/miniflux-v2-2.2.18_GH0.tar.gz) = 921059
+TIMESTAMP = 1798108087
+SHA256 (go/www_miniflux/miniflux-v2-2.3.7_GH0/go.mod) = b4d5bd7e1b7e0166a8692b3e500fba734d3ecbd6597d9c85b0d24ce046e22bba
+SIZE (go/www_miniflux/miniflux-v2-2.3.7_GH0/go.mod) = 1543
+SHA256 (go/www_miniflux/miniflux-v2-2.3.7_GH0/miniflux-v2-2.3.7_GH0.tar.gz) = 8268876c7ee669a36eb7b5fd5734d73fbb67924c71790350f78b13e1ad375483
+SIZE (go/www_miniflux/miniflux-v2-2.3.7_GH0/miniflux-v2-2.3.7_GH0.tar.gz) = 1154611

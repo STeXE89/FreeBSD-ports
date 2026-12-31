@@ -1,14 +1,14 @@
 PORTNAME=	materialx
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.39.4
-PORTREVISION=	4
+PORTREVISION=	6
 CATEGORIES=	graphics
 
 MAINTAINER=	freebsd@sysctl.cz
 COMMENT=	MaterialX is an open standard for the exchange of rich material
 WWW=		http://www.materialx.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	libglvnd>0:graphics/libglvnd \
@@ -20,7 +20,7 @@ LIB_DEPENDS=	libImath.so:math/Imath \
 		libOpenImageIO.so:graphics/openimageio \
 		libOpenImageIO_Util.so:graphics/openimageio
 
-USES=		cmake compiler:c++17-lang gl localbase python xorg
+USES=		cmake compiler:c++17-lang cpe gl localbase python xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	AcademySoftwareFoundation
 GH_PROJECT=	MaterialX
@@ -31,6 +31,8 @@ GH_TUPLE=	mitsuba-renderer:nanogui:6452dd6:nanogui/source/MaterialXView/NanoGUI 
 		wjakob:nanobind:e504eeb:nanobind/source/MaterialXView/NanoGUI/ext/nanobind \
 		wjakob:nanovg:bf2320d:nanovg/source/MaterialXView/NanoGUI/ext/nanovg \
 		wjakob:nanovg_metal:075b04f:nanovgmetal/source/MaterialXView/NanoGUI/ext/nanovg_metal
+
+CPE_VENDOR=	linuxfoundation
 
 USE_GL=		opengl
 USE_LDCONFIG=	yes
@@ -50,14 +52,18 @@ CMAKE_ON=	MATERIALX_BUILD_GRAPH_EDITOR \
 		MATERIALX_BUILD_VIEWER
 post-patch:
 	${REINPLACE_CMD} 's|%%PREFIX%%|${PREFIX}|' \
-		${WRKSRC}/cmake/modules/MaterialXConfig.cmake.in
+		${WRKSRC}/cmake/modules/MaterialXConfig.cmake.in \
+		${WRKSRC}/source/MaterialXFormat/Util.cpp
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKDIR}/.build/bin/MaterialXGraphEditor \
 		${WRKDIR}/.build/bin/MaterialXView ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/*.so* ${STAGEDIR}${PREFIX}/lib
+
+	(cd ${WRKSRC}/libraries && ${COPYTREE_SHARE} . \
+		${STAGEDIR}${PREFIX}/share/MaterialX/libraries "! -name CMakeLists.txt")
 	(cd ${WRKSRC}/resources && ${COPYTREE_SHARE} . \
-		${STAGEDIR}${PREFIX}/share/MaterialX)
+		${STAGEDIR}${PREFIX}/share/MaterialX/resources "! -name CMakeLists.txt")
 	(cd ${WRKSRC}/source && ${COPYTREE_SHARE} . \
 		${STAGEDIR}${PREFIX}/include "-name *.h")
 	${INSTALL_DATA} ${BUILD_WRKSRC}/source/MaterialXCore/Generated.h \
@@ -68,8 +74,9 @@ do-install:
 		${STAGEDIR}${PREFIX}/share/MaterialX/examples)
 	(cd ${WRKSRC}/python/MaterialX && ${COPYTREE_SHARE} . \
 		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/MaterialX)
-	(cd ${WRKSRC}/libraries && ${COPYTREE_SHARE} . \
-		${STAGEDIR}${PREFIX}/share/MaterialX/stdlib "-name *.mtlx")
+
+	${RLN} ${STAGEDIR}${PREFIX}/share/MaterialX/libraries \
+		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/MaterialX/libraries
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/cmake/MaterialX
 	${INSTALL_DATA} ${WRKDIR}/.build/cmake/*.cmake \
 		${BUILD_WRKSRC}/CMakeFiles/Export/6ec30f313a190b6699aad53a4a5af714/MaterialXTargets.cmake \

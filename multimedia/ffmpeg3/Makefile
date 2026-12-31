@@ -1,6 +1,6 @@
 PORTNAME=	ffmpeg
 DISTVERSION=	3.0.2
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	multimedia audio net
 MASTER_SITES=	https://ffmpeg.org/releases/
 PKGNAMESUFFIX=	3
@@ -16,7 +16,10 @@ WWW=		https://ffmpeg.org/
 LICENSE=	GPLv2+ LGPL21+
 LICENSE_COMB=	multi
 
-NOT_FOR_ARCHS=	mips mips64 powerpc powerpc64 powerpcspe
+DEPRECATED=	There are no more consumers of this old version in the ports tree
+EXPIRATION_DATE=	2026-12-31
+
+NOT_FOR_ARCHS=	powerpc powerpc64 powerpcspe
 NOT_FOR_ARCHS_REASON=	emulators/ppsspp only supports little-endian, see \
 		https://github.com/hrydgard/ppsspp/issues/8823
 

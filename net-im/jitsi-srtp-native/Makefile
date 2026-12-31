@@ -1,5 +1,6 @@
 PORTNAME=	jitsi
 DISTVERSION=	1.1-19
+PORTREVISION=	1
 DISTVERSIONSUFFIX=	-g66f32c3
 CATEGORIES=	net-im java
 PKGNAMESUFFIX=	-srtp-native
@@ -8,7 +9,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Native libraties to speed up jitsi-srtp
 WWW=		https://github.com/jitsi/jitsi-srtp/tree/master/src/main/native
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	amd64 i386 powerpc64 powerpc64le

@@ -1,6 +1,6 @@
 PORTNAME=	mothur
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.48.5
+DISTVERSION=	1.48.6
 CATEGORIES=	biology
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -24,12 +24,6 @@ ALL_TARGET=	${PORTNAME}
 BINARY_ALIAS=	g++=${CXX}
 
 PLIST_FILES=	bin/${PORTNAME}
-
-.include <bsd.port.options.mk>
-
-.if ${OPSYS} == FreeBSD
-USES+=	llvm:max=15
-.endif
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}

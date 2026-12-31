@@ -1,29 +1,10 @@
---- build/gulpfile.reh.ts.orig	2026-03-17 18:09:23 UTC
+--- build/gulpfile.reh.ts.orig	2026-12-01 22:46:00 UTC
 +++ build/gulpfile.reh.ts
-@@ -27,7 +27,7 @@ import rceditCallback from 'rcedit';
- import glob from 'glob';
- import { promisify } from 'util';
- import rceditCallback from 'rcedit';
--import { compileBuildWithManglingTask } from './gulpfile.compile.ts';
-+import { compileBuildWithoutManglingTask } from './gulpfile.compile.ts';
- import { cleanExtensionsBuildTask, compileNonNativeExtensionsBuildTask, compileNativeExtensionsBuildTask, compileExtensionMediaBuildTask } from './gulpfile.extensions.ts';
- import { vscodeWebResourceIncludes, createVSCodeWebFileContentMapper } from './gulpfile.vscode.web.ts';
- import * as cp from 'child_process';
-@@ -326,7 +326,7 @@ function packageTask(type: string, platform: string, a
- 
- 		let productJsonContents = '';
- 		const productJsonStream = gulp.src(['product.json'], { base: '.' })
--			.pipe(jsonEditor({ commit, date: readISODate(sourceFolderName), version }))
-+			.pipe(jsonEditor({ commit, date: readISODate(sourceFolderName), version, serverDownloadUrlTemplate: 'https://github.com/tagattie/FreeBSD-VSCode/releases/download/%%DISTVERSION%%/vscode-reh-${os}-${arch}-%%DISTVERSION%%.tar.gz' }))
- 			.pipe(es.through(function (file) {
- 				productJsonContents = file.contents.toString();
- 				this.emit('data', file);
-@@ -520,7 +520,7 @@ function tweakProductForServerWeb(product: typeof impo
- 			gulp.task(serverTaskCI);
- 
- 			const serverTask = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}`, task.series(
--				compileBuildWithManglingTask,
-+				compileBuildWithoutManglingTask,
- 				cleanExtensionsBuildTask,
- 				compileNonNativeExtensionsBuildTask,
- 				compileExtensionMediaBuildTask,
+@@ -338,6 +338,7 @@ function packageTask(type: string, platform: string, a
+ 						json.agentSdks = agentSdks;
+ 					}
+ 				}
++				json.serverDownloadUrlTemplate = 'https://github.com/tagattie/FreeBSD-VSCode/releases/download/%%DISTVERSION%%/vscode-reh-${os}-${arch}-%%DISTVERSION%%.tar.gz';
+ 				return json;
+ 			}))
+ 			.pipe(through(function (file: File.BufferFile) {

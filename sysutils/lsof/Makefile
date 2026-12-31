@@ -2,6 +2,7 @@
 #       to commit it.  I (ler) don't have access to all the ARCH's
 PORTNAME=	lsof
 DISTVERSION=	4.99.5
+PORTREVISION=	1
 PORTEPOCH=	8
 CATEGORIES=	sysutils
 
@@ -67,5 +68,10 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/lsof.8 ${STAGEDIR}${MANDIRS}/man8/lsof.8
 	${MKDIR} ${STAGEDIR}${DATADIR}
 	${INSTALL_SCRIPT} ${WRKSRC}/scripts/* ${STAGEDIR}${DATADIR}
+
+# Create dummy empty vnode_if.h in case vnode.h includes it
+# (true on FreeBSD 16, harmless if not).
+post-patch:
+	${TOUCH} ${WRKSRC}/include/vnode_if.h
 
 .include <bsd.port.post.mk>

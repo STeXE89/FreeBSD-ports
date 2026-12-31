@@ -1,5 +1,6 @@
 PORTNAME=	courier
 PORTVERSION=	1.5.1
+PORTREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	SF
 
@@ -54,10 +55,12 @@ CALENDIR=	/var/spool/calendar
 MIMETYPES=	${LOCALBASE}/etc/mime.types
 WITH_TRANSPORT=	local esmtp dsn
 
-USES=		gettext gmake libtool localbase perl5 pkgconfig shebangfix \
+USES=		cpe gettext gmake libtool localbase perl5 pkgconfig shebangfix \
 		ssl tar:bzip2
 USE_RC_SUBR=	courier
 USE_SUBMAKE=	yes
+CPE_VENDOR=	courier-mta
+CPE_PRODUCT=	courier_mail_server
 SHEBANG_FILES=	courier/filters/perlfilter/perlfilter-ratelimit.pl \
 		courier/filters/perlfilter/perlfilter-wrapper.pl
 

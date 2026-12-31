@@ -1,6 +1,6 @@
 PORTNAME=	couchdb3
-DISTVERSION=	3.5.1
-PORTREVISION=	4
+DISTVERSION=	3.5.4
+PORTREVISION=	1
 CATEGORIES=	databases
 MASTER_SITES=	APACHE/couchdb/source/${DISTVERSION}
 DISTNAME=	apache-couchdb-${DISTVERSION}
@@ -47,7 +47,12 @@ SUB_LIST=	APPDIR=${_APPDIR} \
 USERS=		couchdb
 GROUPS=		couchdb
 
-PLIST_SUB=	VERSION=${DISTVERSION}
+PLIST_FILES=	share/man/man1/apachecouchdb.1.gz \
+		"@dir(couchdb,couchdb,750) /var/db/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/log/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/run/${PORTNAME}" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/local.ini.sample" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/vm.args.sample"
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_SUB=	yes
@@ -119,6 +124,8 @@ do-install:
 		${WRKSRC}/rel/couchdb/var
 	(cd ${WRKSRC}/rel/couchdb && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${_APPDIR})
+# these empty dirs are created at runtime by couchdb; do not ship them
+	${FIND} ${STAGEDIR}${_APPDIR}/lib/couch-*/priv -type d -empty -delete
 # strip binaries, and mark as executable, along with scripts
 # -- this was not as straightforward as it could have been
 	${FIND} ${STAGEDIR}${_APPDIR} -type f -name 'couchjs*' -exec ${STRIP_CMD} \
@@ -141,6 +148,14 @@ post-install:
 	${MKDIR} ${STAGEDIR}${_DBDIR} \
 		${STAGEDIR}${_LOGDIR} \
 		${STAGEDIR}${_RUNDIR}
+
+post-stage:
+# build the packing list from the staged tree so a version bump never
+# leaves a stale pkg-plist. runs after do-install and every option's
+# post-install-<opt>-on, so DOCS are included. paths are relative to ${PREFIX}.
+	@(cd ${STAGEDIR}${PREFIX} && \
+		${FIND} libexec/${PORTNAME} www/${PORTNAME} -type f) \
+		| ${SORT} >> ${TMPPLIST}
 
 post-install-DOCS-on:
 	(cd ${WRKSRC}/share/docs/html && \

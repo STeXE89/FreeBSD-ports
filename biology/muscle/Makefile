@@ -1,25 +1,27 @@
 PORTNAME=	muscle
-PORTVERSION=	3.8.1551
+PORTVERSION=	5.3
+DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	biology
-MASTER_SITES=	http://www.drive5.com/muscle/
-DISTNAME=	${PORTNAME}_src_${PORTVERSION}
 
-MAINTAINER=	mzaki@e-mail.ne.jp
+MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	MUltiple Sequence Comparison by Log-Expectation
 WWW=		https://www.drive5.com/muscle/
 
-LICENSE=	PD
+LICENSE=	GPLv3
 
-USES=		dos2unix gmake
-NO_WRKSUBDIR=	yes
-DOS2UNIX_GLOB=	*.cpp
+USES=		gmake
+USE_GITHUB=	yes
+GH_ACCOUNT=	rcedgar
+ALL_TARGET=
+WRKSRC_SUBDIR=	src
 
 PLIST_FILES=	bin/muscle
 
 post-patch:
-	${MV} ${WRKSRC}/subfams.cpp ${WRKSRC}/subfams.cpp.not_to_be_compiled
+	echo '"2cf9d33"' > ${WRKSRC}/gitver.txt
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/muscle ${STAGEDIR}${PREFIX}/bin
+	${INSTALL_PROGRAM} ${WRKSRC}/../bin/muscle ${STAGEDIR}${PREFIX}/bin/
 
 .include <bsd.port.mk>

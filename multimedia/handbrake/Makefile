@@ -1,6 +1,5 @@
 PORTNAME=	handbrake
-DISTVERSION=	1.10.2
-PORTREVISION=	2
+DISTVERSION=	1.12.0
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/HandBrake/HandBrake/releases/download/${DISTVERSION}/
 MASTER_SITES+=	https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs/:contrib
@@ -22,13 +21,10 @@ LICENSE_PERMS_FDK_AAC=	dist-mirror pkg-mirror auto-accept
 
 ONLY_FOR_ARCHS=	amd64 powerpc powerpc64 powerpc64le
 
-BUILD_DEPENDS=	bash:shells/bash \
-		nasm:devel/nasm \
-		cmake:devel/cmake-core \
+BUILD_DEPENDS=	nasm:devel/nasm \
 		meson:devel/meson \
-		git:devel/git@lite
-LIB_DEPENDS=	libdbus-1.so:devel/dbus \
-		libdrm.so:graphics/libdrm \
+		appstreamcli:devel/appstream
+LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libturbojpeg.so:graphics/libjpeg-turbo \
 		libass.so:multimedia/libass \
 		libspeex.so:audio/speex \
@@ -43,19 +39,23 @@ LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 		libopus.so:audio/opus \
 		libjansson.so:devel/jansson
 
-USES=		autoreconf:build compiler:c11 gmake iconv libtool:build \
-		localbase:ldflags ninja:build pkgconfig python:build
+USES=		autoreconf:build cmake:indirect compiler:c11 cpe gmake iconv \
+		libtool:build localbase:ldflags ninja:build pkgconfig \
+		python:build
+CPE_PRODUCT=	ffmpeg
+CPE_VERSION=	${DISTFILES:Mffmpeg-*:C/^ffmpeg-//:C/\.tar.*//}
 
-CONTRIB_FILES=	SVT-AV1-v3.1.2.tar.gz \
-		fdk-aac-2.0.3.tar.gz \
-		ffmpeg-7.1.1.tar.bz2 \
-		libbluray-1.3.4.tar.bz2 \
-		libdvdnav-6.1.1.tar.bz2 \
-		libdvdread-6.1.3.tar.bz2 \
-		dav1d-1.5.1.tar.bz2 \
+CONTRIB_FILES=	SVT-AV1-4.3.1.tar.gz \
+		dav1d-1.5.5.tar.bz2 \
 		dovi_tool-libdovi-3.3.2.tar.gz \
-		x265-snapshot-20250729-13276.tar.gz \
-		zimg-snapshot-20250624.tar.gz
+		fdk-aac-2.0.3.tar.gz \
+		ffmpeg-9.1.tar.bz2 \
+		libbluray-1.5.2.tar.bz2 \
+		libdvdnav-7.0.0.tar.bz2 \
+		libdvdread-7.1.1.tar.bz2 \
+		libudfread-1.2.0.tar.xz \
+		x265_4.4.tar.gz \
+		zimg-snapshot-20250624.tar.gz \
 
 .if !defined(PACKAGE_BUILDING)
 # DVDCSS version hardcoded in contrib/libdvdread/libdvdread-5.0.0-6-gcb1ae87/src/dvd_input.c (dlopen'ed)
@@ -90,21 +90,19 @@ OPTIONS_EXCLUDE_powerpc64le=	VPL
 OPTIONS_SUB=	yes
 
 FDK_AAC_DESC=	Enable non-free Fraunhofer FDK AAC codec
-VPL_DESC=	Intel oneVPL (aka Quick Sync Video)
+VPL_DESC=	Intel libvpl (aka Quick Sync Video)
 X11_DESC=	Build GTK 3 based GUI program
 
 FDK_AAC_CONFIGURE_ENABLE=	fdk-aac
 FDK_AAC_VARS=			LICENSE+=FDK_AAC LICENSE_COMB=multi
 
-VPL_LIB_DEPENDS=	libvpl.so:multimedia/onevpl \
+VPL_LIB_DEPENDS=	libvpl.so:multimedia/libvpl \
 			libmfx.so:multimedia/intel-media-sdk \
 			libva-drm.so:multimedia/libva
 VPL_CONFIGURE_ON=	--enable-qsv
 
-X11_LIB_DEPENDS=	libvpx.so:multimedia/libvpx
-X11_USES=		gettext desktop-file-utils gnome gstreamer
-X11_USE=		gstreamer=gdkpixbuf,libav \
-			gnome=gtk40,intltool,cairo,gdkpixbuf,libxml2
+X11_USES=		gettext desktop-file-utils gnome
+X11_USE=		gnome=gtk40,intltool,gdkpixbuf,libxml2
 X11_CONFIGURE_OFF=	--disable-gtk
 X11_CONFIGURE_ENV=	COMPILER_PATH=${LOCALBASE}/bin
 X11_MAKE_ENV=		COMPILER_PATH=${LOCALBASE}/bin
@@ -119,9 +117,15 @@ pre-configure:
 	    ${INSTALL_DATA} ${CONTRIB_FILES} \
 	    ${WRKSRC}/download
 
-# for powerpc64
-# picked from multimedia/ffmpeg/files/patch-libswscale_ppc_yuv2rgb__altivec.c
-	${CP} ${FILESDIR}/P02-freebsd-ppc-libswscale.patch ${WRKSRC}/contrib/ffmpeg
+# Some unbundled software uses a hardcoded  `lib/pkgconfig` directory for .pc
+# files. But the unbundled software built by Meson correctly places the .pc
+# file in `libdata/pkgconfig` in the FreeBSD way. To handle these two kinds of
+# build systems, merge `lib` and `libdata` into the same directory. All the
+# unbundled software is linked statically. The library path is used at compile
+# time, not at runtime.
+post-configure:
+	${MKDIR} ${WRKSRC}/build/contrib/libdata
+	${LN} -s ${WRKSRC}/build/contrib/libdata ${WRKSRC}/build/contrib/lib
 
 post-install-X11-on:
 	${LN} -sf ghb ${STAGEDIR}${PREFIX}/bin/HandBrake

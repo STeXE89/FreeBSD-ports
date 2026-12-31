@@ -1,4 +1,4 @@
---- ui/base/test/ui_controls.h.orig	2025-12-10 15:04:57 UTC
+--- ui/base/test/ui_controls.h.orig	2026-08-13 16:48:13 UTC
 +++ ui/base/test/ui_controls.h
 @@ -191,7 +191,7 @@ bool SendTouchEventsNotifyWhenDone(int action,
                                     base::OnceClosure task);

@@ -1,0 +1,45 @@
+-- Disable upstream bench, example and integration-test workspace members.
+-- They are not needed to build the Tauri CLI and can cause build failures
+-- on platforms those crates do not support.
+
+-- allow unused dependencies to prevent build failures, see https://github.com/tauri-apps/tauri/issues/16869#issuecomment-7905267780
+
+--- Cargo.toml.orig	2026-12-12 20:58:40 UTC
++++ Cargo.toml
+@@ -19,20 +19,20 @@ members = [
+   "packages/cli",
+ 
+   # integration tests
+-  "crates/tests/restart",
+-  "crates/tests/acl",
++  #"crates/tests/restart",
++  #"crates/tests/acl",
+ 
+   # bench
+-  "bench",
+-  "bench/tests/cpu_intensive/src-tauri",
+-  "bench/tests/files_transfer/src-tauri",
+-  "bench/tests/helloworld/src-tauri",
++  #"bench",
++  #"bench/tests/cpu_intensive/src-tauri",
++  #"bench/tests/files_transfer/src-tauri",
++  #"bench/tests/helloworld/src-tauri",
+ 
+   # examples
+-  "examples/file-associations/src-tauri",
+-  "examples/resources/src-tauri",
+-  "examples/api/src-tauri",
+-  "examples/api/src-tauri/tauri-plugin-sample",
++  #"examples/file-associations/src-tauri",
++  #"examples/resources/src-tauri",
++  #"examples/api/src-tauri",
++  #"examples/api/src-tauri/tauri-plugin-sample",
+ ]
+ resolver = "3"
+ 
+@@ -93,4 +93,4 @@ or_fun_call = "warn"
+ or_fun_call = "warn"
+ 
+ [workspace.lints.cargo]
+-unused_dependencies = "deny"
++unused_dependencies = "allow"

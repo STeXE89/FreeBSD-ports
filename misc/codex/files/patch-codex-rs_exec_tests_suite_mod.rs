@@ -1,9 +1,10 @@
---- codex-rs/exec/tests/suite/mod.rs.orig	2026-02-12 19:27:09 UTC
+--- codex-rs/exec/tests/suite/mod.rs.orig	2026-12-23 00:05:39 UTC
 +++ codex-rs/exec/tests/suite/mod.rs
-@@ -7,5 +7,6 @@ mod resume;
- mod originator;
+@@ -18,6 +18,7 @@ mod resume;
  mod output_schema;
+ mod prompt_stdin;
  mod resume;
 +#[cfg(not(target_os = "freebsd"))]
  mod sandbox;
- mod server_error_exit;
+ #[cfg(target_os = "macos")]
+ mod seatbelt;

@@ -1,5 +1,5 @@
 PORTNAME=	rich
-PORTVERSION=	14.3.3
+PORTVERSION=	15.0.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	textproc python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,10 +28,4 @@ GH_ACCOUNT=	Textualize
 
 BINARY_ALIAS=	git=false
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31100
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.0.0<5.0:devel/py-typing-extensions@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

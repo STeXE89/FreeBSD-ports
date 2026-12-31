@@ -1,6 +1,6 @@
---- media/capture/video/linux/v4l2_capture_delegate.cc.orig	2025-08-07 06:57:29 UTC
+--- media/capture/video/linux/v4l2_capture_delegate.cc.orig	2026-12-22 13:31:19 UTC
 +++ media/capture/video/linux/v4l2_capture_delegate.cc
-@@ -10,8 +10,10 @@
+@@ -5,8 +5,10 @@
  #include "media/capture/video/linux/v4l2_capture_delegate.h"
  
  #include <fcntl.h>
@@ -11,7 +11,7 @@
  #include <poll.h>
  #include <sys/ioctl.h>
  #include <sys/mman.h>
-@@ -35,17 +37,19 @@
+@@ -32,17 +34,19 @@
  #include "media/capture/video/blob_utils.h"
  #include "media/capture/video/linux/video_capture_device_linux.h"
  
@@ -32,7 +32,7 @@
  
  // TODO(aleksandar.stojiljkovic): Wrap this with kernel version check once the
  // format is introduced to kernel.
-@@ -55,6 +59,14 @@ using media::mojom::MeteringMode;
+@@ -52,6 +56,14 @@ using media::mojom::MeteringMode;
  #define V4L2_PIX_FMT_INVZ v4l2_fourcc('I', 'N', 'V', 'Z')
  #endif
  
@@ -144,8 +144,8 @@
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
        if (use_gpu_buffer_) {
          v4l2_gpu_helper_->OnIncomingCapturedData(
-             client_.get(), buffer_tracker->start(),
-@@ -1227,7 +1247,7 @@ void V4L2CaptureDelegate::SetErrorState(VideoCaptureEr
+             client_.get(), buffer_tracker->as_span(), capture_format_,
+@@ -1228,7 +1248,7 @@ void V4L2CaptureDelegate::SetErrorState(VideoCaptureEr
    client_->OnError(error, from_here, reason);
  }
  

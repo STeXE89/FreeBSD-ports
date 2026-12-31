@@ -90,6 +90,9 @@
 # GO_BUILDFLAGS
 #	Additional build arguments to be passed to the `go build` command
 #
+# GO_LDFLAGS
+#	Additional LDFLAGS variables to be passed to the `go build` command
+#
 # GO_TESTFLAGS
 #	Additional build arguments to be passed to the `go test` command
 #
@@ -100,7 +103,7 @@ _INCLUDE_USES_GO_MK=	yes
 
 # When adding a version, please keep the comment in
 # Mk/bsd.default-versions.mk in sync.
-GO_VALID_VERSIONS=	1.24 1.25 1.26
+GO_VALID_VERSIONS=	1.26 1.27
 
 # Check arguments sanity
 .  if !empty(go_ARGS:N[1-9].[0-9][0-9]+:N[1-9].[0-9][0-9]:Nmodules:Nno_targets:Nrun)
@@ -148,7 +151,7 @@ GO_BUILDFLAGS+= -buildmode=exe
 .  endif
 GO_BUILDFLAGS+= -v -trimpath
 .  if !defined(WITH_DEBUG) && empty(GO_BUILDFLAGS:M-ldflags*)
-GO_BUILDFLAGS+=	-ldflags=-s
+GO_BUILDFLAGS+=	-ldflags '-s ${GO_LDFLAGS}'
 .  endif
 GO_BUILDFLAGS+=	-buildvcs=false
 GO_TESTFLAGS+=	-v -buildvcs=false

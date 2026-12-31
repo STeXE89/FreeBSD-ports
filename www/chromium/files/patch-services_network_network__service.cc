@@ -1,12 +1,7 @@
---- services/network/network_service.cc.orig	2026-03-13 06:02:14 UTC
+--- services/network/network_service.cc.orig	2026-11-19 12:25:27 UTC
 +++ services/network/network_service.cc
-@@ -105,11 +105,11 @@
+@@ -106,7 +106,7 @@
  #include "third_party/boringssl/src/include/openssl/cpu.h"
- #endif
- 
--#if BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CASTOS)
-+#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)) && !BUILDFLAG(IS_CASTOS)
- #include "components/os_crypt/sync/key_storage_config_linux.h"
  #endif
  
 -#if BUILDFLAG(IS_LINUX)
@@ -14,7 +9,7 @@
  #include "services/network/network_change_notifier_passive_factory.h"
  #endif
  
-@@ -1014,7 +1014,7 @@ void NetworkService::SetExplicitlyAllowedPorts(
+@@ -1086,7 +1086,7 @@ void NetworkService::SetExplicitlyAllowedPorts(
    net::SetExplicitlyAllowedPorts(ports);
  }
  
@@ -23,7 +18,7 @@
  void NetworkService::SetGssapiLibraryLoadObserver(
      mojo::PendingRemote<mojom::GssapiLibraryLoadObserver>
          gssapi_library_load_observer) {
-@@ -1154,7 +1154,7 @@ NetworkService::CreateHttpAuthHandlerFactory(NetworkCo
+@@ -1229,7 +1229,7 @@ NetworkService::CreateHttpAuthHandlerFactory(NetworkCo
    );
  }
  

@@ -1,8 +1,8 @@
---- chrome/browser/ui/browser_commands.cc.orig	2026-03-24 16:59:08 UTC
+--- chrome/browser/ui/browser_commands.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/ui/browser_commands.cc
-@@ -2381,7 +2381,7 @@ void OpenUpdateChromeDialog(Browser* browser) {
-   } else if (detector->is_outdated_install_no_au()) {
-     ShowOutdatedUpgradeBubble(browser, browser, /*auto_update_enabled=*/false);
+@@ -2861,7 +2861,7 @@ void OpenUpdateChromeDialog(BrowserWindowInterface* br
+     ShowOutdatedUpgradeBubble(browser, browser,
+                               /*auto_update_enabled=*/false);
    } else {
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

@@ -1,6 +1,6 @@
 PORTNAME=			samba423
-DISTVERSION=			4.23.6
-PORTREVISION=			1
+DISTVERSION=			4.23.15
+PORTREVISION=			0
 CATEGORIES?=			net
 MASTER_SITES=			SAMBA/samba/stable SAMBA/samba/rc
 DISTNAME=			samba-${DISTVERSION:S|.p|pre|:S|.r|rc|:S|.t|tp|:S|.a|alpha|}
@@ -124,7 +124,9 @@ CFLAGS+=			${_CFLAGS_${CHOSEN_COMPILER_TYPE}}
 _CFLAGS_clang=			-fno-color-diagnostics
 .endif
 CONFIGURE_ENV+=			NOCOLOR=yes WAF_LOG_FORMAT='%(c1)s%(zone)s%(c2)s %(message)s'
+.ifnmake portclippy
 FORTIFY_UNSAFE=			yes
+.endif
 MAKE_ENV+=			NOCOLOR=yes WAF_LOG_FORMAT='%(c1)s%(zone)s%(c2)s %(message)s'
 # for libexecinfo: (so that __builtin_frame_address() finds the top of the stack)
 CFLAGS_amd64+=			-fno-omit-frame-pointer
@@ -179,13 +181,15 @@ PORTDOCS=			README.FreeBSD
 OPTIONS_DEFINE=			AD_DC ADS CLUSTER CUPS DOCS FAM LDAP GPGME \
 				MANPAGES PROFILE PYTHON3 QUOTAS \
 				SYSLOG UTMP
-OPTIONS_DEFAULT=		AD_DC ADS DOCS FAM LDAP MANPAGES \
-				PROFILE PYTHON3 QUOTAS SYSLOG UTMP \
-				FRUIT GSSAPI_BUILTIN AVAHI
+OPTIONS_DEFAULT=		AD_DC ADS AVAHI DOCS FAM FRUIT GSSAPI_BUILTIN \
+				LDAP LMDB0 MANPAGES PROFILE PYTHON3 QUOTAS \
+				SYSLOG UTMP
 OPTIONS_GROUP=			BUNDLED_DEPS DEVELOPMENT VFS
 OPTIONS_GROUP_BUNDLED_DEPS=	BUNDLED_CMOCKA BUNDLED_TALLOC BUNDLED_TDB BUNDLED_TEVENT
 OPTIONS_GROUP_DEVELOPMENT=	DEVELOPER MEMORY_DEBUG TEST
 OPTIONS_GROUP_VFS=		FRUIT GLUSTERFS
+OPTIONS_RADIO=			LMDBG1
+OPTIONS_RADIO_LMDBG1=		LMDB0 LMDB1
 OPTIONS_SINGLE=			GSSAPI ZEROCONF
 OPTIONS_SINGLE_GSSAPI=		GSSAPI_BUILTIN GSSAPI_MIT
 OPTIONS_SINGLE_ZEROCONF=	ZEROCONF_NONE AVAHI MDNSRESPONDER
@@ -207,6 +211,9 @@ GLUSTERFS_DESC=			GlusterFS support
 GPGME_DESC=			GpgME support
 GSSAPI_BUILTIN_DESC=		GSSAPI support via bundled Heimdal
 LDAP_DESC=			LDAP client
+LMDB0_DESC=			Use LMDB 0.9 library
+LMDB1_DESC=			Use LMDB 1.0 library
+LMDBG1_DESC=			LMDB version to use
 MEMORY_DEBUG_DESC=		Debug memory allocator
 PROFILE_DESC=			Profiling data
 QUOTAS_DESC=			Disk quota support
@@ -243,22 +250,22 @@ BUNDLED_CMOCKA_VARS=			_BUNDLED_LIBS+=cmocka \
 					_BUNDLED_LIB_replace=replace
 BUNDLED_CMOCKA_VARS_OFF=		_BUNDLED_LIBS+=!cmocka
 
-BUNDLED_TALLOC_BUILD_DEPENDS_OFF=	talloc243>=2.4.3:devel/talloc243
-BUNDLED_TALLOC_RUN_DEPENDS_OFF=		talloc243>=2.4.3:devel/talloc243
+BUNDLED_TALLOC_BUILD_DEPENDS_OFF=	talloc260>=2.6.0:devel/talloc260
+BUNDLED_TALLOC_RUN_DEPENDS_OFF=		talloc260>=2.6.0:devel/talloc260
 BUNDLED_TALLOC_CONFLICTS_INSTALL=	talloc-* talloc2*
 BUNDLED_TALLOC_VARS=			_BUNDLED_LIBS+=talloc \
 					_BUNDLED_LIB_replace=replace
 BUNDLED_TALLOC_VARS_OFF=		_BUNDLED_LIBS+=!talloc
 
-BUNDLED_TDB_BUILD_DEPENDS_OFF=		tdb1>=1.4.14:databases/tdb1
-BUNDLED_TDB_RUN_DEPENDS_OFF=		tdb1>=1.4.14:databases/tdb1
+BUNDLED_TDB_BUILD_DEPENDS_OFF=		tdb1415>=1.4.14:databases/tdb1415
+BUNDLED_TDB_RUN_DEPENDS_OFF=		tdb1415>=1.4.14:databases/tdb1415
 BUNDLED_TDB_CONFLICTS_INSTALL=		tdb-* tdb1*
 BUNDLED_TDB_VARS=			_BUNDLED_LIBS+=tdb \
 					_BUNDLED_LIB_replace=replace
 BUNDLED_TDB_VARS_OFF=			_BUNDLED_LIBS+=!tdb
 
-BUNDLED_TEVENT_BUILD_DEPENDS_OFF=	tevent017>=0.17.1:devel/tevent017
-BUNDLED_TEVENT_RUN_DEPENDS_OFF=		tevent017>=0.17.1:devel/tevent017
+BUNDLED_TEVENT_BUILD_DEPENDS_OFF=	tevent0174>=0.17.4:devel/tevent0174
+BUNDLED_TEVENT_RUN_DEPENDS_OFF=		tevent0174>=0.17.4:devel/tevent0174
 BUNDLED_TEVENT_CONFLICTS_INSTALL=	tevent-* tevent0*
 BUNDLED_TEVENT_VARS=			_BUNDLED_LIBS+=tevent \
 					_BUNDLED_LIB_replace=replace
@@ -427,10 +434,20 @@ _BUNDLED_LIBS+=			${"${PORT_OPTIONS:MBUNDLED_TDB}" == "BUNDLED_TDB":?:!}pytdb
 .endif
 
 # Only for 64-bit architectures
-.if ${ARCH} != armv6 && ${ARCH} != armv7 && ${ARCH} != i386 && ${ARCH} != mips && ${ARCH} != powerpc && ${ARCH} != powerpcspe
+.if ${ARCH} != armv6 && ${ARCH} != armv7 && ${ARCH} != i386 && ${ARCH} != powerpc && ${ARCH} != powerpcspe
 .	if (${PORT_OPTIONS:MAD_DC} || ${PORT_OPTIONS:MDEVELOPER})
 # LMDB
-_LMDB_DEPDENDS=			lmdb>=0.9.16:databases/lmdb
+.		if ${PORT_OPTIONS:MLMDB1}
+_LMDB_DEPDENDS=			lmdb>=1.0:databases/lmdb
+CFLAGS+=			-I${LOCALBASE}/include
+LDFLAGS+=			-L${LOCALBASE}/lib
+CONFIGURE_ENV+=			PKG_CONFIG_PATH=${LOCALBASE}/libdata/pkgconfig
+.		else
+CFLAGS+=			-I${LOCALBASE}/lmdb0/include
+LDFLAGS+=			-L${LOCALBASE}/lmdb0/lib
+_LMDB_DEPDENDS=			lmdb0>=0.9.16:databases/lmdb0
+CONFIGURE_ENV+=			PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+.		endif
 PLIST_FILES+=			${SAMBA_LIBDIR}/private/libldb-mdb-int-private-samba.so \
 				${SAMBA_LDB_MODULESDIR}/mdb.so
 .	endif

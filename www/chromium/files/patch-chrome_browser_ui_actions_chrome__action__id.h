@@ -1,9 +1,9 @@
---- chrome/browser/ui/actions/chrome_action_id.h.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/ui/actions/chrome_action_id.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/actions/chrome_action_id.h
-@@ -530,7 +530,7 @@
- #if BUILDFLAG(IS_CHROMEOS)
- #define CHROME_PLATFORM_SPECIFIC_ACTION_IDS \
-   E(kToggleMultitaskMenu, IDC_TOGGLE_MULTITASK_MENU)
+@@ -299,7 +299,7 @@
+   E(kActionVisitDesktopOfLruUser4, IDC_VISIT_DESKTOP_OF_LRU_USER_4) \
+   E(kActionVisitDesktopOfLruUser5, IDC_VISIT_DESKTOP_OF_LRU_USER_5) \
+   E(kActionMoveToDesksSubmenu)
 -#elif BUILDFLAG(IS_LINUX)
 +#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #define CHROME_PLATFORM_SPECIFIC_ACTION_IDS \

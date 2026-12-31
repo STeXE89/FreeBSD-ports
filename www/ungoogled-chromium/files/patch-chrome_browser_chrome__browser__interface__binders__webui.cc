@@ -1,7 +1,7 @@
---- chrome/browser/chrome_browser_interface_binders_webui.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/chrome_browser_interface_binders_webui.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/chrome_browser_interface_binders_webui.cc
-@@ -44,14 +44,14 @@
- #include "mojo/public/cpp/bindings/binder_map.h"
+@@ -114,13 +114,13 @@
+ #endif
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_DESKTOP_ANDROID)
@@ -10,14 +10,13 @@
  #include "chrome/browser/ui/webui/discards/discards_ui.h"
  #include "chrome/browser/ui/webui/discards/site_data.mojom.h"
  #endif
- 
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS)
 +    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  #include "chrome/browser/ui/webui/skills/skills.mojom.h"
  #include "chrome/browser/ui/webui/skills/skills_ui.h"
  #endif
-@@ -153,7 +153,7 @@ void PopulateChromeWebUIFrameBinders(
+@@ -452,7 +452,7 @@ void PopulateChromeWebUIFrameBinders(
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -26,7 +25,7 @@
    RegisterWebUIControllerInterfaceBinder<discards::mojom::DetailsProvider,
                                           DiscardsUI>(map);
  
-@@ -165,7 +165,7 @@ void PopulateChromeWebUIFrameBinders(
+@@ -464,7 +464,7 @@ void PopulateChromeWebUIFrameBinders(
  #endif
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -34,4 +33,4 @@
 +    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
    RegisterWebUIControllerInterfaceBinder<skills::mojom::PageHandlerFactory,
                                           skills::SkillsUI>(map);
- #endif
+   RegisterWebUIControllerInterfaceBinder<skills::mojom::SkillsPageHandler,

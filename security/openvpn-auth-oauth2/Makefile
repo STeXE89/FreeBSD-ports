@@ -1,6 +1,6 @@
 PORTNAME=	openvpn-auth-oauth2
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.27.0
+DISTVERSION=	2.3.4
 PORTREVISION=	1
 CATEGORIES=	security net net-vpn
 
@@ -15,7 +15,7 @@ EXTRACT_DEPENDS=	${BUILD_DEPENDS}
 
 USES=		go:modules
 
-GO_MODULE=	github.com/jkroepke/openvpn-auth-oauth2
+GO_MODULE=	github.com/jkroepke/openvpn-auth-oauth2/v2
 GO_TARGET=	./cmd/openvpn-auth-oauth2
 
 SUB_FILES=	openvpn_auth_oauth2

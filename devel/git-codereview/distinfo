@@ -1,3 +1,5 @@
-TIMESTAMP = 1773440307
-SHA256 (golang-review-v1.19.0_GH0.tar.gz) = f088137cd0b92b17975efcb42fceae6c6f1726d684524a9feca77cbde2f356a8
-SIZE (golang-review-v1.19.0_GH0.tar.gz) = 72316
+TIMESTAMP = 1794709459
+SHA256 (go/devel_git-codereview/git-codereview-v1.22.0/v1.22.0.mod) = 310941ebc89f55e03387cff128485be2b36443ec945870aa30def6d72594aacc
+SIZE (go/devel_git-codereview/git-codereview-v1.22.0/v1.22.0.mod) = 38
+SHA256 (go/devel_git-codereview/git-codereview-v1.22.0/v1.22.0.zip) = 63ad97bf57dda50cd126c5c8d6dbee47fd4d1d1086114defa06a622f525dc4e3
+SIZE (go/devel_git-codereview/git-codereview-v1.22.0/v1.22.0.zip) = 94736

@@ -1,5 +1,5 @@
 PORTNAME=	cucumber-cucumber-expressions
-PORTVERSION=	19.0.0
+PORTVERSION=	20.3.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 

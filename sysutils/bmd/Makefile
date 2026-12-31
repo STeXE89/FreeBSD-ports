@@ -1,5 +1,5 @@
 PORTNAME=	bmd
-DISTVERSION=	3.5
+DISTVERSION=	3.8
 CATEGORIES=	sysutils
 
 MAINTAINER=	naito.yuichiro@gmail.com

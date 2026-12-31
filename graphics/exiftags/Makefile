@@ -1,14 +1,14 @@
 PORTNAME=	exiftags
-PORTVERSION=	1.01
-PORTREVISION=	1
+PORTVERSION=	1.02
 CATEGORIES=	graphics
-MASTER_SITES=	http://johnst.org/sw/exiftags/
+MASTER_SITES=	https://johnst.org/sw/exiftags/
 
 MAINTAINER=	multimedia@FreeBSD.org
-COMMENT=	Parses a specified JPEG file for a JPEG APP1 section containing Exif data
-WWW=		https://johnst.org/sw/exiftags/
+COMMENT=	Exif tag utilities for JPEG, HEIC, and TIFF files
+WWW=		https://johnst.org/sw/exiftags/ \
+		https://github.com/ejohnst/exiftags
 
-LICENSE=	BSD4CLAUSE
+LICENSE=	BSD-4-Clause
 
 USES=		cpe
 CPE_VENDOR=	aertherwide

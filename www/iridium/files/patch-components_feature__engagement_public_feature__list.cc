@@ -1,29 +1,38 @@
---- components/feature_engagement/public/feature_list.cc.orig	2026-03-24 16:59:08 UTC
+--- components/feature_engagement/public/feature_list.cc.orig	2026-11-17 21:17:00 UTC
 +++ components/feature_engagement/public/feature_list.cc
-@@ -212,7 +212,7 @@ const base::Feature* const kAllFeatures[] = {
-     &kIPHiOSPinMostVisitedSiteFeature,
+@@ -247,7 +247,7 @@ const base::Feature* const kAllFeatures[] = {
  #endif  // BUILDFLAG(IS_IOS)
+ 
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
 +    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
      &kEsbDownloadRowPromoFeature,
  #endif
-@@ -290,7 +290,7 @@ const base::Feature* const kAllFeatures[] = {
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) ||
+@@ -348,7 +348,7 @@ const base::Feature* const kAllFeatures[] = {
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD) || \
-     BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
-     &kIPHAutofillAiOptInFeature,
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
+     // keep-sorted start case=no
+     &kIPHAutofillAccountNameEmailSuggestionFeature,
      &kIPHAutofillAiValuablesFeature,
-@@ -317,7 +317,7 @@ const base::Feature* const kAllFeatures[] = {
-     &kIPHLauncherSearchHelpUiFeature,
+@@ -381,7 +381,7 @@ const base::Feature* const kAllFeatures[] = {
  #endif  // BUILDFLAG(IS_CHROMEOS)
+ 
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+     // keep-sorted start case=no
+     &kIPHDesktopPWAsLinkCapturingLaunch,
+     &kIPHDesktopPWAsLinkCapturingLaunchAppInTab,
+@@ -393,7 +393,7 @@ const base::Feature* const kAllFeatures[] = {
+     &kIPHExtensionsPinnedByDefaultFeature,
+ #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-     &kIPHDesktopPWAsLinkCapturingLaunch,
-     &kIPHDesktopPWAsLinkCapturingLaunchAppInTab,
+     // keep-sorted start case=no
      &kIPHSignInBenefitsFeature,
+     &kIPHSignInBenefitsNewSigninFeature,

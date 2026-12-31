@@ -1,5 +1,5 @@
-TIMESTAMP = 1766023116
-SHA256 (scrcpy-server-v3.3.4) = 8588238c9a5a00aa542906b6ec7e6d5541d9ffb9b5d0f6e1bc0e365e2303079e
-SIZE (scrcpy-server-v3.3.4) = 90980
-SHA256 (Genymobile-scrcpy-v3.3.4_GH0.tar.gz) = 03b72d1f71ca7783cff2995ca7cd8c67b9b75038a3cc35e443a1913e951b49dd
-SIZE (Genymobile-scrcpy-v3.3.4_GH0.tar.gz) = 465799
+TIMESTAMP = 1797993814
+SHA256 (scrcpy-server-v5.2) = 24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56
+SIZE (scrcpy-server-v5.2) = 734678
+SHA256 (Genymobile-scrcpy-v5.2_GH0.tar.gz) = c920f5d70b2eec242cf8f227e68ad01a8e75e2e7328ee579940d937986f2ff34
+SIZE (Genymobile-scrcpy-v5.2_GH0.tar.gz) = 519321

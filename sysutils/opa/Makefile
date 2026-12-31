@@ -1,7 +1,6 @@
 PORTNAME=	opa
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.10.1
-PORTREVISION=	6
+DISTVERSION=	1.23.3
 CATEGORIES=	sysutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,9 +11,13 @@ WWW=		https://www.openpolicyagent.org/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.24+,modules
+USES=		cpe go:modules
+CPE_VENDOR=	openpolicyagent
+CPE_PRODUCT=	open_policy_agent
 
 GO_MODULE=	github.com/open-policy-agent/opa
+# Test expects a Go runtime metric that is not present in this Go version/build
+GO_TESTFLAGS+=	-skip TestJSONSerialization
 
 PLIST_FILES=	bin/${PORTNAME}
 

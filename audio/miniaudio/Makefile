@@ -1,5 +1,6 @@
 PORTNAME=	miniaudio
 DISTVERSION=	0.11.24 # upstream sometimes doesn't tag the repository
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	audio devel
 
@@ -13,7 +14,7 @@ LICENSE_COMB=	dual
 
 USES=		cpe
 
-CPE_VENDOR=	miniaudio_project
+CPE_VENDOR=	mackron
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mackron

@@ -1,6 +1,6 @@
 PORTNAME=	mongo-c-driver
 # Note: devel/mongo-cxx-driver requires specific versions of this port
-DISTVERSION=	1.30.7
+DISTVERSION=	2.6.1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@bsdserwis.com
@@ -10,12 +10,14 @@ WWW=		https://github.com/mongodb/mongo-c-driver
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libbson-1.0.so:devel/libbson \
+BUILD_DEPENDS=	libbson>=${DISTVERSION}:devel/libbson
+LIB_DEPENDS=	libbson2.so:devel/libbson \
 		libutf8proc.so:textproc/utf8proc \
 		libzstd.so:archivers/zstd
 
 USES=		cmake cpe pathfix pkgconfig python:env
 CPE_VENDOR=	mongodb
+CPE_PRODUCT=	c_driver
 PATHFIX_WRKSRC=	${WRKSRC}/src/libmongoc
 USE_GITHUB=	yes
 GH_ACCOUNT=	mongodb
@@ -31,6 +33,8 @@ CMAKE_OFF=	BUILD_TESTING \
 		ENABLE_TESTS \
 		ENABLE_UNINSTALL \
 		USE_BUNDLED_UTF8PROC
+
+PLIST_SUB=	VERSION=${DISTVERSION}
 
 OPTIONS_DEFINE=		CRYPTOPROFILE DOCS ICU MONGODBAWS RDTSCP SASL SNAPPY \
 			SRV SSL ZSTD
@@ -85,7 +89,7 @@ ZSTD_CMAKE_OFF=		-DENABLE_ZSTD=OFF
 CMAKE_ARGS+=	-DENABLE_SSL=LIBRESSL
 .endif
 CMAKE_ARGS+=	-DENABLE_SSL=OPENSSL
-.if ( ${OPSYS} == FreeBSD && ${OSVERSION} >= 1400092 && ${SSL_DEFAULT} == base ) || ${SSL_DEFAULT:Mopenssl3*}
+.if ( ${OPSYS} == FreeBSD && ${SSL_DEFAULT} == base ) || ${SSL_DEFAULT:Mopenssl3*}
 CFLAGS+=	-DOPENSSL_API_COMPAT=0x30000000L
 .endif
 .endif

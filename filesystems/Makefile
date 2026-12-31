@@ -1,8 +1,10 @@
     COMMENT = File systems and related utilities
 
     SUBDIR += R-cran-fs
+    SUBDIR += R-cran-watcher
     SUBDIR += acfgfs
     SUBDIR += afuse
+    SUBDIR += amazon-efs-utils
     SUBDIR += archivemount
     SUBDIR += automount
     SUBDIR += avfs
@@ -16,6 +18,7 @@
     SUBDIR += curlftpfs
     SUBDIR += darling-dmg
     SUBDIR += davfs2
+    SUBDIR += diffsnap
     SUBDIR += dsbmc
     SUBDIR += dsbmc-cli
     SUBDIR += dsbmd
@@ -26,6 +29,7 @@
     SUBDIR += exfat
     SUBDIR += exfat-utils
     SUBDIR += ext2
+    SUBDIR += fatsort
     SUBDIR += fstyp
     SUBDIR += fswatch-mon
     SUBDIR += fusefs-libs
@@ -55,9 +59,9 @@
     SUBDIR += lizardfs
     SUBDIR += lkl
     SUBDIR += ltfs
+    SUBDIR += mcp-server-filesystem
     SUBDIR += mergerfs
     SUBDIR += mhddfs
-    SUBDIR += moosefs-cgi
     SUBDIR += moosefs-chunkserver
     SUBDIR += moosefs-cli
     SUBDIR += moosefs-client
@@ -65,23 +69,8 @@
     SUBDIR += moosefs-master
     SUBDIR += moosefs-metalogger
     SUBDIR += moosefs-netdump
-    SUBDIR += moosefs2-cgi
-    SUBDIR += moosefs2-cgiserv
-    SUBDIR += moosefs2-chunkserver
-    SUBDIR += moosefs2-cli
-    SUBDIR += moosefs2-client
-    SUBDIR += moosefs2-master
-    SUBDIR += moosefs2-metalogger
-    SUBDIR += moosefs2-netdump
-    SUBDIR += moosefs3-cgi
-    SUBDIR += moosefs3-cgiserv
-    SUBDIR += moosefs3-chunkserver
-    SUBDIR += moosefs3-cli
-    SUBDIR += moosefs3-client
-    SUBDIR += moosefs3-master
-    SUBDIR += moosefs3-metalogger
-    SUBDIR += moosefs3-netdump
     SUBDIR += mp3fs
+    SUBDIR += ms-sys
     SUBDIR += mtools
     SUBDIR += mtpfs
     SUBDIR += nbd-client-kmod
@@ -95,6 +84,7 @@
     SUBDIR += p5-Filesys-Statvfs
     SUBDIR += p5-Fuse
     SUBDIR += pear-Horde_Vfs
+    SUBDIR += pjdfstest
     SUBDIR += pod
     SUBDIR += progsreiserfs
     SUBDIR += py-dfvfs
@@ -104,6 +94,7 @@
     SUBDIR += py-fsspec-xrootd
     SUBDIR += py-fusepy
     SUBDIR += py-gcsfs
+    SUBDIR += py-ioztat
     SUBDIR += py-kerchunk
     SUBDIR += py-libzfs
     SUBDIR += py-llfuse
@@ -111,6 +102,7 @@
     SUBDIR += py-pyfakefs
     SUBDIR += py-s3fs
     SUBDIR += py-tahoe-lafs
+    SUBDIR += py-universal-pathlib
     SUBDIR += py-zfs-autobackup
     SUBDIR += rar2fs
     SUBDIR += rubygem-chef-winrm-fs

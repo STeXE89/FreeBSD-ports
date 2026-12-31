@@ -1,7 +1,6 @@
 PORTNAME=	ascent
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.5
-PORTREVISION=	2
+DISTVERSION=	0.9.6
 CATEGORIES=	science
 PKGNAMESUFFIX=	-visualizer
 
@@ -12,8 +11,6 @@ WWW=		https://ascent.readthedocs.io/en/latest/ \
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/../LICENSE
-
-BROKEN_FreeBSD_15=	compilation fails with clang-19, see https://github.com/Alpine-DAV/ascent/issues/1422
 
 LIB_DEPENDS=	libconduit.so:science/conduit \
 		libhdf5.so:science/hdf5 \
@@ -53,6 +50,6 @@ OPENMPI_USES=		mpi:openmpi
 OPENMPI_CMAKE_ON=	-DENABLE_MPI=ON
 OPENMPI_BROKEN=		still chooses mpich, see https://github.com/Alpine-DAV/ascent/issues/1091
 
-# tests as of 0.9.5: 100% tests passed, 0 tests failed out of 97
+# tests as of 0.9.6: 100% tests passed, 0 tests failed out of 104
 
 .include <bsd.port.mk>

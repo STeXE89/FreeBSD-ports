@@ -1,0 +1,15 @@
+--- config.orig	2026-12-28 12:08:46 UTC
++++ config
+@@ -4,6 +4,12 @@ ngx_addon_name=ngx_http_auth_spnego_module
+ # autodetection, e.g. for MSVC builds against MIT Kerberos for Windows,
+ # where neither pkg-config nor krb5-config is available. GSSAPI_FLAVOR
+ # (MIT or Heimdal) may be preset as well and defaults to MIT.
++GSSAPI_CFLAGS="-I%%GSSAPIINCDIR%%"
++GSSAPI_LIBS="-L%%GSSAPILIBDIR%% %%GSSAPILIBS%%"
++if [ ! -f "%%GSSAPIINCDIR%%/gssapi/gssapi_ext.h" ]; then
++    GSSAPI_FLAVOR="Heimdal"
++fi
++
+ if [ -n "$GSSAPI_CFLAGS$GSSAPI_LIBS" ]; then
+     GSSAPI_FLAVOR="${GSSAPI_FLAVOR:-MIT}"
+ else

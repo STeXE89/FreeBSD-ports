@@ -4,7 +4,6 @@ share/applications/netsurf-gtk.desktop
 %%DATADIR%%/Messages
 %%DATADIR%%/SearchEngines
 %%DATADIR%%/adblock.css
-%%DATADIR%%/ca-bundle.txt
 %%DATADIR%%/cookies.ui
 %%DATADIR%%/credits.html
 %%DATADIR%%/de/Messages
@@ -18,6 +17,9 @@ share/applications/netsurf-gtk.desktop
 %%DATADIR%%/en/welcome.html
 %%DATADIR%%/favicon.png
 %%DATADIR%%/fr/Messages
+%%DATADIR%%/fr/credits.html
+%%DATADIR%%/fr/licence.html
+%%DATADIR%%/fr/welcome.html
 %%DATADIR%%/globalhistory.ui
 %%DATADIR%%/hotlist.ui
 %%DATADIR%%/icons/arrow-l.png

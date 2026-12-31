@@ -1,5 +1,5 @@
 PORTNAME=	zim
-DISTVERSION=	0.76.3
+DISTVERSION=	0.77.2
 PORTREVISION=	1
 CATEGORIES=	deskutils python
 MASTER_SITES=	https://www.zim-wiki.org/downloads/

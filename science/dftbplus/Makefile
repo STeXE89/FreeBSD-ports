@@ -1,6 +1,5 @@
 PORTNAME=	dftbplus
-DISTVERSION=	24.1
-PORTREVISION=	7
+DISTVERSION=	26.1
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,26 +8,25 @@ WWW=		https://dftbplus.org/
 
 LICENSE=	GPLv3 # main code is under LGPL3+, the bundled dftd3-lib is under GPLv1+, this makes the result GPLv3 (based on https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility)
 
-BROKEN_aarch64=	Lack of IEEE754 support in gcc causes "Cannot find an intrinsic module named 'ieee_arithmetic'", see bug\#255890
-
 LIB_DEPENDS=	libblas.so:math/blas \
 		liblapack.so:math/lapack \
 		libopenblas.so:math/openblas
-RUN_DEPENDS=	${PYNUMPY}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 TEST_DEPENDS=	bash:shells/bash
 
 USES=		cmake compiler:gcc-c++11-lib fortran pkgconfig python:build shebangfix
 USE_LDCONFIG=	yes
 
-SHEBANG_FILES=	tools/dptools/bin/* tools/misc/* utils/srcmanip/* utils/build/* external/fypp/bin/* utils/get_opt_externals \
+SHEBANG_FILES=	tools/misc/* utils/srcmanip/* utils/build/* external/fypp/bin/* \
 		external/fypp/bin/fypp utils/test/testlist_to_fypp
 SHEBANG_GLOB=	*.py *.sh
 
 USE_GITHUB=	yes
 GH_TUPLE=	\
-		aradi:fytest:94e05ac:aradi_fytest/external/fytest/origin \
-		dftbplus:testparams:cd7536f:testparams/external/slakos/origin \
-		dftd4:dftd4:056491b:dftd4_dftd4/external/dftd4/origin
+		fortuno-repos:fortuno:186c9159685413a1aeefe3524986750aeb31775c:fortuno/external/fortuno/origin \
+		grimme-lab:gbsa-parameters:6836c4d997e4135e418cfbe273c96b1a3adb13e2:gbsa/external/gbsa/origin \
+		dftbplus:testparams:1f5aefe45b7951f3fd1c0b63e40b80f80fdab612:testparams/external/slakos/origin \
+		dftd4:dftd4:1107ea7c7c2131719e306fd57a5f4a1579e2577e:dftd4_dftd4/external/dftd4/origin
 
 TEST_TARGET=	test
 
@@ -81,7 +79,7 @@ POISSON_CMAKE_BOOL=	WITH_POISSON
 
 PYTHON_USES=		python
 PYTHON_CMAKE_BOOL=	WITH_PYTHON
-PYTHON_BROKEN=		fails to install into stage directory: https://github.com/dftbplus/dftbplus/issues/931
+PYTHON_BROKEN=		fails to stage: https://github.com/dftbplus/dftbplus/issues/931
 
 SOCKETS_DESC=		Build with sockets library
 SOCKETS_CMAKE_BOOL=	WITH_SOCKETS
@@ -105,6 +103,6 @@ TRANSPORT_LIB_DEPENDS=	libnegf.so:science/libnegf \
 FFLAGS+=	-fallow-argument-mismatch
 .endif
 
-# 5 tests fail, see https://github.com/dftbplus/dftbplus/issues/1474
+# tests as of 26.1: 99% tests passed, 3 tests failed out of 374 (the 3 PLUMED tests fail: plumed from the package lacks MPI support)
 
 .include <bsd.port.post.mk>

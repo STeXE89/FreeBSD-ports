@@ -1,6 +1,6 @@
 PORTNAME=	zerofs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.6
+DISTVERSION=	2.3.5
 PORTREVISION=	2
 CATEGORIES=	filesystems sysutils
 
@@ -15,8 +15,7 @@ NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc
 NOT_FOR_ARCHS_REASON=	32-bit compilation is not supported
 
 BUILD_DEPENDS+=	protoc:devel/protobuf
-LIB_DEPENDS+=	libprotobuf.so:devel/protobuf \
-		libzstd.so:archivers/zstd
+LIB_DEPENDS+=	libzstd.so:archivers/zstd
 
 USES=		cargo gmake
 USE_GITHUB=	yes
@@ -31,9 +30,5 @@ RUSTFLAGS+=	--cfg tokio_unstable
 WRKSRC_SUBDIR=	zerofs
 
 PLIST_FILES=	bin/zerofs
-
-post-extract:
-	@cd ${WRKDIR} && \
-		${MV} zerofs_arrow-rs-object-store-01b0349f126c9eda8e7ad8767c7e4868debe3602 arrow-rs-object-store-01b0349f126c9eda8e7ad8767c7e4868debe3602
 
 .include <bsd.port.mk>

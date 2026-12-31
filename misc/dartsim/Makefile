@@ -1,6 +1,7 @@
 PORTNAME=	dartsim
 DISTVERSIONPREFIX=	v
-DISTVERSION=	6.16.3
+DISTVERSION=	6.19.4
+PORTREVISION=	2
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,6 +31,7 @@ LIB_DEPENDS=	libassimp.so:multimedia/assimp \
 		libosg.so:graphics/osg \
 		libnlopt.so:math/nlopt \
 		libpagmo.so:science/pagmo2 \
+		libspdlog.so:devel/spdlog \
 		libtinyxml2.so:textproc/tinyxml2 \
 		liburdfdom_world.so:devel/ros-urdfdom
 TEST_DEPENDS=	benchmark>0:devel/benchmark \
@@ -73,8 +75,6 @@ post-test:
 	@cd ${BUILD_WRKSRC} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} test
 
-# tests as of : 93% tests passed, 5 tests failed out of 73
-# * https://github.com/dartsim/dart/issues/2369: 2 tests fail with the error: Unknown URDF Shape type
-# * https://github.com/dartsim/dart/issues/2370: 3 tests fail with various messages: test_Collision, test_Collision, test_DartLoader
+# tests as of 6.19.4: 100% tests passed, 0 tests failed out of 102
 
 .include <bsd.port.mk>

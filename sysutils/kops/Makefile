@@ -1,6 +1,7 @@
 PORTNAME=	kops
-PORTVERSION=	1.35.0
+PORTVERSION=	1.37.0
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	danilo@FreeBSD.org
@@ -13,7 +14,10 @@ BROKEN_i386=	linking fails: mapping output file failed: cannot allocate memory
 
 BUILD_DEPENDS=	go-bindata:devel/go-bindata
 
-USES=		go:1.25+,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	kubernetes
+CPE_PRODUCT=	operations
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	kubernetes

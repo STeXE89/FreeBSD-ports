@@ -1,6 +1,6 @@
---- base/memory/platform_shared_memory_region_posix.cc.orig	2025-12-10 15:04:57 UTC
+--- base/memory/platform_shared_memory_region_posix.cc.orig	2026-11-17 21:17:00 UTC
 +++ base/memory/platform_shared_memory_region_posix.cc
-@@ -172,7 +172,7 @@ bool PlatformSharedMemoryRegion::ConvertToUnsafe() {
+@@ -281,7 +281,7 @@ PlatformSharedMemoryRegion PlatformSharedMemoryRegion:
  // static
  PlatformSharedMemoryRegion PlatformSharedMemoryRegion::Create(Mode mode,
                                                                size_t size
@@ -9,7 +9,7 @@
                                                                ,
                                                                bool executable
  #endif
-@@ -197,7 +197,7 @@ PlatformSharedMemoryRegion PlatformSharedMemoryRegion:
+@@ -317,7 +317,7 @@ PlatformSharedMemoryRegion PlatformSharedMemoryRegion:
    // flag.
    FilePath directory;
    if (!GetShmemTempDir(

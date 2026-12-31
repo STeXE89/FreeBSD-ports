@@ -5,8 +5,6 @@
     SUBDIR += aquamarine
     SUBDIR += blt
     SUBDIR += bwidget
-    SUBDIR += color-widgets-qt5
-    SUBDIR += como
     SUBDIR += copperspice
     SUBDIR += ctk
     SUBDIR += fltk
@@ -22,7 +20,6 @@
     SUBDIR += granite7
     SUBDIR += gstreamer1-plugins-gtk
     SUBDIR += gstreamer1-plugins-pango
-    SUBDIR += gstreamer1-plugins-qt5
     SUBDIR += gstreamer1-plugins-qt6
     SUBDIR += gtk-layer-shell
     SUBDIR += gtk-session-lock
@@ -33,6 +30,7 @@
     SUBDIR += gtk30
     SUBDIR += gtk4-layer-shell
     SUBDIR += gtk40
+    SUBDIR += gtkada3
     SUBDIR += gtkd
     SUBDIR += gtkdatabox
     SUBDIR += gtkextra
@@ -77,8 +75,8 @@
     SUBDIR += kf6-ktextwidgets
     SUBDIR += kf6-kwidgetsaddons
     SUBDIR += kf6-kxmlgui
-    SUBDIR += kirigami-addons-qt5
     SUBDIR += kirigami-addons-qt6
+    SUBDIR += kirigami-app-components
     SUBDIR += kproperty
     SUBDIR += lesstif
     SUBDIR += libXaw
@@ -111,12 +109,15 @@
     SUBDIR += linux-rl9-qt5-qtdeclarative
     SUBDIR += linux-rl9-qt5-qtquickcontrols
     SUBDIR += linux-rl9-tk86
+    SUBDIR += linux-rl9-vte291
     SUBDIR += movingmotif
     SUBDIR += mowitz
     SUBDIR += mygui
     SUBDIR += mygui-dummy
     SUBDIR += mygui-ogre
     SUBDIR += mygui-opengl
+    SUBDIR += mygui-opengl3
+    SUBDIR += mygui-opengles
     SUBDIR += nanogui
     SUBDIR += neXtaw
     SUBDIR += ntk
@@ -135,7 +136,6 @@
     SUBDIR += p5-Gtk2-Ex-FormFactory
     SUBDIR += p5-Gtk2-Ex-PodViewer
     SUBDIR += p5-Gtk2-Ex-Simple-List
-    SUBDIR += p5-Gtk2-Ex-Utils
     SUBDIR += p5-Gtk2-ImageView
     SUBDIR += p5-Gtk2-PathButtonBar
     SUBDIR += p5-Gtk3
@@ -173,6 +173,7 @@
     SUBDIR += pangomm24
     SUBDIR += pangox-compat
     SUBDIR += plasma6-kdeplasma-addons
+    SUBDIR += plasma6lts-kdeplasma-addons
     SUBDIR += plib
     SUBDIR += py-AnyQt
     SUBDIR += py-Pmw
@@ -180,7 +181,6 @@
     SUBDIR += py-customtkinter
     SUBDIR += py-easygui
     SUBDIR += py-fonticon-fontawesome6
-    SUBDIR += py-guietta
     SUBDIR += py-kivy
     SUBDIR += py-magicgui
     SUBDIR += py-pangocffi
@@ -188,6 +188,7 @@
     SUBDIR += py-python-xlib
     SUBDIR += py-qt5-charts
     SUBDIR += py-qt5-datavis3d
+    SUBDIR += py-qt6-canvaspainter
     SUBDIR += py-qt6-charts
     SUBDIR += py-qt6-datavis3d
     SUBDIR += py-qt6-graphs
@@ -198,6 +199,7 @@
     SUBDIR += pythonqt
     SUBDIR += qhotkey
     SUBDIR += qml-box2d
+    SUBDIR += qt-color-widgets
     SUBDIR += qt5-charts
     SUBDIR += qt5-datavis3d
     SUBDIR += qt5-declarative
@@ -212,6 +214,7 @@
     SUBDIR += qt5-virtualkeyboard
     SUBDIR += qt5-widgets
     SUBDIR += qt5pas
+    SUBDIR += qt6-canvaspainter
     SUBDIR += qt6-charts
     SUBDIR += qt6-datavis3d
     SUBDIR += qt6-declarative
@@ -222,7 +225,6 @@
     SUBDIR += qt6-virtualkeyboard
     SUBDIR += qt6pas
     SUBDIR += qtermwidget
-    SUBDIR += qtermwidget-qt5
     SUBDIR += qwt5-qt5
     SUBDIR += qwt6
     SUBDIR += redkite
@@ -242,7 +244,7 @@
     SUBDIR += rubygem-vte3
     SUBDIR += rubygem-vte4
     SUBDIR += scenefx04
-    SUBDIR += scintilla
+    SUBDIR += scenefx05
     SUBDIR += sdl2_pango
     SUBDIR += sdl_pango
     SUBDIR += skinlf
@@ -253,9 +255,9 @@
     SUBDIR += thentenaar-motif
     SUBDIR += thentenaar-motif-devel
     SUBDIR += tix
+    SUBDIR += tk
     SUBDIR += tk-wrapper
     SUBDIR += tk86
-    SUBDIR += tk90
     SUBDIR += tkdnd
     SUBDIR += tkshape
     SUBDIR += tktable

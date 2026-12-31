@@ -1,8 +1,8 @@
 PORTNAME=	mutt
-DISTVERSION=	2.3.1
+DISTVERSION=	2.5.0
 CATEGORIES=	mail
-MASTER_SITES=	ftp://ftp.mutt.org/pub/mutt/ \
-		https://bitbucket.org/mutt/mutt/downloads/
+MASTER_SITES=	http://ftp.mutt.org/pub/mutt/ \
+		ftp://ftp.mutt.org/pub/mutt/
 DIST_SUBDIR=	mutt
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
@@ -48,7 +48,7 @@ OPTIONS_DEFAULT=	AUTOCRYPT DEBUG_LOGS GPGME GSSAPI_NONE HCACHE_LMDB HTML \
 OPTIONS_SINGLE=		GSSAPI HCACHE SASL SCREEN
 OPTIONS_SINGLE_GSSAPI=	GSSAPI_BASE GSSAPI_HEIMDAL GSSAPI_MIT GSSAPI_NONE
 OPTIONS_SINGLE_HCACHE=	HCACHE_BDB HCACHE_GDBM HCACHE_KYOTOCABINET HCACHE_LMDB \
-			HCACHE_NONE HCACHE_QDBM HCACHE_TOKYOCABINET
+			HCACHE_NONE HCACHE_QDBM HCACHE_TKRZW HCACHE_TOKYOCABINET
 OPTIONS_SINGLE_SASL=	SASL_CYRUS SASL_GSASL SASL_NONE
 OPTIONS_SINGLE_SCREEN=	NCURSES SLANG
 OPTIONS_SUB=		yes
@@ -64,6 +64,7 @@ HCACHE_KYOTOCABINET_DESC=	Use Kyoto Cabinet
 HCACHE_LMDB_DESC=		Use LMDB
 HCACHE_NONE_DESC=		Disable Header Cache
 HCACHE_QDBM_DESC=		Use QDBM
+HCACHE_TKRZW_DESC=		Use TKRZW
 HCACHE_TOKYOCABINET_DESC=	Use Tokyo Cabinet
 HTML_DESC=			HTML documentation
 IDN_DESC=			International Domain Names (implies ICONV)
@@ -129,6 +130,8 @@ HCACHE_NONE_CONFIGURE_ON=		--disable-hcache
 HCACHE_NONE_CONFIGURE_OFF=		--enable-hcache
 HCACHE_QDBM_LIB_DEPENDS=		libqdbm.so:databases/qdbm
 HCACHE_QDBM_CONFIGURE_WITH=		qdbm=${LOCALBASE}
+HCACHE_TKRZW_LIB_DEPENDS=		libtkrzw.so:databases/tkrzw
+HCACHE_TKRZW_CONFIGURE_WITH=		tkrzw=${LOCALBASE}
 HCACHE_TOKYOCABINET_LIB_DEPENDS=	libtokyocabinet.so:databases/tokyocabinet
 HCACHE_TOKYOCABINET_CONFIGURE_WITH=	tokyocabinet=${LOCALBASE}
 
@@ -170,7 +173,7 @@ pre-configure:
 	@${REINPLACE_CMD} \
 		-e '/if test.*mutt_dotlock.*DOTLOCK_GROUP/s/if/if ${FALSE} \&\&/' \
 		${WRKSRC}/Makefile.in
-# Base FreeBSD krb5-config --version returns "FreeBSD heimdal"
+# <15 Base FreeBSD krb5-config --version returns "FreeBSD heimdal"
 	@${REINPLACE_CMD} -e 's,?eimdal\*),?eimdal*|\"FreeBSD heimdal\"*),' \
 		${CONFIGURE_WRKSRC}/${CONFIGURE_SCRIPT}
 # Install contrib samples to ${EXAMPLESDIR}

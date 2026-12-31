@@ -1,5 +1,5 @@
 PORTNAME=	form
-DISTVERSION=	5.0.0
+DISTVERSION=	5.0.2
 CATEGORIES=	math
 MASTER_SITES=	https://github.com/form-dev/form/releases/download/v${DISTVERSION}/
 
@@ -8,7 +8,7 @@ COMMENT=	Symbolic Manipulation System
 WWW=		https://www.nikhef.nl/~form/ \
 		https://github.com/form-dev/form
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libgmp.so:math/gmp \

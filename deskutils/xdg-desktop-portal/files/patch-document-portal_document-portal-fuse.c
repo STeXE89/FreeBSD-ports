@@ -1,21 +1,21 @@
---- document-portal/document-portal-fuse.c.orig	2025-05-20 17:07:14 UTC
+Include the libglnx fallback for TEMP_FAILURE_RETRY on FreeBSD.
+
+Adapted from: https://github.com/flatpak/xdg-desktop-portal/pull/2258
+
+--- document-portal/document-portal-fuse.c.orig	2026-06-17 16:46:28 UTC
 +++ document-portal/document-portal-fuse.c
-@@ -429,14 +429,18 @@ renameat2_flags_to_string (int flags)
- #if HAVE_RENAMEAT2
-   GString *s = g_string_new ("");
+@@ -42,3 +42,4 @@
+ #include <gio/gio.h>
+ #include <glib-unix.h>
+ #include <glib/gprintf.h>
++#include <glnx-macros.h>
+@@ -3430,9 +3430,6 @@ xdp_fuse_init_cb (void                  *userdata,
  
-+#ifdef RENAME_EXCHANGE
-   if (flags & RENAME_EXCHANGE)
-     g_string_append (s, "EXCHANGE,");
-+#endif
+   g_debug ("INIT");
  
-   if (flags & RENAME_NOREPLACE)
-     g_string_append (s, "NOREPLACE,");
- 
-+#ifdef RENAME_WHITEOUT
-   if (flags & RENAME_WHITEOUT)
-     g_string_append (s, "WHITEOUT,");
-+#endif
- 
-   /* Remove last comma */
-   if (s->len > 0)
+-  /* atomic_o_trunc: We handle O_TRUNC in create() */
+-  conn->want |= FUSE_CAP_ATOMIC_O_TRUNC;
+-
+   if (fuse_opts->use_splice)
+     {
+       /* splice_read: use splice() to read from fuse pipe */

@@ -1,14 +1,13 @@
 PORTNAME=	git-credential-oauth
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.17.2
-PORTREVISION=	4
+DISTVERSION=	0.19.0
 CATEGORIES=	security
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Git credential helper for GitHub and other forges using OAuth
 WWW=		https://github.com/hickford/git-credential-oauth
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 USES=		go:modules

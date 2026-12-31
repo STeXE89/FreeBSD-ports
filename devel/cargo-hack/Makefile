@@ -1,6 +1,6 @@
 PORTNAME=	cargo-hack
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.43
+DISTVERSION=	0.6.48
 PORTREVISION=	1
 CATEGORIES=	devel
 
@@ -18,56 +18,54 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	taiki-e
 
-CARGO_CRATES=	anyhow-1.0.102 \
-		autocfg-1.5.0 \
-		bitflags-2.11.0 \
+CARGO_CRATES=	anyhow-1.0.104 \
+		bitflags-2.13.2 \
 		block2-0.6.2 \
-		build-context-0.1.4 \
-		cargo-config2-0.1.43 \
-		cfg-if-1.0.4 \
-		cfg_aliases-0.2.1 \
-		ctrlc-3.5.2 \
+		build-context-0.1.5 \
+		cargo-config2-0.1.45 \
+		cfg-if-1.0.5 \
+		cfg_aliases-0.2.2 \
+		ctrlc-3.5.3 \
 		dispatch2-0.3.1 \
 		easy-ext-1.0.3 \
-		equivalent-1.0.2 \
-		errno-0.3.14 \
-		fastrand-2.3.0 \
-		fs-err-3.3.0 \
-		hashbrown-0.16.1 \
-		indexmap-2.13.0 \
-		itoa-1.0.17 \
+		equivalent-1.0.3 \
+		errno-0.3.15 \
+		fastrand-2.5.0 \
+		hashbrown-0.17.1 \
+		indexmap-2.14.2 \
+		itoa-1.0.19 \
 		lexopt-0.3.2 \
-		libc-0.2.183 \
+		libc-0.2.191 \
 		linux-raw-sys-0.12.1 \
-		memchr-2.8.0 \
-		nix-0.31.2 \
-		objc2-0.6.4 \
+		memchr-2.8.3 \
+		nix-0.31.3 \
+		objc2-0.6.5 \
 		objc2-encode-4.1.0 \
-		once_cell-1.21.3 \
-		proc-macro2-1.0.106 \
-		quote-1.0.45 \
-		rustix-1.1.4 \
+		once_cell-1.21.4 \
+		proc-macro2-1.0.107 \
+		quote-1.0.47 \
+		rustix-1.1.6 \
 		same-file-1.0.6 \
 		serde-1.0.228 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
-		serde_json-1.0.149 \
-		serde_spanned-1.0.4 \
-		syn-2.0.117 \
+		serde_json-1.0.157 \
+		serde_spanned-1.1.3 \
+		syn-2.0.119 \
+		taiki-e-test-helper-0.2.0 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
-		toml-1.0.6+spec-1.1.0 \
-		toml_datetime-1.0.0+spec-1.1.0 \
-		toml_edit-0.25.4+spec-1.1.0 \
-		toml_parser-1.0.9+spec-1.1.0 \
-		toml_writer-1.0.6+spec-1.1.0 \
-		unicode-ident-1.0.24 \
+		toml-1.2.1+spec-1.1.0 \
+		toml_datetime-1.1.3+spec-1.1.0 \
+		toml_edit-0.25.20+spec-1.1.0 \
+		toml_parser-1.1.7+spec-1.1.0 \
+		toml_writer-1.2.0+spec-1.1.0 \
+		unicode-ident-1.0.27 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
-		winnow-0.7.15 \
-		zmij-1.0.21 \
-		test-helper@git+https://github.com/taiki-e/test-helper.git?rev=f38a7f5\#f38a7f5895cb5f562195c6116cffc139d712acf5
+		winnow-1.0.5 \
+		zmij-1.0.23
 
 PLIST_FILES=	bin/${PORTNAME}
 

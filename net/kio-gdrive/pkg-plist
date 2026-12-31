@@ -37,6 +37,7 @@ share/locale/ka/LC_MESSAGES/kio6_gdrive.mo
 share/locale/ko/LC_MESSAGES/kio6_gdrive.mo
 share/locale/lt/LC_MESSAGES/kio6_gdrive.mo
 share/locale/lv/LC_MESSAGES/kio6_gdrive.mo
+share/locale/nb/LC_MESSAGES/kio6_gdrive.mo
 share/locale/nl/LC_MESSAGES/kio6_gdrive.mo
 share/locale/nn/LC_MESSAGES/kio6_gdrive.mo
 share/locale/pl/LC_MESSAGES/kio6_gdrive.mo
@@ -50,6 +51,7 @@ share/locale/sl/LC_MESSAGES/kio6_gdrive.mo
 share/locale/sv/LC_MESSAGES/kio6_gdrive.mo
 share/locale/ta/LC_MESSAGES/kio6_gdrive.mo
 share/locale/tr/LC_MESSAGES/kio6_gdrive.mo
+share/locale/ug/LC_MESSAGES/kio6_gdrive.mo
 share/locale/uk/LC_MESSAGES/kio6_gdrive.mo
 share/locale/zh_CN/LC_MESSAGES/kio6_gdrive.mo
 share/locale/zh_TW/LC_MESSAGES/kio6_gdrive.mo

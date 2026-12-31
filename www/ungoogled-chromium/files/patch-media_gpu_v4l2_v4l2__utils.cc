@@ -1,8 +1,8 @@
---- media/gpu/v4l2/v4l2_utils.cc.orig	2026-03-15 18:32:51 UTC
+--- media/gpu/v4l2/v4l2_utils.cc.orig	2026-11-30 23:13:45 UTC
 +++ media/gpu/v4l2/v4l2_utils.cc
-@@ -18,7 +18,7 @@
- #include <map>
- #include <sstream>
+@@ -17,7 +17,7 @@
+ #include "base/compiler_specific.h"
+ #include "base/containers/fixed_flat_map.h"
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
@@ -17,4 +17,4 @@
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    if (video_fourcc == Fourcc(Fourcc::MM21)) {
      modifiers = DRM_FORMAT_MOD_MTK_16L_32S_TILE;
-   }
+   } else {

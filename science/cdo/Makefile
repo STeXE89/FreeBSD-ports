@@ -1,8 +1,8 @@
 PORTNAME=	cdo
-PORTVERSION=	2.5.4
+DISTVERSION=	2.6.6_1
 PORTREVISION=	1
 CATEGORIES=	science
-MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/30128/ \
+MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/30254/ \
 		LOCAL/sunpoet
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -20,10 +20,12 @@ CONFIGURE_ARGS=	--disable-data \
 		--disable-ieg \
 		--disable-openmp \
 		--disable-service \
+		--enable-cdi-app \
 		--enable-cdi-lib \
 		--program-transform-name="" \
 		--with-zlib=/usr
 CONFIGURE_ENV=	PYTHON=${PYTHON_CMD}
+CXXFLAGS+=	-fexperimental-library # std::jthread
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
 MAKE_JOBS_UNSAFE=	yes
@@ -65,7 +67,6 @@ UUID_LIB_DEPENDS=	libuuid.so:misc/libuuid
 post-patch:
 	@${REINPLACE_CMD} -e '/^SUBDIRS = / s| contrib||' ${WRKSRC}/Makefile.in
 	@${REINPLACE_CMD} -e 's|$$(libdir)/\($$$$pkgconfigfile\)|${PREFIX}/libdata/\1|' ${WRKSRC}/libcdi/src/Makefile.in
-	@${REINPLACE_CMD} -e 's|unsigned32 |uint32_t |' ${WRKSRC}/libcdi/src/cdilib.c ${WRKSRC}/libcdi/src/util.c
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/libcdi/src/cdi.inc ${STAGEDIR}${PREFIX}/include/cdi.inc

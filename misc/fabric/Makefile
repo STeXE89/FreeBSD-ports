@@ -1,7 +1,6 @@
 PORTNAME=	fabric
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.164
-PORTREVISION=	6
+DISTVERSION=	1.4.658
 CATEGORIES=	misc # machine-learning
 PKGNAMESUFFIX=	-ai
 
@@ -12,9 +11,12 @@ WWW=		https://github.com/danielmiessler/fabric
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	danielmiessler
 
 GO_MODULE=	github.com/danielmiessler/fabric
+GO_TARGET=	./cmd/fabric
 
 PLIST_FILES=	bin/${PORTNAME}
 

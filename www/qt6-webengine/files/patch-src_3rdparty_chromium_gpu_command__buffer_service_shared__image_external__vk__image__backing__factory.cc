@@ -1,6 +1,6 @@
---- src/3rdparty/chromium/gpu/command_buffer/service/shared_image/external_vk_image_backing_factory.cc.orig	2025-08-15 18:30:00 UTC
+--- src/3rdparty/chromium/gpu/command_buffer/service/shared_image/external_vk_image_backing_factory.cc.orig	2026-10-21 00:29:58 UTC
 +++ src/3rdparty/chromium/gpu/command_buffer/service/shared_image/external_vk_image_backing_factory.cc
-@@ -168,7 +168,7 @@ SharedImageUsageSet SupportedUsage() {
+@@ -146,7 +146,7 @@ SharedImageUsageSet SupportedUsage() {
  
  SharedImageUsageSet SupportedUsage() {
    SharedImageUsageSet supported_usage =

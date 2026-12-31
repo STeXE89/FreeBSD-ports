@@ -29,6 +29,7 @@ share/locale/hu/LC_MESSAGES/xournalpp.mo
 share/locale/id/LC_MESSAGES/xournalpp.mo
 share/locale/it/LC_MESSAGES/xournalpp.mo
 share/locale/ja/LC_MESSAGES/xournalpp.mo
+share/locale/ka_GE/LC_MESSAGES/xournalpp.mo
 share/locale/ko/LC_MESSAGES/xournalpp.mo
 share/locale/ml_IN/LC_MESSAGES/xournalpp.mo
 share/locale/nl/LC_MESSAGES/xournalpp.mo
@@ -46,7 +47,7 @@ share/locale/th/LC_MESSAGES/xournalpp.mo
 share/locale/tr/LC_MESSAGES/xournalpp.mo
 share/locale/uk_UA/LC_MESSAGES/xournalpp.mo
 share/locale/vi/LC_MESSAGES/xournalpp.mo
-share/locale/zh/LC_MESSAGES/xournalpp.mo
+share/locale/zh_CN/LC_MESSAGES/xournalpp.mo
 share/locale/zh_HK/LC_MESSAGES/xournalpp.mo
 share/locale/zh_TW/LC_MESSAGES/xournalpp.mo
 share/man/man1/xournalpp-thumbnailer.1.gz

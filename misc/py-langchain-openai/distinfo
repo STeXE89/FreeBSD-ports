@@ -1,3 +1,3 @@
-TIMESTAMP = 1773510217
-SHA256 (langchain_openai-1.1.11.tar.gz) = 44b003a2960d1f6699f23721196b3b97d0c420d2e04444950869213214b7a06a
-SIZE (langchain_openai-1.1.11.tar.gz) = 1088560
+TIMESTAMP = 1796903708
+SHA256 (langchain_openai-1.8.8.tar.gz) = 718047382772547b45e240aa05300aabd4545f579559806f18fd2a8b1618c2e7
+SIZE (langchain_openai-1.8.8.tar.gz) = 2816481

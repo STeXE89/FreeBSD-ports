@@ -1,4 +1,4 @@
---- content/browser/child_process_launcher_helper_linux.cc.orig	2026-03-13 06:02:14 UTC
+--- content/browser/child_process_launcher_helper_linux.cc.orig	2026-12-22 13:31:19 UTC
 +++ content/browser/child_process_launcher_helper_linux.cc
 @@ -23,7 +23,9 @@
  #include "content/public/common/content_switches.h"
@@ -10,11 +10,11 @@
  #include "sandbox/policy/linux/sandbox_linux.h"
  
  namespace content {
-@@ -48,14 +50,20 @@ ChildProcessLauncherHelper::GetFilesToMap() {
+@@ -49,14 +51,20 @@ ChildProcessLauncherHelper::GetFilesToMap() {
  }
  
  bool ChildProcessLauncherHelper::IsUsingLaunchOptions() {
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    return !GetZygoteForLaunch();
 +#else
 +  return true;
@@ -25,44 +25,40 @@
      PosixFileDescriptorInfo& files_to_register,
      base::LaunchOptions* options) {
    if (options) {
-+#if !BUILDFLAG(IS_BSD)
-     DCHECK(!GetZygoteForLaunch());
++#if !BUILDFLAG(IS_OPENBSD)
+     CHECK(!GetZygoteForLaunch(), base::NotFatalUntil::M159);
 +#endif
      // Convert FD mapping to FileHandleMappingVector
      options->fds_to_remap = files_to_register.GetMappingWithIDAdjustment(
          base::GlobalDescriptors::kBaseDescriptor);
-@@ -67,7 +75,9 @@ bool ChildProcessLauncherHelper::BeforeLaunchOnLaunche
+@@ -68,7 +76,9 @@ bool ChildProcessLauncherHelper::BeforeLaunchOnLaunche
  
      options->environment = delegate_->GetEnvironment();
    } else {
-+#if !BUILDFLAG(IS_BSD)
-     DCHECK(GetZygoteForLaunch());
++#if !BUILDFLAG(IS_OPENBSD)
+     CHECK(GetZygoteForLaunch(), base::NotFatalUntil::M159);
 +#endif
      // Environment variables could be supported in the future, but are not
      // currently supported when launching with the zygote.
-     DCHECK(delegate_->GetEnvironment().empty());
-@@ -84,6 +94,7 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
+     CHECK(delegate_->GetEnvironment().empty(), base::NotFatalUntil::M159);
+@@ -85,6 +95,7 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
      int* launch_result) {
    *is_synchronous_launch = true;
    Process process;
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    ZygoteCommunication* zygote_handle = GetZygoteForLaunch();
    if (zygote_handle) {
      // TODO(crbug.com/40448989): If chrome supported multiple zygotes they could
-@@ -94,7 +105,6 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
+@@ -95,7 +106,7 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
          GetProcessType());
      *launch_result = LAUNCH_RESULT_SUCCESS;
  
 -#if !BUILDFLAG(IS_OPENBSD)
++#if !BUILDFLAG(IS_FREEBSD)
      if (handle) {
        // It could be a renderer process or an utility process.
        int oom_score = content::kMiscOomScore;
-@@ -103,15 +113,17 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
-         oom_score = content::kLowestRendererOomScore;
-       ZygoteHostImpl::GetInstance()->AdjustRendererOOMScore(handle, oom_score);
-     }
--#endif
- 
+@@ -109,10 +120,13 @@ ChildProcessLauncherHelper::LaunchProcessOnLauncherThr
      process.process = base::Process(handle);
      process.zygote = zygote_handle;
    } else {
@@ -70,17 +66,17 @@
      process.process = base::LaunchProcess(*command_line(), *options);
      *launch_result = process.process.IsValid() ? LAUNCH_RESULT_SUCCESS
                                                 : LAUNCH_RESULT_FAILURE;
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    }
 +#endif
  
  #if BUILDFLAG(IS_CHROMEOS)
    process_id_ = process.process.Pid();
-@@ -135,10 +147,14 @@ ChildProcessTerminationInfo ChildProcessLauncherHelper
+@@ -136,10 +150,14 @@ ChildProcessTerminationInfo ChildProcessLauncherHelper
      const ChildProcessLauncherHelper::Process& process,
      bool known_dead) {
    ChildProcessTerminationInfo info;
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    if (process.zygote) {
      info.status = process.zygote->GetTerminationStatus(
          process.process.Handle(), known_dead, &info.exit_code);
@@ -91,11 +87,11 @@
      info.status = base::GetKnownDeadTerminationStatus(process.process.Handle(),
                                                        &info.exit_code);
    } else {
-@@ -164,13 +180,17 @@ void ChildProcessLauncherHelper::ForceNormalProcessTer
-   DCHECK(CurrentlyOnProcessLauncherTaskRunner());
+@@ -165,13 +183,17 @@ void ChildProcessLauncherHelper::ForceNormalProcessTer
+   CHECK(CurrentlyOnProcessLauncherTaskRunner(), base::NotFatalUntil::M159);
    process.process.Terminate(RESULT_CODE_NORMAL_EXIT, false);
    // On POSIX, we must additionally reap the child.
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    if (process.zygote) {
      // If the renderer was created via a zygote, we have to proxy the reaping
      // through the zygote process.
@@ -103,17 +99,17 @@
    } else {
 +#endif
      base::EnsureProcessTerminated(std::move(process.process));
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    }
 +#endif
  }
  
- void ChildProcessLauncherHelper::SetProcessPriorityOnLauncherThread(
-@@ -182,11 +202,13 @@ void ChildProcessLauncherHelper::SetProcessPriorityOnL
+ // static
+@@ -184,11 +206,13 @@ void ChildProcessLauncherHelper::ApplyProcessPriorityO
    }
  }
  
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
  ZygoteCommunication* ChildProcessLauncherHelper::GetZygoteForLaunch() {
    return base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kNoZygote)
               ? nullptr

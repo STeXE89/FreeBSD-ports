@@ -1,6 +1,6 @@
---- base/system/sys_info.h.orig	2026-02-15 10:01:45 UTC
+--- base/system/sys_info.h.orig	2026-10-31 12:09:36 UTC
 +++ base/system/sys_info.h
-@@ -381,6 +381,8 @@ class BASE_EXPORT SysInfo {
+@@ -403,6 +403,8 @@ class BASE_EXPORT SysInfo {
    static void ResetCpuSecurityMitigationsEnabledForTesting();
  #endif
  
@@ -9,7 +9,7 @@
   private:
    friend class test::ScopedAmountOfPhysicalMemoryOverride;
    FRIEND_TEST_ALL_PREFIXES(SysInfoTest, AmountOfAvailablePhysicalMemory);
-@@ -393,7 +395,7 @@ class BASE_EXPORT SysInfo {
+@@ -415,7 +417,7 @@ class BASE_EXPORT SysInfo {
    static HardwareInfo GetHardwareInfoSync();
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \

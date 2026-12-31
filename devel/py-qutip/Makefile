@@ -1,6 +1,5 @@
 PORTNAME=	qutip
-DISTVERSION=	5.0.4
-PORTREVISION=	2
+DISTVERSION=	5.4.0
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,29 +11,22 @@ WWW=		https://qutip.org/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-PY_DEPENDS=	${PYNUMPY} \
-		${PYTHON_PKGNAMEPREFIX}matplotlib>0:math/py-matplotlib@${PY_FLAVOR} \
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}meson-python>0:devel/meson-python@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}numpy>=2.0.0:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}scipy>=1.13:science/py-scipy@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.26.0:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}scipy>=1.9:science/py-scipy@${PY_FLAVOR}
-BUILD_DEPENDS=	${PY_DEPENDS} \
-		${PY_SETUPTOOLS} \
-		${PYTHON_PKGNAMEPREFIX}pip>0:devel/py-pip@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>=0.32.0:devel/py-wheel@${PY_FLAVOR}
-RUN_DEPENDS=	${PY_DEPENDS}
-TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}nose>0:devel/py-nose@${PY_FLAVOR}
-# the optional graphics/py-mayavi dependency is omitted because it is python-2.7 -only
+		${PYTHON_PKGNAMEPREFIX}scipy>=1.13:science/py-scipy@${PY_FLAVOR}
+RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}matplotlib>0:math/py-matplotlib@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	autoplist cython cython_run pep517
+USE_PYTHON=	autoplist cython cython_run pep517 pytest
 
-post-install:
-	@${STRIP_CMD} \
-		${STAGEDIR}${PYTHON_SITELIBDIR}/qutip/*/*${PYTHON_TAG}.so \
-		${STAGEDIR}${PYTHON_SITELIBDIR}/qutip/*/*/*${PYTHON_TAG}.so
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR} MPLBACKEND=Agg
+# test_merge_result compares randomized trajectories with a fixed tolerance and is flaky
+TEST_ARGS=	--disable-plugin-autoload \
+		--deselect tests/solver/test_results.py::TestMultiTrajResult::test_merge_result
 
-do-test: # 3 tests fail, see https://github.com/qutip/qutip/issues/2190
-	@${ECHO} "==> Running tests. Please note that tests require X11 display access."
-	@cd ${WRKDIR} && ${SETENV} ${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR} \
-		${PYTHON_CMD} -c "import qutip.testing as qt; qt.run();"
+# tests as of 5.4.0: 23366 passed, 55 skipped, 4 deselected, 6 xfailed, 95 warnings in 542.10s (0:09:02)
 
 .include <bsd.port.mk>

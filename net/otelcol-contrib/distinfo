@@ -1,3 +1,7 @@
-TIMESTAMP = 1762041872
-SHA256 (otelcol-contrib_0.138.0_linux_amd64.tar.gz) = 9f6462ffa45829bce9e69a2995932a521e9d40f0658eddbe27f6e262c2e82b1d
-SIZE (otelcol-contrib_0.138.0_linux_amd64.tar.gz) = 90395268
+TIMESTAMP = 1798318297
+SHA256 (otelcol-contrib_0.167.0_linux_arm64.tar.gz) = 2d5c09d39b8bfb3d5d86c6d5646388ffbd59c08262129e1efa0e24a969ee14ad
+SIZE (otelcol-contrib_0.167.0_linux_arm64.tar.gz) = 104339789
+SHA256 (otelcol-contrib_0.167.0_linux_amd64.tar.gz) = d18d46290e760f6bdd3bed1a5d867e3431609532f429976d70082f37418872b8
+SIZE (otelcol-contrib_0.167.0_linux_amd64.tar.gz) = 115536258
+SHA256 (otelcol-contrib_0.167.0_linux_ppc64le.tar.gz) = 1a3d9b42ddeb28971bc04d31f7a8f493314499f2a1df9f59296a0ea6a30eb45c
+SIZE (otelcol-contrib_0.167.0_linux_ppc64le.tar.gz) = 92579659

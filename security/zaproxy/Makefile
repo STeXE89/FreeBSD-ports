@@ -1,20 +1,22 @@
 PORTNAME=	zaproxy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.17.0
-PORTREVISION=	1
+DISTVERSION=	2.17.1
 CATEGORIES=	security java
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	The zed attack proxy
 WWW=		https://www.zaproxy.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 BUILD_DEPENDS=	gradle8:devel/gradle8
 
-USES=		gettext-runtime java
+USES=		cpe gettext-runtime java
 USE_GITHUB=	yes
-JAVA_VERSION=	22
+JAVA_VERSION=	17 21
+
+CPE_VENDOR=	owasp
+CPE_PRODUCT=	zed_attack_proxy
 
 NO_ARCH=	yes
 

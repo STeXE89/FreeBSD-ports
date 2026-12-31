@@ -1,5 +1,4 @@
 PORTNAME=	toxiproxy-cli
-PORTREVISION=	10
 
 COMMENT=	TCP proxy to simulate network and system conditions (client)
 

@@ -1,6 +1,6 @@
---- mojo/core/BUILD.gn.orig	2026-01-16 14:21:21 UTC
+--- mojo/core/BUILD.gn.orig	2026-11-17 21:17:00 UTC
 +++ mojo/core/BUILD.gn
-@@ -163,7 +163,7 @@ source_set("impl_for_embedder") {
+@@ -109,7 +109,7 @@ source_set("impl_for_embedder") {
        "channel_posix.h",
      ]
  

@@ -1,11 +1,11 @@
---- device/fido/public/features.cc.orig	2026-03-13 06:02:14 UTC
+--- device/fido/public/features.cc.orig	2026-12-22 13:31:19 UTC
 +++ device/fido/public/features.cc
-@@ -40,7 +40,7 @@ namespace device {
+@@ -26,7 +26,7 @@ namespace device {
  // comment.
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS)
 +    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
- // Enabled in M146. Remove in or after M149.
- BASE_FEATURE(kPasskeyUnlockManager, base::FEATURE_ENABLED_BY_DEFAULT);
+ // Not yet enabled by default.
+ BASE_FEATURE(kPasskeyUnlockErrorUi, base::FEATURE_DISABLED_BY_DEFAULT);
  

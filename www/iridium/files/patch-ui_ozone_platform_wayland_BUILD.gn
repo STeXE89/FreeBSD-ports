@@ -1,6 +1,6 @@
---- ui/ozone/platform/wayland/BUILD.gn.orig	2025-12-10 15:04:57 UTC
+--- ui/ozone/platform/wayland/BUILD.gn.orig	2026-11-17 21:17:00 UTC
 +++ ui/ozone/platform/wayland/BUILD.gn
-@@ -246,7 +246,6 @@ source_set("wayland") {
+@@ -250,7 +250,6 @@ source_set("wayland") {
      "//mojo/public/cpp/system",
      "//skia",
      "//third_party/angle:includes",

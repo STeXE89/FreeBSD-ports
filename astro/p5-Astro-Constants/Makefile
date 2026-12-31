@@ -1,7 +1,8 @@
 PORTNAME=	Astro-Constants
-PORTVERSION=	0.1400
+DISTVERSION=	0.1500
 CATEGORIES=	astro perl5 science
-MASTER_SITES=	CPAN/Astro
+MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:DUFFEE
 DISTNAME=	${PORTNAME}-${PORTVERSION:C|00$||}
 PKGNAMEPREFIX=	p5-
 
@@ -9,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Physical constants for use in astronomy
 WWW=		https://metacpan.org/release/Astro-Constants
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

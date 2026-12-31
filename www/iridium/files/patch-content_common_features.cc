@@ -1,6 +1,6 @@
---- content/common/features.cc.orig	2026-03-24 16:59:08 UTC
+--- content/common/features.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/common/features.cc
-@@ -184,7 +184,7 @@ BASE_FEATURE(kDocumentPolicyNegotiation, base::FEATURE
+@@ -241,7 +241,7 @@ BASE_FEATURE(kKillOnUnexpectedOriginHeader, base::FEAT
  BASE_FEATURE(kEmbeddingRequiresOptIn, base::FEATURE_DISABLED_BY_DEFAULT);
  
  // Enables error reporting for JS errors inside DevTools frontend host
@@ -9,26 +9,41 @@
  BASE_FEATURE(kEnableDevToolsJsErrorReporting,
               base::FEATURE_DISABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-@@ -288,7 +288,7 @@ BASE_FEATURE_ENUM_PARAM(FontDataServiceTypefaceType,
-                         FontDataServiceTypefaceType::kDwrite,
-                         &font_data_service_typeface);
- #endif  // BUILDFLAG(IS_WIN)
--#if BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kFontDataServiceLinux, base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -304,12 +304,12 @@ BASE_FEATURE(kFocusRenderWidgetHostViewAndroidOnMouseD
+ // fetch fonts from the Browser's FontDataService. It is currently scoped to
+ // Linux and ChromeOS. See
+ // crbug.com/335680565.
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  const base::FeatureParam<FontDataServiceTypefaceType>::Option
      font_data_service_typeface[] = {
-@@ -302,11 +302,11 @@ BASE_FEATURE_ENUM_PARAM(FontDataServiceTypefaceType,
-                         &font_data_service_typeface);
- #endif  // BUILDFLAG(IS_LINUX)
+         {FontDataServiceTypefaceType::kFreetype, "Freetype"},
+         {FontDataServiceTypefaceType::kFontations, "Fontations"}};
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ BASE_FEATURE(kFontDataServiceLinux, base::FEATURE_ENABLED_BY_DEFAULT);
+ BASE_FEATURE_ENUM_PARAM(FontDataServiceTypefaceType,
+                         kFontDataServiceTypefaceType,
+@@ -335,11 +335,11 @@ BASE_FEATURE(kFontDataManagerPrewarming, base::FEATURE
+ BASE_FEATURE(kFontDataServiceForCSSLocalFonts,
+              base::FEATURE_DISABLED_BY_DEFAULT);
  
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  bool IsFontDataServiceEnabled() {
  #if BUILDFLAG(IS_WIN)
-   return base::FeatureList::IsEnabled(features::kFontDataServiceAllWebContents);
+   return true;
 -#elif BUILDFLAG(IS_LINUX)
 +#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    return base::FeatureList::IsEnabled(features::kFontDataServiceLinux);
+ #elif BUILDFLAG(IS_CHROMEOS)
+   return base::FeatureList::IsEnabled(features::kFontDataServiceChromeOS);
+@@ -860,7 +860,7 @@ BASE_FEATURE(kStrictHighRankProcessLRU, base::FEATURE_
+ // is handled at a different level and not through the interpretation of scroll
+ // events.
+ BASE_FEATURE(kTouchpadOverscrollHistoryNavigation,
+-#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+              base::FEATURE_ENABLED_BY_DEFAULT
  #else
-   return false;
+              base::FEATURE_DISABLED_BY_DEFAULT

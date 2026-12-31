@@ -1,0 +1,15 @@
+TIMESTAMP = 1797708085
+SHA256 (vscode-node-modules-1.151.0.tar.gz) = 99651a4a6e17a5ec167c1f5d3cd1fb422b2a97689b074b9cfd244e16600a2706
+SIZE (vscode-node-modules-1.151.0.tar.gz) = 462189603
+SHA256 (vscode-reh-web-linux-x64-4.151.0.tar.gz) = 82fb12e84606d82eaee8d15f9d4bc9a5cada393aba48a2d274f5bd5345dd2d26
+SIZE (vscode-reh-web-linux-x64-4.151.0.tar.gz) = 175709762
+SHA256 (exe.freebsd-x64-12.26.0.tgz) = 945ec348394c7df4c193a5f31877356da4024eed9258718238cc3c198057f82d
+SIZE (exe.freebsd-x64-12.26.0.tgz) = 26859876
+SHA256 (copilot-sdk-linux-x64-2.0.12-unstable.49385676310.g5d55d6d.tgz) = 63f0f0bd8585d3004437bd48ac9e6c677397fa29607df9f6e63c7a1f4ae3f69e
+SIZE (copilot-sdk-linux-x64-2.0.12-unstable.49385676310.g5d55d6d.tgz) = 101365841
+SHA256 (code-server-node-modules-4.151.0.tar.gz) = cd916e8b752598db0f6f0239504b5135a7f647faf798de334eaeae5fe069a8c5
+SIZE (code-server-node-modules-4.151.0.tar.gz) = 20977175
+SHA256 (coder-code-server-4.151.0-v4.151.0_GH0.tar.gz) = 424d39f2d5e2e65dbbc0e8aef4a78822db782d3ddcb1d9a66cf946f1f18519d7
+SIZE (coder-code-server-4.151.0-v4.151.0_GH0.tar.gz) = 806792
+SHA256 (microsoft-vscode-1.151.0_GH0.tar.gz) = 18e6f578b9aa6f225dd84fdba87ce6b021ce439226c3d7c7fb4de4a5a2f866ba
+SIZE (microsoft-vscode-1.151.0_GH0.tar.gz) = 94569401

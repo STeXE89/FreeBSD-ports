@@ -1,5 +1,5 @@
 PORTNAME=	gvmd
-DISTVERSION=	26.19.0
+DISTVERSION=	26.47.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security
 
@@ -7,7 +7,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Greenbone Vulnerability Manager central management service
 WWW=		https://github.com/greenbone/gvmd
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later
 
 BUILD_DEPENDS=	doxygen>0:devel/doxygen
 LIB_DEPENDS=	libgvm_base.so:security/gvm-libs \
@@ -47,8 +47,8 @@ SHEBANG_FILES=	tools/gvm-lsc-rpm-creator \
 
 post-patch:
 	${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|g' ${WRKSRC}/src/manage_sql.c
-	${REINPLACE_CMD} -e 's|#include <bsd/unistd.h>||g' ${WRKSRC}/src/manage.c \
-		${WRKSRC}/src/gvmd.c ${WRKSRC}/src/manage_sql_secinfo.c
+	${REINPLACE_CMD} -e 's|#include <bsd/unistd.h>||g' ${WRKSRC}/src/gvmd.c \
+		${WRKSRC}/src/manage_sql_secinfo.c ${WRKSRC}/src/manage.c
 
 post-install:
 	@${MKDIR} ${STAGEDIR}/var/lib/gvm/gvmd/gnupg

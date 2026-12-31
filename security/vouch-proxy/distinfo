@@ -1,5 +1,5 @@
-TIMESTAMP = 1753528879
-SHA256 (go/security_vouch-proxy/vouch-proxy-v0.45.1/v0.45.1.mod) = 4d590d7e2ca690f7b09169207b097b8b0d233b6695f4f3b5fb91b02c8db97932
-SIZE (go/security_vouch-proxy/vouch-proxy-v0.45.1/v0.45.1.mod) = 2034
-SHA256 (go/security_vouch-proxy/vouch-proxy-v0.45.1/v0.45.1.zip) = 51952b9617b05e942f178cdb1dbe3e7a2fd88a5d011d89eb21d98854bc2e216f
-SIZE (go/security_vouch-proxy/vouch-proxy-v0.45.1/v0.45.1.zip) = 256591
+TIMESTAMP = 1796473780
+SHA256 (go/security_vouch-proxy/vouch-proxy-v0.51.0/v0.51.0.mod) = e7b74f34043e4e24b3ab55264a824f9328c75b609a09fccb2b314992e5bffa39
+SIZE (go/security_vouch-proxy/vouch-proxy-v0.51.0/v0.51.0.mod) = 1886
+SHA256 (go/security_vouch-proxy/vouch-proxy-v0.51.0/v0.51.0.zip) = e829b31e2013e5ca8f022e9b58fedfa96f9c970f117ef6cecb40b2925f218d86
+SIZE (go/security_vouch-proxy/vouch-proxy-v0.51.0/v0.51.0.zip) = 265136

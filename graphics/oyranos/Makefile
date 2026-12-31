@@ -1,6 +1,6 @@
 PORTNAME=	oyranos
 PORTVERSION=	0.9.6
-PORTREVISION=	20
+PORTREVISION=	23
 CATEGORIES=	graphics
 
 MAINTAINER=	ports@FreeBSD.org
@@ -27,14 +27,13 @@ LIB_DEPENDS=	libraw.so:graphics/libraw \
 		libOpenICC.so:graphics/openicc-config
 
 USE_GITHUB=	yes
+# XXX: new main hosting is on GitLab: https://gitlab.com/oyranos/oyranos
 GH_ACCOUNT=	oyranos-cms
 USES=		cmake compiler:c++11-lib desktop-file-utils gettext gl gnome \
-		iconv jpeg pkgconfig qt:5 xorg
+		iconv jpeg pkgconfig xorg
 USE_GL=		gl
 USE_LDCONFIG=	yes
 USE_GNOME=	libxml2
-USE_QT=		core gui widgets x11extras \
-		buildtools:build qmake:build
 USE_XORG=	ice sm x11 xcursor xext xfixes xinerama xrandr xrender xft xxf86vm
 CMAKE_ARGS+=	-DXDG_CONFIG_DIR=${PREFIX}/etc/xdg
 LDFLAGS+=	-L${LOCALBASE}/lib ${ICONV_LIB}
@@ -43,7 +42,6 @@ MAKE_JOBS_UNSAFE=yes
 OPTIONS_DEFINE=	DOCS DOXYGEN FLTK
 OPTIONS_SUB=	yes
 FLTK_DESC=	Build FLTK-based auxiliary programs
-FLTK_BROKEN=	fails to build, see https://github.com/oyranos-cms/oyranos/issues/62
 
 DOXYGEN_IMPLIES=	DOCS
 DOXYGEN_BUILD_DEPENDS=	${LOCALBASE}/bin/doxygen:devel/doxygen
@@ -62,5 +60,7 @@ USE_GCC=	yes
 post-patch:
 	@${REINPLACE_CMD} -e 's|lib|libdata|' \
 		${WRKSRC}/extras/CMakeLists.txt
+	@${REINPLACE_CMD} -e '/ADD_SUBDIRECTORY (qcmsevents)/d' \
+		${WRKSRC}/src/tools/CMakeLists.txt
 
 .include <bsd.port.mk>

@@ -10,6 +10,7 @@
     SUBDIR += cmdftp
     SUBDIR += coeurl
     SUBDIR += curl
+    SUBDIR += curl-impersonate
     SUBDIR += curlie
     SUBDIR += curlpp
     SUBDIR += dmachine
@@ -22,7 +23,6 @@
     SUBDIR += ftpfind
     SUBDIR += ftplib
     SUBDIR += ftpproxy
-    SUBDIR += ftpsesame
     SUBDIR += ftpsync
     SUBDIR += gftp
     SUBDIR += gnustep-ftp
@@ -38,7 +38,6 @@
     SUBDIR += ncftp3
     SUBDIR += netdumpd
     SUBDIR += ocaml-ocurl
-    SUBDIR += oftpd
     SUBDIR += omi
     SUBDIR += p5-File-Fetch
     SUBDIR += p5-Net-FTP-Common
@@ -52,20 +51,22 @@
     SUBDIR += pear-Net_FTP
     SUBDIR += pftpd
     SUBDIR += pget
-    SUBDIR += php82-curl
-    SUBDIR += php82-ftp
     SUBDIR += php83-curl
     SUBDIR += php83-ftp
     SUBDIR += php84-curl
     SUBDIR += php84-ftp
     SUBDIR += php85-curl
     SUBDIR += php85-ftp
+    SUBDIR += php86-curl
+    SUBDIR += php86-ftp
     SUBDIR += phpwebftp
     SUBDIR += proftpd
     SUBDIR += proftpd-mod_vroot
     SUBDIR += profxp
     SUBDIR += pure-ftpd
     SUBDIR += py-aioftp
+    SUBDIR += py-curl-cffi
+    SUBDIR += py-ftpretty
     SUBDIR += py-ftputil
     SUBDIR += py-parfive
     SUBDIR += py-pycurl
@@ -80,6 +81,7 @@
     SUBDIR += sftpgo
     SUBDIR += smbftpd
     SUBDIR += spegla
+    SUBDIR += surge
     SUBDIR += termscp
     SUBDIR += tftp-hpa
     SUBDIR += tnftp

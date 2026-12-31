@@ -1,12 +1,12 @@
 PORTNAME=	asterisk
-DISTVERSION=	20.18.2
-PORTREVISION=	1
+DISTVERSION=	20.22.0
+PORTREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	https://downloads.asterisk.org/pub/telephony/%SUBDIR%/:DEFAULT,g729
 MASTER_SITE_SUBDIR=	asterisk/ \
 			asterisk/old-releases/ \
 			sounds/releases/:g729
-PKGNAMESUFFIX=	20
+PKGNAMESUFFIX=	${DISTVERSION:R:R}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
 		${ASTERISK_CORE_G729_SOUNDS}:g729 \
 		${ASTERISK_MOH_G729_SOUNDS}:g729
@@ -55,9 +55,8 @@ MAKE_ENV=	ASTCFLAGS="${CFLAGS}" \
 
 LDFLAGS+=	-L. -Wl,--undefined-version
 
-CONFLICTS=		ossp-uuid
+CONFLICTS=		asterisk22 asterisk24 ossp-uuid
 CONFLICTS_BUILD=	linuxthreads
-CONFLICTS_INSTALL=	asterisk18
 
 USERS=	${ASTERISK_USER}
 GROUPS=	${ASTERISK_GROUP} dahdi
@@ -224,7 +223,7 @@ ASTERISK_MOH_G729_SOUNDS=	asterisk-moh-opsound-g729-2.03.tar.gz
 ASTERISK_USER=	asterisk
 ASTERISK_GROUP=	asterisk
 
-PJSIP_VERSION=	2.15.1
+PJSIP_VERSION=	2.17
 
 .include <bsd.port.options.mk>
 
@@ -234,7 +233,7 @@ PJSIP_VERSION=	2.15.1
 EXTRA_PATCHES+=	${PATCHDIR}/extra-patch-third-party_pjproject_Makefile
 .endif
 
-.if (${OPSYS} == FreeBSD && ${OSVERSION} >= 1400092 && ${SSL_DEFAULT} == base) || \
+.if (${OPSYS} == FreeBSD && ${SSL_DEFAULT} == base) || \
 	${SSL_DEFAULT:Mopenssl3*}
 LIB_DEPENDS+=	libgnutls.so:security/gnutls
 CFLAGS+=	-DOPENSSL_API_COMPAT=0x10100000L

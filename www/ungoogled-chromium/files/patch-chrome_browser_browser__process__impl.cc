@@ -1,6 +1,6 @@
---- chrome/browser/browser_process_impl.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/browser_process_impl.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/browser_process_impl.cc
-@@ -268,7 +268,7 @@ void OnLocalStatePrefsLoaded();
+@@ -282,7 +282,7 @@ void OnLocalStatePrefsLoaded();
  #include "components/enterprise/browser/controller/chrome_browser_cloud_management_controller.h"
  #endif
  
@@ -9,8 +9,8 @@
  #include "chrome/browser/browser_features.h"
  #include "components/os_crypt/async/browser/freedesktop_secret_key_provider.h"
  #include "components/os_crypt/async/browser/secret_portal_key_provider.h"
-@@ -287,7 +287,7 @@ void OnLocalStatePrefsLoaded();
- #include "chrome/browser/safe_browsing/safe_browsing_service.h"
+@@ -306,7 +306,7 @@ void OnLocalStatePrefsLoaded();
+ #include "components/os_crypt/async/common/encryptor.h"
  #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
@@ -18,7 +18,7 @@
  // How often to check if the persistent instance of Chrome needs to restart
  // to install an update.
  static const int kUpdateCheckIntervalHours = 6;
-@@ -1265,7 +1265,7 @@ void BrowserProcessImpl::RegisterPrefs(PrefRegistrySim
+@@ -1407,7 +1407,7 @@ void BrowserProcessImpl::RegisterPrefs(PrefRegistrySim
    registry->RegisterBooleanPref(prefs::kDevToolsRemoteDebuggingAllowed, true);
    registry->RegisterBooleanPref(prefs::kDevToolsRemoteDebuggingEnabled, false);
  
@@ -27,8 +27,8 @@
    os_crypt_async::SecretPortalKeyProvider::RegisterLocalPrefs(registry);
  #endif
  }
-@@ -1482,7 +1482,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
-           local_state())));
+@@ -1672,7 +1672,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+           local_state(), /*force_protection_level=*/std::nullopt)));
  #endif  // BUILDFLAG(IS_WIN)
  
 -#if BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)
@@ -36,7 +36,7 @@
    base::CommandLine* cmd_line = base::CommandLine::ForCurrentProcess();
    const auto password_store =
        cmd_line->GetSwitchValueASCII(password_manager::kPasswordStore);
-@@ -1816,7 +1816,7 @@ void BrowserProcessImpl::Unpin() {
+@@ -2043,7 +2043,7 @@ void BrowserProcessImpl::Unpin() {
  }
  
  // Mac is currently not supported.

@@ -1,6 +1,6 @@
 PORTNAME=	mumble
-DISTVERSION=	1.5.857
-PORTREVISION=	2
+DISTVERSION=	1.5.939
+PORTREVISION=	1
 CATEGORIES=	audio net
 MASTER_SITES=	https://github.com/${PORTNAME}-voip/${PORTNAME}/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	-server
@@ -16,7 +16,7 @@ BUILD_DEPENDS=	boost-libs>0:devel/boost-libs
 LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libprotobuf.so:devel/protobuf
 
-USES=		cmake compiler:c++17-lang pkgconfig python:build qt:5 ssl
+USES=		cmake compiler:c++17-lang cpe pkgconfig python:build qt:5 ssl
 USE_CXXSTD=	c++17
 USE_QT=		buildtools:build core dbus network qmake:build sql xml
 USE_RC_SUBR=	${PORTNAME}${PKGNAMESUFFIX:S|-|_|}
@@ -39,6 +39,7 @@ OPTIONS_DEFINE=		AVAHI DOCS ICE LTO
 OPTIONS_DEFAULT=	AVAHI LTO MYSQL SQLITE
 OPTIONS_MULTI=		SQL
 OPTIONS_MULTI_SQL=	MYSQL PGSQL SQLITE
+OPTIONS_SUB=		yes
 
 ICE_DESC=		Ice Support
 

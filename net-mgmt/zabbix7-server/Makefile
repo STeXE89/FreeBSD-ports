@@ -1,5 +1,5 @@
 PORTNAME=	zabbix7
-DISTVERSION=	7.0.24
+DISTVERSION=	7.0.33
 PORTREVISION?=	0
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://cdn.zabbix.com/zabbix/sources/stable/${DISTVERSION:R}/
@@ -81,10 +81,10 @@ CPPFLAGS+=	-I${LOCALBASE}/include
 
 SUB_FILES=	pkg-message
 
-OPTIONS_DEFAULT+=	CURL FPING IPMI IPV6 MYSQL OPENSSL SNMP SSH UNIXODBC
+OPTIONS_DEFAULT+=	CURL FPING IPMI IPV6 MYSQLDV OPENSSL SNMP SSH UNIXODBC
 OPTIONS_DEFINE=		CURL FPING IPMI IPV6 LDAP NMAP SNMP SSH UNIXODBC
 OPTIONS_SINGLE+=	DB SSL
-OPTIONS_SINGLE_DB=	MDB5 MDB6 MYSQL MYSQLDV ORACLE PGSQL
+OPTIONS_SINGLE_DB=	MDB1011 MDB114 MDB118 MDB123 MYSQL MYSQLDV PGSQL
 .if ${ZABBIX_BUILD} == "proxy"
 OPTIONS_SINGLE_DB+=	SQLITE
 .endif
@@ -98,8 +98,8 @@ NMAP_DESC=	Build/install nmap for o/s detection
 SNMP_DESC=	Support for SNMP checks
 SSH_DESC=	Support for SSH-based checks
 UNIXODBC_DESC=	Support for database checks via ODBC
-MYSQL_DESC=	MySQL 8.0 database support
-MYSQLDV_DESC=	MYSQL DEFAULT_VERSIONS= (poudriere)
+MYSQL_DESC=	MySQL 8.4 database support
+MYSQLDV_DESC=	MySQL database support (per DEFAULT_VERSIONS)
 
 FPING_RUN_DEPENDS=	fping:net/fping
 
@@ -110,18 +110,26 @@ LDAP_CONFIGURE_WITH=	ldap
 LDAP_USES=		ldap
 
 MYSQL_CONFIGURE_ON=	--with-mysql
-MYSQL_USES+=		compiler:c11 mysql:80
+MYSQL_USES+=		compiler:c11 mysql:84
 
 MYSQLDV_CONFIGURE_ON=	--with-mysql
 MYSQLDV_USES+=		compiler:c11 mysql
 
-MDB5_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
-MDB5_USES+=		compiler:c11 mysql:105m
-MDB5_DESC=		Mariadb 10.5 database support
+MDB1011_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
+MDB1011_USES+=		compiler:c11 mysql:1011m
+MDB1011_DESC=		Mariadb 10.11 database support
 
-MDB6_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
-MDB6_USES+=		compiler:c11 mysql:106m
-MDB6_DESC=		Mariadb 10.6 database support
+MDB114_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
+MDB114_USES+=		compiler:c11 mysql:114m
+MDB114_DESC=		Mariadb 11.4 database support
+
+MDB118_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
+MDB118_USES+=		compiler:c11 mysql:118m
+MDB118_DESC=		Mariadb 11.8 database support
+
+MDB123_CONFIGURE_ON=	--with-mysql=${LOCALBASE}/bin/mysql_config
+MDB123_USES+=		compiler:c11 mysql:123m
+MDB123_DESC=		Mariadb 12.3 database support
 
 ORACLE_CONFIGURE_WITH=	oracle
 
@@ -140,7 +148,6 @@ SSH_LIB_DEPENDS=	libssh2.so:security/libssh2
 UNIXODBC_CONFIGURE_WITH=	unixodbc
 UNIXODBC_LIB_DEPENDS=		libodbc.so:databases/unixODBC
 .elif ${ZABBIX_BUILD} == "agent"
-OPTOINS_DEFINE+=		PCRE
 OPTIONS_SINGLE+=		SSL
 OPTIONS_SINGLE_SSL=		GNUTLS OPENSSL
 .endif # if ${ZABBIX_BUILD} != "agent"
@@ -171,6 +178,15 @@ GNUTLS_LIB_DEPENDS=	libgnutls.so:security/gnutls
 .if ${ZABBIX_BUILD} == "java"
 USES+=		java
 JAVA_VERSION=	11+
+.endif
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
 .endif
 
 .include <bsd.port.pre.mk>
@@ -256,6 +272,15 @@ post-install:
 .endif
 
 .else # frontend
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix7-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
+.endif
+
 .include <bsd.port.pre.mk>
 .endif
 

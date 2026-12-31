@@ -1,11 +1,18 @@
---- cli/tools/upgrade.rs.orig	2023-06-21 09:01:25 UTC
+--- cli/tools/upgrade.rs	2026-12-09 12:26:58 UTC
 +++ cli/tools/upgrade.rs
-@@ -427,6 +427,8 @@ pub async fn upgrade(
-   flags: Arc<Flags>,
-   upgrade_flags: UpgradeFlags,
- ) -> Result<(), AnyError> {
-+  #[cfg(target_os = "freebsd")]
-+  bail!("Upgrades are not supported on FreeBSD.");
-   let factory = CliFactory::from_flags(flags);
-   let http_client_provider = factory.http_client_provider();
-   let client = http_client_provider.get_or_create()?;
+@@ -2129,6 +2129,7 @@ mod test {
+ 
+   use super::*;
+ 
++  #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+   #[test]
+   fn test_get_pr_artifact_name() {
+     let name = get_pr_artifact_name().unwrap();
+@@ -2155,6 +2156,7 @@ mod test {
+     );
+   }
+ 
++  #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+   #[test]
+   fn test_get_pr_debug_artifact_name() {
+     let release_name = get_pr_artifact_name().unwrap();

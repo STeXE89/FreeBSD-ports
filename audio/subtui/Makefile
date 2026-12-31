@@ -1,6 +1,7 @@
 PORTNAME=		SubTUI
 DISTVERSIONPREFIX=	v
-DISTVERSION=		2.13.0
+DISTVERSION=		2.15.0
+PORTREVISION=	1
 CATEGORIES=		audio
 
 MAINTAINER=	jbo@FreeBSD.org
@@ -12,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	mpv>0:multimedia/mpv
 
-USES=		go:1.25+,modules
+USES=		go:modules
 GO_MODULE=	github.com/MattiaPun/SubTUI/v2
 
 PLIST_FILES=	bin/SubTUI

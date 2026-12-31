@@ -1,5 +1,5 @@
 PORTNAME=	globalid
-PORTVERSION=	1.3.0
+PORTVERSION=	1.5.0
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-rails81
@@ -13,8 +13,10 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
 RUN_DEPENDS=	rubygem-activesupport81>=6.1:devel/rubygem-activesupport81
 
-USES=		gem
+USES=		cpe gem
 
 NO_ARCH=	yes
+
+CPE_VENDOR=	rubyonrails
 
 .include <bsd.port.mk>

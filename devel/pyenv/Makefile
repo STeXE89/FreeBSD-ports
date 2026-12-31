@@ -1,6 +1,6 @@
 PORTNAME=	pyenv
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.6.20
+DISTVERSION=	2.9.1
 CATEGORIES=	devel python
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -13,12 +13,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 RUN_DEPENDS=	bash:shells/bash
 
 USES=		cpe python shebangfix
-CPE_VENDOR=	pyenv_project
 USE_GITHUB=	yes
 
 SHEBANG_FILES=	plugins/python-build/scripts/add_cpython.py \
 		plugins/python-build/scripts/add_miniconda.py \
-		plugins/python-build/scripts/add_miniforge.py
+		plugins/python-build/scripts/add_miniforge.py \
+		plugins/python-build/scripts/add_pypy.py \
+		plugins/python-build/scripts/add_rustpython.py
 
 REINPLACE_ARGS=	-i ''
 NO_BUILD=	yes

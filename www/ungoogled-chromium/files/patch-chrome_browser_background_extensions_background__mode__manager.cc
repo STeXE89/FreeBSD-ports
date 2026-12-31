@@ -1,6 +1,6 @@
---- chrome/browser/background/extensions/background_mode_manager.cc.orig	2026-02-15 10:01:45 UTC
+--- chrome/browser/background/extensions/background_mode_manager.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/background/extensions/background_mode_manager.cc
-@@ -860,7 +860,7 @@ gfx::ImageSkia GetStatusTrayIcon() {
+@@ -927,7 +927,7 @@ gfx::ImageSkia GetStatusTrayIcon() {
    }
  
    return family->CreateExact(size).AsImageSkia();

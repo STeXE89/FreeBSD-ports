@@ -1,5 +1,5 @@
-TIMESTAMP = 1762594097
-SHA256 (go/sysutils_ipget/ipget-v0.12.1/v0.12.1.mod) = fa187142416c41718ebe5e0f220c0a769ff4dae669c5d582f06ba64a90b887e4
-SIZE (go/sysutils_ipget/ipget-v0.12.1/v0.12.1.mod) = 12103
-SHA256 (go/sysutils_ipget/ipget-v0.12.1/v0.12.1.zip) = b5ddf1757b559301488ac67c930b0abfa7b48dabb3feb7e2ad515a3974d18566
-SIZE (go/sysutils_ipget/ipget-v0.12.1/v0.12.1.zip) = 83790
+TIMESTAMP = 1787831906
+SHA256 (go/sysutils_ipget/ipget-v0.13.2/v0.13.2.mod) = e35a389f5dbe0cbf08586d5cf494bff905858df22a560a284acb5ffcc7961c00
+SIZE (go/sysutils_ipget/ipget-v0.13.2/v0.13.2.mod) = 11749
+SHA256 (go/sysutils_ipget/ipget-v0.13.2/v0.13.2.zip) = cadcf309e3adbe5b5bdec247caf31f1b0861f2c7372498bee2efc253fe9f8664
+SIZE (go/sysutils_ipget/ipget-v0.13.2/v0.13.2.zip) = 79704

@@ -1,10 +1,10 @@
 PORTNAME=	vulkan-validation-layers
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.336
+DISTVERSION=	1.4.369
 PORTREVISION=	1
 CATEGORIES=	graphics
 
-MAINTAINER=	atanubiswas484@gmail.com
+MAINTAINER=	olivier@FreeBSD.org
 COMMENT=	Validation layers for the Vulkan graphics API
 WWW=		https://github.com/KhronosGroup/Vulkan-ValidationLayers
 
@@ -12,19 +12,16 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	robin-hood-hashing>0:devel/robin-hood-hashing \
-		spirv-tools>0:graphics/spirv-tools \
+		spirv-tools>=2026.4.r2:graphics/spirv-tools \
 		vulkan-headers>0:graphics/vulkan-headers \
 		vulkan-utility-libraries>0:graphics/vulkan-utility-libraries
 
-USES=		cmake compiler:c++11-lib pkgconfig python:build
+USES=		cmake compiler:c++11-lib localbase pkgconfig python:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	KhronosGroup
 GH_PROJECT=	Vulkan-ValidationLayers
-# for GH_TAGNAME in GH_TUPLE
-# git clone --quiet https://github.com/KhronosGroup/SPIRV-Headers.git && git -C SPIRV-Headers describe <COMMIT_HASH>
-# for COMMIT_HASH see ${WRKSRC}/scripts/known_good.json
-GH_TUPLE=	KhronosGroup:SPIRV-Headers:vulkan-sdk-1.4.335.0:headers/SPIRV-Headers
-CMAKE_OFF=	BUILD_TESTS
+GH_TUPLE=	KhronosGroup:SPIRV-Headers:6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1:headers/SPIRV-Headers
+CMAKE_OFF=	BUILD_TESTS UPDATE_DEPS
 
 PLIST_FILES=	lib/libVkLayer_khronos_validation.so \
 		share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json

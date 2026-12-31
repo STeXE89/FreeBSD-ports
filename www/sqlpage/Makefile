@@ -1,7 +1,7 @@
 PORTNAME=	sqlpage
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.43.0
-PORTREVISION=	1
+DISTVERSION=	0.46.3
+PORTREVISION=	2
 CATEGORIES=	www databases
 MASTER_SITES=	https://cdn.jsdelivr.net/npm/:npm
 DISTFILES=	${NPM_DISTFILES}
@@ -29,13 +29,13 @@ GH_PROJECT=	SQLPage
 USERS=		sqlpage
 GROUPS=		sqlpage
 
-NPM_DISTFILES=	apexcharts@5.3.6/dist/apexcharts.min.js:npm \
-		@tabler/core@1.4.0/dist/css/tabler.min.css:npm \
-		@tabler/core@1.4.0/dist/css/tabler-vendors.min.css:npm \
-		@tabler/core@1.4.0/dist/js/tabler.min.js:npm \
-		@tabler/icons-sprite@3.35.0/dist/tabler-sprite.svg:npm \
-		tom-select@2.4.3/dist/css/tom-select.bootstrap5.css:npm \
-		tom-select@2.4.1/dist/js/tom-select.popular.min.js:npm
+NPM_DISTFILES=	apexcharts@7.1.0/dist/apexcharts.min.js:npm \
+		@tabler/core@1.5.0/dist/css/tabler.min.css:npm \
+		@tabler/core@1.5.0/dist/css/tabler-vendors.min.css:npm \
+		@tabler/core@1.5.0/dist/js/tabler.min.js:npm \
+		@tabler/icons-sprite@3.46.0/dist/tabler-sprite.svg:npm \
+		tom-select@2.6.2/dist/css/tom-select.bootstrap5.css:npm \
+		tom-select@2.6.2/dist/js/tom-select.popular.min.js:npm
 
 ARTEFACTS=	${WRKSRC}/target/sqlpage_artefacts
 

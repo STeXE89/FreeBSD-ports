@@ -1,6 +1,6 @@
---- device/gamepad/public/cpp/gamepad_features.cc.orig	2026-01-16 14:21:21 UTC
+--- device/gamepad/public/cpp/gamepad_features.cc.orig	2026-11-17 21:17:00 UTC
 +++ device/gamepad/public/cpp/gamepad_features.cc
-@@ -38,7 +38,7 @@ BASE_FEATURE(kGamepadRawInputChangeEvent, base::FEATUR
+@@ -41,7 +41,7 @@ BASE_FEATURE(kAndroidUnknownGamepadExtraAxes, base::FE
  BASE_FEATURE(kIgnorePS5GamepadsInWgi, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_WIN)
  

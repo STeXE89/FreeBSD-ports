@@ -1,6 +1,6 @@
---- net/url_request/url_request_context_builder.cc.orig	2026-03-24 16:59:08 UTC
+--- net/url_request/url_request_context_builder.cc.orig	2026-08-13 16:48:13 UTC
 +++ net/url_request/url_request_context_builder.cc
-@@ -446,7 +446,7 @@ std::unique_ptr<URLRequestContext> URLRequestContextBu
+@@ -455,7 +455,7 @@ std::unique_ptr<URLRequestContext> URLRequestContextBu
    }
  
    if (!proxy_resolution_service_) {

@@ -1,6 +1,6 @@
 PORTNAME=	lief
 DISTVERSION=	0.12.3
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -11,7 +11,8 @@ WWW=		https://github.com/lief-project/lief
 
 LICENSE=	APACHE20
 
-USES=		cmake:indirect python zip
+USES=		cmake:indirect cpe python zip
+CPE_VENDOR=	lief-project
 USE_PYTHON=	concurrent distutils
 
 PY_VER=		${PYTHON_VER:S/.//}

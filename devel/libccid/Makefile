@@ -1,5 +1,5 @@
 PORTNAME=	ccid
-PORTVERSION=	1.7.1
+PORTVERSION=	1.8.4
 CATEGORIES=	devel
 MASTER_SITES=	https://ccid.apdu.fr/files/
 PKGNAMEPREFIX=	lib
@@ -18,6 +18,7 @@ USES=		meson perl5 pkgconfig tar:xz
 USE_PERL5=	build
 LDFLAGS+=      -lpthread
 
+MESON_ARGS=	--default-library=both
 MESON_FALSE=	class \
 		composite-as-multislot \
 		embedded \

@@ -1,7 +1,14 @@
---- chrome/browser/ui/tabs/public/tab_features.h.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/ui/tabs/public/tab_features.h.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/tabs/public/tab_features.h
-@@ -147,7 +147,7 @@ class TabContextualizationController;
- }  // namespace lens
+@@ -329,13 +329,13 @@ class MetricsServicesWebContentsObserver;
+ 
+ namespace metrics {
+ class MetricsServicesWebContentsObserver;
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ class DesktopSessionDurationObserver;
+ #endif
+ }  // namespace metrics
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS)
@@ -9,8 +16,8 @@
  namespace wallet {
  class ChromeWalletablePassClient;
  }  // namespace wallet
-@@ -540,7 +540,7 @@ class TabFeatures {
-       skills_ui_tab_controller_;
+@@ -743,7 +743,7 @@ class TabFeatures {
+       page_context_eligibility_helper_;
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
 -    BUILDFLAG(IS_CHROMEOS)
@@ -18,12 +25,19 @@
    std::unique_ptr<wallet::ChromeWalletablePassClient> walletable_pass_client_;
  #endif
  
-@@ -551,7 +551,7 @@ class TabFeatures {
-   std::unique_ptr<skills::SkillsUpdateObserver> skills_update_observer_;
- #endif  // BUILDFLAG(ENABLE_GLIC) && !BUILDFLAG(IS_ANDROID)
+@@ -754,13 +754,13 @@ class TabFeatures {
+   std::unique_ptr<contextual_tasks::SearchJourneyTabFeature>
+       search_journey_tab_feature_;
  
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   std::unique_ptr<metrics::DesktopSessionDurationObserver>
+       desktop_session_duration_observer_;
+ #endif
+ 
+ #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
    std::unique_ptr<enterprise_reporting::SaasUsageNavigationObserver>
        saas_usage_navigation_observer_;
- #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
+   std::unique_ptr<HatsHelper> hats_helper_;

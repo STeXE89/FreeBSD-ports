@@ -1,5 +1,5 @@
-TIMESTAMP = 1773832210
-SHA256 (go/multimedia_go2tv/go2tv-v2.2.0/v2.2.0.mod) = f617dbd4c3f413ca746674ecc287d4f70c8641b83afa1a70672b86bff7ed2c06
-SIZE (go/multimedia_go2tv/go2tv-v2.2.0/v2.2.0.mod) = 4040
-SHA256 (go/multimedia_go2tv/go2tv-v2.2.0/v2.2.0.zip) = 416dda96d96deb1370709f1fa2b11d8f5756021901293078f9677541204b10d4
-SIZE (go/multimedia_go2tv/go2tv-v2.2.0/v2.2.0.zip) = 5471571
+TIMESTAMP = 1794762244
+SHA256 (go/multimedia_go2tv/go2tv-v2.9.0/v2.9.0.mod) = 1b21941864b3e25da63069f6a9f4ed9ba3b11fc95aacbf40c6b81e3ff2cce044
+SIZE (go/multimedia_go2tv/go2tv-v2.9.0/v2.9.0.mod) = 7908
+SHA256 (go/multimedia_go2tv/go2tv-v2.9.0/v2.9.0.zip) = a9eba995759d33a8fd3626e556289347b48736b95d69b637d345b8a4a3c1dcfe
+SIZE (go/multimedia_go2tv/go2tv-v2.9.0/v2.9.0.zip) = 7234939

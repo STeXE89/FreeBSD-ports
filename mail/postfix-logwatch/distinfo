@@ -1,2 +1,3 @@
-SHA256 (postfix-logwatch-1.40.03.tgz) = c9aae87471554bb93c9d91bd2df3999ce3fae19f75ffd43fdee3f8552232c748
-SIZE (postfix-logwatch-1.40.03.tgz) = 107065
+TIMESTAMP = 1798541516
+SHA256 (postfix-logwatch-1.40.08.tar.xz) = 9cc6b5ed8fef7db9b38252641776e9ddafcacf6e267af2b8006d189f5b6ad3e8
+SIZE (postfix-logwatch-1.40.08.tar.xz) = 79472

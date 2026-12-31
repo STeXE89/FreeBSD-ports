@@ -1,6 +1,5 @@
 PORTNAME=	sssd
-PORTVERSION=	2.12.0
-PORTREVISION=	2
+PORTVERSION=	2.13.3
 CATEGORIES=	security
 PKGNAMESUFFIX=	2
 
@@ -8,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	System Security Services Daemon
 WWW=		https://sssd.io/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
@@ -63,7 +62,13 @@ TEST_TARGET=	check
 
 CPE_VENDOR=	fedoraproject
 
-CONFIGURE_ARGS=	--disable-cifs-idmap-plugin \
+# We have to explicitly pass --datadir and --sysconfdir because the software
+# uses these vars not only in Makefiles, but also as substitutions in various
+# .in files. At the same time these values default contain the '${prefix}'
+# string verbatim, which does not get expanded during the substitution.
+CONFIGURE_ARGS=	--datadir=${PREFIX}/share \
+		--sysconfdir=${PREFIX}/etc \
+		--disable-cifs-idmap-plugin \
 		--disable-linux-caps \
 		--without-selinux \
 		--without-autofs \
@@ -126,6 +131,10 @@ TEST_LIB_DEPENDS=	libcheck.so:devel/check \
 CPPFLAGS+=	-DHAVE_TIMEZONE=1
 .endif
 
+.ifdef WITH_DEBUG
+EXTRA_PATCHES+=	${PATCHDIR}/extrapatch-src_util_sss__prctl.c
+.endif
+
 post-patch:
 	@${REINPLACE_CMD} -e 's|/usr/bin/|${PREFIX}/bin/|g' \
 		-e 's|/var/lib/sss/pubconf/|/var/db/sss/pubconf/|g' \
@@ -138,6 +147,8 @@ post-patch:
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/src/examples/sssd-example.conf \
 		${STAGEDIR}${ETCDIR}/sssd.conf.sample
+	${INSTALL_DATA} ${FILESDIR}/sssd-newsyslog.conf.sample \
+		${STAGEDIR}${LOCALBASE}/etc/newsyslog.conf.d/sssd.conf.sample
 	${LN} -sf libnss_sss.so.2 ${STAGEDIR}${PREFIX}/lib/nss_sss.so.1
 
 # Skip whitespace tests, see

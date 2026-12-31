@@ -1,7 +1,9 @@
-TIMESTAMP = 1772498803
-SHA256 (pnpm-9.6.0.tgz) = 1a2bd458a2118e56989e9359da2579954a1a3141b03800e04f36e6e97809f14c
-SIZE (pnpm-9.6.0.tgz) = 4508742
-SHA256 (deltachat-desktop-2.43.0-node-modules.tar.gz) = a3c482472591b24c2ecb07153ba67c3672df9d8994b54f73c821d5ec4b5039a9
-SIZE (deltachat-desktop-2.43.0-node-modules.tar.gz) = 203886965
-SHA256 (deltachat-deltachat-desktop-v2.43.0_GH0.tar.gz) = aee8359f32345170464907ef8a948bc5e8fc5c41e631bd998411f8e4b6cbfd44
-SIZE (deltachat-deltachat-desktop-v2.43.0_GH0.tar.gz) = 41149584
+TIMESTAMP = 1798585196
+SHA256 (pnpm-12.26.0.tgz) = 95a39dd43bb234705e478c208bb74c988cc2788d2eee75f501bebd2f359eceff
+SIZE (pnpm-12.26.0.tgz) = 1281290
+SHA256 (pnpm-exe.freebsd-x64-12.26.0.tgz) = 945ec348394c7df4c193a5f31877356da4024eed9258718238cc3c198057f82d
+SIZE (pnpm-exe.freebsd-x64-12.26.0.tgz) = 26859876
+SHA256 (deltachat-desktop-2.73.1-node-modules.tar.gz) = 1b97ad6b5b08429454efc455adf795419ec313f6714a913a962a98cc3a769a14
+SIZE (deltachat-desktop-2.73.1-node-modules.tar.gz) = 125737086
+SHA256 (deltachat-deltachat-desktop-v2.73.1_GH0.tar.gz) = 7551187a018e4e8239054aa3d57c5b033e49afb02d1f564732196374409c340a
+SIZE (deltachat-deltachat-desktop-v2.73.1_GH0.tar.gz) = 18084287

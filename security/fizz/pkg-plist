@@ -8,6 +8,7 @@ include/fizz/backend/openssl/OpenSSL.h
 include/fizz/backend/openssl/Properties.h
 include/fizz/backend/openssl/certificate/CertUtils-inl.h
 include/fizz/backend/openssl/certificate/CertUtils.h
+include/fizz/backend/openssl/certificate/OpenSSLCertificateVerifier.h
 include/fizz/backend/openssl/certificate/OpenSSLPeerCertImpl-inl.h
 include/fizz/backend/openssl/certificate/OpenSSLPeerCertImpl.h
 include/fizz/backend/openssl/certificate/OpenSSLSelfCertImpl-inl.h
@@ -20,6 +21,7 @@ include/fizz/backend/openssl/crypto/Sha.h
 include/fizz/backend/openssl/crypto/aead/OpenSSLEVPCipher-inl.h
 include/fizz/backend/openssl/crypto/aead/OpenSSLEVPCipher.h
 include/fizz/backend/openssl/crypto/exchange/OpenSSLKeyExchange.h
+include/fizz/backend/openssl/crypto/exchange/X25519.h
 include/fizz/backend/openssl/crypto/signature/Signature-inl.h
 include/fizz/backend/openssl/crypto/signature/Signature.h
 include/fizz/client/Actions.h
@@ -29,6 +31,7 @@ include/fizz/client/CertManager.h
 include/fizz/client/ClientExtensions.h
 include/fizz/client/ClientProtocol.h
 include/fizz/client/ECHPolicy.h
+include/fizz/client/ECHRetryCallback.h
 include/fizz/client/EarlyDataRejectionPolicy.h
 include/fizz/client/FizzClient-inl.h
 include/fizz/client/FizzClient.h
@@ -54,6 +57,7 @@ include/fizz/crypto/Hasher.h
 include/fizz/crypto/Hkdf.h
 include/fizz/crypto/Hmac.h
 include/fizz/crypto/KeyDerivation.h
+include/fizz/crypto/Random.h
 include/fizz/crypto/RandomGenerator.h
 include/fizz/crypto/Utils.h
 include/fizz/crypto/aead/Aead.h
@@ -85,6 +89,7 @@ include/fizz/experimental/ktls/AsyncKTLSSocket.h
 include/fizz/experimental/ktls/FizzKTLSCallback.h
 include/fizz/experimental/ktls/KTLS.h
 include/fizz/experimental/ktls/LinuxKTLS.h
+include/fizz/experimental/psp/PSP.h
 include/fizz/experimental/util/CertExtraction.h
 include/fizz/extensions/clientpadding/PaddingClientExtension.h
 include/fizz/extensions/clientpadding/Types.h
@@ -113,6 +118,7 @@ include/fizz/protocol/Actions.h
 include/fizz/protocol/AsyncFizzBase.h
 include/fizz/protocol/CertMatch.h
 include/fizz/protocol/Certificate.h
+include/fizz/protocol/CertificateBase.h
 include/fizz/protocol/CertificateVerifier.h
 include/fizz/protocol/DefaultCertificateVerifier.h
 include/fizz/protocol/DefaultFactory.h
@@ -156,6 +162,7 @@ include/fizz/record/PlaintextRecordLayer.h
 include/fizz/record/RecordLayer.h
 include/fizz/record/Types-inl.h
 include/fizz/record/Types.h
+include/fizz/record/test/ClientHelloTestData.h
 include/fizz/record/test/ExtensionTestsBase.h
 include/fizz/record/test/Mocks.h
 include/fizz/server/Actions.h
@@ -197,6 +204,7 @@ include/fizz/tool/Commands.h
 include/fizz/tool/FizzCommandCommon.h
 include/fizz/util/Exceptions.h
 include/fizz/util/FizzUtil.h
+include/fizz/util/Hex.h
 include/fizz/util/KeyLogWriter.h
 include/fizz/util/Logging.h
 include/fizz/util/Parse-inl.h
@@ -205,6 +213,7 @@ include/fizz/util/Status.h
 include/fizz/util/Tracing.h
 include/fizz/util/Variant.h
 include/fizz/util/Workarounds.h
+lib/cmake/fizz/FindSodium.cmake
 lib/cmake/fizz/fizz-config.cmake
 lib/cmake/fizz/fizz-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/fizz/fizz-targets.cmake

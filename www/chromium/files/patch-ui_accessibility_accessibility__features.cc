@@ -1,15 +1,6 @@
---- ui/accessibility/accessibility_features.cc.orig	2026-03-13 06:02:14 UTC
+--- ui/accessibility/accessibility_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/accessibility/accessibility_features.cc
-@@ -487,7 +487,7 @@ bool IsScreenAITestModeEnabled() {
-   return base::FeatureList::IsEnabled(::features::kScreenAITestMode);
- }
- 
--#if BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kScreenAIPartitionAllocAdvancedChecksEnabled,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- #endif
-@@ -522,7 +522,7 @@ bool IsBlockRootWindowAccessibleNameChangeEventEnabled
+@@ -462,7 +462,7 @@ bool IsMacAccessibilityTextOperationEnabled() {
  }
  #endif  // BUILDFLAG(IS_MAC)
  

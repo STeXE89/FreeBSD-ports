@@ -4,7 +4,6 @@ include/pqxx/blob
 include/pqxx/blob.hxx
 include/pqxx/composite
 include/pqxx/composite.hxx
-include/pqxx/config-compiler.h
 include/pqxx/connection
 include/pqxx/connection.hxx
 include/pqxx/cursor
@@ -21,6 +20,7 @@ include/pqxx/field
 include/pqxx/field.hxx
 include/pqxx/internal/array-composite.hxx
 include/pqxx/internal/callgate.hxx
+include/pqxx/internal/config.h
 include/pqxx/internal/connection-string.hxx
 include/pqxx/internal/conversions.hxx
 include/pqxx/internal/encodings.hxx
@@ -49,7 +49,6 @@ include/pqxx/internal/header-post.hxx
 include/pqxx/internal/header-pre.hxx
 include/pqxx/internal/ignore-deprecated-post.hxx
 include/pqxx/internal/ignore-deprecated-pre.hxx
-include/pqxx/internal/libpq-forward.hxx
 include/pqxx/internal/result_iter.hxx
 include/pqxx/internal/result_iterator.hxx
 include/pqxx/internal/sql_cursor.hxx

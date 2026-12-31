@@ -1,5 +1,5 @@
-TIMESTAMP = 1768007684
-SHA256 (leo-arch-clifm-v1.27.1_GH0.tar.gz) = a35cd1ccbb83f1261c3c5b14b5b4733cf0555be68579b3cb19fa8b36076a5339
-SIZE (leo-arch-clifm-v1.27.1_GH0.tar.gz) = 1635798
-SHA256 (leo-arch-clifm-colors-9075864_GH0.tar.gz) = 2f34d8479b658ced4a723b573b705756d9e60c527641526273df14aaab0cb13c
-SIZE (leo-arch-clifm-colors-9075864_GH0.tar.gz) = 1539063
+TIMESTAMP = 1789763487
+SHA256 (leo-arch-clifm-v1.29_GH0.tar.gz) = dfdc0f339437345d9d5d8c2cb4bd43294c05821ebc8d5f0c9abfa4eec8f6c905
+SIZE (leo-arch-clifm-v1.29_GH0.tar.gz) = 1712528
+SHA256 (leo-arch-clifm-colors-c298f35_GH0.tar.gz) = 05e778174888cf3cce5804a3324c94dfb7fa24889a9043d4b3620ce882222092
+SIZE (leo-arch-clifm-colors-c298f35_GH0.tar.gz) = 1538952

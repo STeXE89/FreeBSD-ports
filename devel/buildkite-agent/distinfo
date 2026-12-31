@@ -1,5 +1,5 @@
-TIMESTAMP = 1760694350
-SHA256 (go/devel_buildkite-agent/buildkite-agent-v3.109.1/v3.109.1.mod) = 89a80b85298a6d4927b3c0bd51fbb60c4b0c459f4b40b47d435c85bbdfc1521a
-SIZE (go/devel_buildkite-agent/buildkite-agent-v3.109.1/v3.109.1.mod) = 10012
-SHA256 (go/devel_buildkite-agent/buildkite-agent-v3.109.1/v3.109.1.zip) = ae04d8eb14de1b32fb205e7abe949b86bf248a2d5d7507b1d537aaac15c93d39
-SIZE (go/devel_buildkite-agent/buildkite-agent-v3.109.1/v3.109.1.zip) = 3817067
+TIMESTAMP = 1794248013
+SHA256 (go/devel_buildkite-agent/buildkite-agent-v3.138.3/v3.138.3.mod) = 3d725daa156ae5f78b2dbbfff33f9fb01d81cc7b1e5288d98655ab0d084a93e9
+SIZE (go/devel_buildkite-agent/buildkite-agent-v3.138.3/v3.138.3.mod) = 12180
+SHA256 (go/devel_buildkite-agent/buildkite-agent-v3.138.3/v3.138.3.zip) = e461bb78d00ffbd6a61394b7fc5f7d751355847b19d562955b4a2613722f626a
+SIZE (go/devel_buildkite-agent/buildkite-agent-v3.138.3/v3.138.3.zip) = 4262684

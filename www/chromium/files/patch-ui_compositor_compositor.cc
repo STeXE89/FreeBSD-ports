@@ -1,6 +1,6 @@
---- ui/compositor/compositor.cc.orig	2026-03-13 06:02:14 UTC
+--- ui/compositor/compositor.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/compositor/compositor.cc
-@@ -990,7 +990,7 @@ void Compositor::OnResume() {
+@@ -983,7 +983,7 @@ void Compositor::OnResume() {
      obs.ResetIfActive();
  }
  

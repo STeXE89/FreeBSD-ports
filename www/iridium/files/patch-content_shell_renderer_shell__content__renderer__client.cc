@@ -1,8 +1,8 @@
---- content/shell/renderer/shell_content_renderer_client.cc.orig	2026-03-24 16:59:08 UTC
+--- content/shell/renderer/shell_content_renderer_client.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/shell/renderer/shell_content_renderer_client.cc
-@@ -56,7 +56,7 @@
- #include "components/surface_embed/renderer/create_plugin.h"
- #endif  // BUILDFLAG(ENABLE_SURFACE_EMBED)
+@@ -57,7 +57,7 @@
+ #include "media/base/media_switches.h"
+ #endif
  
 -#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)) && \
 +#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)) && \

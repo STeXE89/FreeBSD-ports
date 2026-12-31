@@ -1,5 +1,5 @@
 PORTNAME=	libcdio
-DISTVERSION=	2.3.0
+DISTVERSION=	2.4.0
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
 

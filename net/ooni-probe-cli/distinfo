@@ -1,5 +1,5 @@
-TIMESTAMP = 1770931491
-SHA256 (go/net_ooni-probe-cli/ooni-probe-cli-v3.29.0/v3.29.0.mod) = 0c1e0ae1edb814de7ae65c8334c81c2d091ebf84737b630bcb58b063e80d6fb9
-SIZE (go/net_ooni-probe-cli/ooni-probe-cli-v3.29.0/v3.29.0.mod) = 10799
-SHA256 (go/net_ooni-probe-cli/ooni-probe-cli-v3.29.0/v3.29.0.zip) = 6e65d637edeae66f1c91c468e21735ca5df4f2fa8f94cea5958e432fd7971d9a
-SIZE (go/net_ooni-probe-cli/ooni-probe-cli-v3.29.0/v3.29.0.zip) = 3370863
+TIMESTAMP = 1797452513
+SHA256 (go/net_ooni-probe-cli/ooni-probe-cli-v3.32.0/v3.32.0.mod) = 7a5fc580065f94fb2b8b343864cf34c587679ee7dec718484fbf5b7f12cdae22
+SIZE (go/net_ooni-probe-cli/ooni-probe-cli-v3.32.0/v3.32.0.mod) = 10222
+SHA256 (go/net_ooni-probe-cli/ooni-probe-cli-v3.32.0/v3.32.0.zip) = 92ddaa2195a5e8a7ae734f4e56cb47b72c6f71568b036577db9bda185bfcd3ec
+SIZE (go/net_ooni-probe-cli/ooni-probe-cli-v3.32.0/v3.32.0.zip) = 3551176

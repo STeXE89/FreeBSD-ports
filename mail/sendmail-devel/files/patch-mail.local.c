@@ -1,6 +1,6 @@
---- mail.local/mail.local.c.orig	2025-06-27 17:57:30 UTC
+--- mail.local/mail.local.c.orig	2026-11-18 05:58:14 UTC
 +++ mail.local/mail.local.c
-@@ -154,6 +154,8 @@ bool	BounceQuota = false;		/* permanent error when ove
+@@ -155,6 +155,8 @@ bool	BounceQuota = false;		/* permanent error when ove
  bool	HoldErrs = false;		/* Hold errors in ErrBuf */
  bool	LMTPMode = false;
  bool	BounceQuota = false;		/* permanent error when over quota */
@@ -9,7 +9,7 @@
  bool	CloseMBDB = false;
  char	*HomeMailFile = NULL;		/* store mail in homedir */
  
-@@ -237,12 +239,12 @@ main(argc, argv)
+@@ -233,12 +235,12 @@ main(int argc, char *argv[])
  
  	/* HACK: add U to all options - this should be only for USE_EAI */
  #if HASHSPOOL
@@ -25,7 +25,7 @@
  # endif
  #endif /* HASHSPOOL */
  	{
-@@ -252,6 +254,10 @@ main(argc, argv)
+@@ -248,6 +250,10 @@ main(int argc, char *argv[])
  			EightBitMime = false;
  			break;
  
@@ -36,7 +36,7 @@
  		  case 'b':		/* bounce mail when over quota. */
  			BounceQuota = true;
  			break;
-@@ -361,6 +367,10 @@ main(argc, argv)
+@@ -357,6 +363,10 @@ main(int argc, char *argv[])
  #endif
  			break;
  
@@ -47,7 +47,7 @@
  		  case '?':
  		  default:
  			usage();
-@@ -370,7 +380,8 @@ main(argc, argv)
+@@ -366,7 +376,8 @@ main(int argc, char *argv[])
  	argv += optind;
  
  	/* initialize biff structures */
@@ -74,7 +74,7 @@
  	{
  		mailerr("450 4.2.0", "Sync %s: %s", path, sm_errstring(errno));
  err3:
-@@ -1433,7 +1445,7 @@ err0:
+@@ -1435,7 +1447,7 @@ err0:
  		/* Attempt to truncate back to pre-write size */
  		goto err3;
  	}
@@ -82,8 +82,8 @@
 +	else if (!NoBiff)
  		notifybiff(biffmsg);
  
- 	if (
-@@ -1617,9 +1629,9 @@ usage()
+ 	if (HomeMailFile != NULL)
+@@ -1618,9 +1630,9 @@ usage(void)
  {
  	/* XXX add U to options for USE_EAI */
  #if _FFR_SPOOL_PATH

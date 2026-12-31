@@ -1,5 +1,5 @@
-TIMESTAMP = 1737435857
-SHA256 (go/www_ghostunnel/ghostunnel-v1.8.4/v1.8.4.mod) = 47755bdc14a9584c687205e0b4a9beecda2de96941bd284d246b846db972f9c6
-SIZE (go/www_ghostunnel/ghostunnel-v1.8.4/v1.8.4.mod) = 4783
-SHA256 (go/www_ghostunnel/ghostunnel-v1.8.4/v1.8.4.zip) = 42f1139298d1407ce4a0a117255e2fad9760c25a813e2eeb913958630866bb4d
-SIZE (go/www_ghostunnel/ghostunnel-v1.8.4/v1.8.4.zip) = 332130
+TIMESTAMP = 1798656572
+SHA256 (go/www_ghostunnel/ghostunnel-v1.12.1/v1.12.1.mod) = 82e4b89c94dc859565fc44ddc128f9d398e2185453d135933036954f6122c308
+SIZE (go/www_ghostunnel/ghostunnel-v1.12.1/v1.12.1.mod) = 3335
+SHA256 (go/www_ghostunnel/ghostunnel-v1.12.1/v1.12.1.zip) = 3ac26eb4e473adf2abb6175b5076e6c3acef90c861f9f77c500459fde4844bf4
+SIZE (go/www_ghostunnel/ghostunnel-v1.12.1/v1.12.1.zip) = 1114589

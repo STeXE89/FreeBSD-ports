@@ -1,5 +1,5 @@
-TIMESTAMP = 1765128806
-SHA256 (go/devel_terraform-ls/terraform-ls-v0.38.3/v0.38.3.mod) = c36bf158819e9f231251aa081c40d23bf9c80fc52f64fa4ffa82d5ee70a5e5d3
-SIZE (go/devel_terraform-ls/terraform-ls-v0.38.3/v0.38.3.mod) = 4902
-SHA256 (go/devel_terraform-ls/terraform-ls-v0.38.3/v0.38.3.zip) = af4e721239125f78966017f33a093b05bc1c125411aa6febc0354f70a1bb9898
-SIZE (go/devel_terraform-ls/terraform-ls-v0.38.3/v0.38.3.zip) = 2759778
+TIMESTAMP = 1788145541
+SHA256 (go/devel_terraform-ls/terraform-ls-v0.39.0/v0.39.0.mod) = 2fa12a5af91fc61ce9dedbb2c45e056c508cb6c554567586ac3ebc6ea1389983
+SIZE (go/devel_terraform-ls/terraform-ls-v0.39.0/v0.39.0.mod) = 4904
+SHA256 (go/devel_terraform-ls/terraform-ls-v0.39.0/v0.39.0.zip) = 7ac775b112c025aa426f4ae107b7632e7553270e76f136a7b09cfeff4108dda5
+SIZE (go/devel_terraform-ls/terraform-ls-v0.39.0/v0.39.0.zip) = 2826098

@@ -1,7 +1,7 @@
-TIMESTAMP = 1762061106
-SHA256 (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/tinyauth-v4.0.1.frontend.tar.gz) = 46544b559e44281d49834da912f5865c45dc233fca0f8a5945637e5a9461a6be
-SIZE (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/tinyauth-v4.0.1.frontend.tar.gz) = 957533
-SHA256 (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/go.mod) = 08befbc397aa156c2a67aa1ab3ea504c1db61586270079f555b8c17d08ecc780
-SIZE (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/go.mod) = 6266
-SHA256 (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/steveiliop56-tinyauth-v4.0.1_GH0.tar.gz) = f078d50b2c539ad1ff6eec3abe64ad6ce2e65c377e72aedb13901d57ec668bf0
-SIZE (go/www_tinyauth/steveiliop56-tinyauth-v4.0.1_GH0/steveiliop56-tinyauth-v4.0.1_GH0.tar.gz) = 5650185
+TIMESTAMP = 1787379342
+SHA256 (tinyauth-v5.1.3.frontend.tar.gz) = d87df5380010d825eef8c4da1a7f2f3566a9194b2bbffe5ae7fe69306a066a59
+SIZE (tinyauth-v5.1.3.frontend.tar.gz) = 1005278
+SHA256 (tinyauth-v5.1.3.vendor.tar.gz) = e922fa9138ebed0897cb9d493b2595b61eac4e095b341961215a22e35d74e932
+SIZE (tinyauth-v5.1.3.vendor.tar.gz) = 39627897
+SHA256 (steveiliop56-tinyauth-v5.1.3_GH0.tar.gz) = 0cf49503cb02ff214780ce85b0b72e203fece84227e553166dd28ef2db7a5145
+SIZE (steveiliop56-tinyauth-v5.1.3_GH0.tar.gz) = 4944879

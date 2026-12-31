@@ -1,7 +1,6 @@
 PORTNAME=	trufflehog
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.91.1
-PORTREVISION=	5
+DISTVERSION=	3.101.0
 CATEGORIES=	security
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -15,10 +14,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BROKEN_armv7=	compilation fails see details here: https://github.com/trufflesecurity/trufflehog/issues/3791
 BROKEN_i386=	compilation fails see details here: https://github.com/trufflesecurity/trufflehog/issues/3791
 
-USES=		go:1.24+,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	trufflesecurity
 
 GO_MODULE=	github.com/trufflesecurity/trufflehog/v3
-#GO_TARGET=	./${PORTNAME}
 
 PLIST_FILES=	bin/${PORTNAME}
 

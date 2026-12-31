@@ -1,5 +1,5 @@
 PORTNAME=	vieb
-DISTVERSION=	12.7.0
+DISTVERSION=	12.10.0
 PORTREVISION=	0
 CATEGORIES=	www linux
 MASTER_SITES=	https://github.com/Jelmerro/Vieb/releases/download/${DISTVERSION}/ \

@@ -1,4 +1,4 @@
---- if_lem.h.orig	2024-11-26 13:15:58 UTC
+--- if_lem.h.orig	2020-04-08 15:13:17 UTC
 +++ if_lem.h
 @@ -297,7 +297,7 @@ struct adapter {
  

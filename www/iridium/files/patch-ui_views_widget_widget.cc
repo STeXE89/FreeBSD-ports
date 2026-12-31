@@ -1,15 +1,15 @@
---- ui/views/widget/widget.cc.orig	2026-02-16 10:45:29 UTC
+--- ui/views/widget/widget.cc.orig	2026-11-17 21:17:00 UTC
 +++ ui/views/widget/widget.cc
-@@ -65,7 +65,7 @@
- #include "ui/views/widget/widget_removals_observer.h"
+@@ -75,7 +75,7 @@
  #include "ui/views/window/dialog_delegate.h"
+ #include "ui/wm/core/window_properties.h"
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "ui/linux/linux_ui.h"
  #endif
  
-@@ -2559,7 +2559,7 @@ const ui::NativeTheme* Widget::GetNativeTheme() const 
+@@ -2856,7 +2856,7 @@ const ui::NativeTheme* Widget::GetNativeTheme() const 
      return parent_->GetNativeTheme();
    }
  

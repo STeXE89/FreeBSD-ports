@@ -1,7 +1,7 @@
 PORTNAME=	libsignal
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.84.0
-PORTREVISION=	4
+DISTVERSION=	0.106.1
+PORTREVISION=	2
 CATEGORIES=	net-im java
 
 MAINTAINER=	jaap.aarts1@gmail.com
@@ -11,12 +11,19 @@ WWW=		https://github.com/signalapp/libsignal
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	llvm-config${LLVM_DEFAULT}:devel/llvm${LLVM_DEFAULT} \
-		protoc:devel/protobuf
+BUILD_DEPENDS=	protoc:devel/protobuf
+LIB_DEPENDS=	libclang.so:devel/llvm${LLVM_DEFAULT}
 
 USES=		cargo
+
+# BoringSSL ships no PowerPC assembly, so use the portable C implementations.
+CFLAGS_powerpc64le=	-DOPENSSL_NO_ASM
+CXXFLAGS_powerpc64le=	-DOPENSSL_NO_ASM
 USE_GITHUB=	yes
 GH_ACCOUNT=	signalapp
+BROKEN_aarch64=Missing max_align_t in libc crate
+BROKEN_i386= 	bindgen for boring-ssl fail
+#CFLAGS_i386=	-DOPENSSL_NO_ASM
 USE_LDCONFIG=	yes
 
 # to get the GH_TUPLE
@@ -26,23 +33,22 @@ USE_LDCONFIG=	yes
 # git submodule update --init --recursive
 # the hash for boringssl and fips should be printed on screen
 # or browse https://github.com/signalapp/boring/tree/signal-v4.15.0/boring-sys/deps (with the correct tag)
-GH_TUPLE=	google:boringssl:44b3df6f03d85c901767250329c571db405122d5:boringssl \
-		google:boringssl:853ca1ea1168dff08011e5d42d94609cc0ca2e27:boringssl_fips
+GH_TUPLE=	google:boringssl:427ec40cc8edc545253289232e885708c409e5ea:boringssl
 
 CARGO_BUILD_ARGS=	--package libsignal-jni --package libsignal-ffi
 MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
 			OPENSSL_INCLUDE_DIR=${OPENSSLINC} \
 			OPENSSL_LIB_DIR=${OPENSSLLIB} \
 			RUSTC_BOOTSTRAP=aes,polyval
-PLIST_FILES=		lib/libsignal_jni.so
 
 .include <bsd.port.options.mk>
 
 post-extract:
-	${MV} ${WRKDIR}/boringssl-44b3df6f03d85c901767250329c571db405122d5/* ${WRKDIR}/boring-signal-v4.18.0/boring-sys/deps/boringssl
-	${MV} ${WRKDIR}/boringssl-853ca1ea1168dff08011e5d42d94609cc0ca2e27/* ${WRKDIR}/boring-signal-v4.18.0/boring-sys/deps/boringssl-fips
+	${MV} ${WRKDIR}/boringssl-427ec40cc8edc545253289232e885708c409e5ea/* ${WRKDIR}/boring-signal-v5.3.0/boring-sys/deps/boringssl
 
 do-install:
+	${INSTALL_DATA} ${CARGO_TARGET_DIR}/*/libsignal_ffi.a \
+		${STAGEDIR}${PREFIX}/lib/
 	${INSTALL_LIB} ${CARGO_TARGET_DIR}/*/libsignal_jni.so \
 		${STAGEDIR}${PREFIX}/lib/
 

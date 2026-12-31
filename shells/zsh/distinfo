@@ -1,5 +1,5 @@
-TIMESTAMP = 1652875734
-SHA256 (zsh-5.9.tar.xz) = 9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5
-SIZE (zsh-5.9.tar.xz) = 3332400
-SHA256 (zsh-5.9-doc.tar.xz) = 6f7c091249575e68c177c5e8d5c3e9705660d0d3ca1647aea365fd00a0bd3e8a
-SIZE (zsh-5.9-doc.tar.xz) = 3130444
+TIMESTAMP = 1798444659
+SHA256 (zsh-5.9.3.tar.xz) = 460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26
+SIZE (zsh-5.9.3.tar.xz) = 3453440
+SHA256 (zsh-5.9.3-doc.tar.xz) = c1e5846ff4b6d18eb3f1f9839eaa58c34721aedc382bf2c9dad8a81448d65c11
+SIZE (zsh-5.9.3-doc.tar.xz) = 3100336

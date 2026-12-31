@@ -1,29 +1,20 @@
 PORTNAME=	ares
-DISTVERSIONPREFIX=	v
-DISTVERSION=	147
-PORTREVISION=	2
+DISTVERSION=	148
+PORTREVISION=	6
 CATEGORIES=	emulators
-MASTER_SITES=	https://github.com/${PORTNAME}-emulator/${PORTNAME}/releases/download/${DISTVERSIONFULL}/
+MASTER_SITES=	https://github.com/${PORTNAME}-emulator/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-source
 DIST_SUBDIR=	${PORTNAME}/${DISTVERSION}
-
-# fixes linker error when building PCE core without MD core, see also
-# https://github.com/ares-emulator/ares/pull/2329
-PATCH_SITES=	https://github.com/${PORTNAME}-emulator/${PORTNAME}/commit/
-PATCHFILES=	adfc78f9523adce9fef1d7ac282e08ab7fc66dd4.patch:-p1
 
 MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Multi-system emulator
 WWW=		https://ares-emu.net
 
-LICENSE=	ISCL
+LICENSE=	ISC
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-# Needs resolution by upstream, see also
 # https://github.com/ares-emulator/ares/issues/2350
 BROKEN_i386=	unsigned long long to size_type narrowing conversion issue introduced in version 147
-
-BUILD_DEPENDS=	librashader>0:devel/librashader
 
 USES=		cmake compiler:c++20-lang gl gnome pkgconfig xorg
 USE_GL=		opengl
@@ -42,7 +33,6 @@ CMAKE_OFF=	ARES_BUILD_LOCAL \
 EXTRACT_AFTER_ARGS=	--exclude thirdparty/GL \
 			--exclude thirdparty/KHR \
 			--exclude thirdparty/libchdr \
-			--exclude thirdparty/librashader \
 			--exclude thirdparty/sse2neon.h \
 			--exclude thirdparty/xxhash.h \
 			--no-same-owner --no-same-permissions
@@ -67,6 +57,8 @@ OPTIONS_GROUP_SHADER=		LIBRASHADER LIBRETRO
 # error loading plugin: Cannot open "/usr/bin/../lib/LLVMgold.so"
 # on tools/sourcery target, so exclude OPENAL on i386
 OPTIONS_EXCLUDE_i386=	OPENAL
+OPTIONS_EXCLUDE_powerpc64=	N64
+OPTIONS_EXCLUDE_powerpc64le=	N64
 
 OPTIONS_SUB=	yes
 
@@ -189,6 +181,10 @@ USBHID_CMAKE_BOOL=		ARES_ENABLE_USBHID
 WS_VARS=			_CORES+=ws
 
 .include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MLIBRASHADER}
+EXTRACT_AFTER_ARGS+=	--exclude thirdparty/librashader
+.endif
 
 .if ${PORT_OPTIONS:MTOOLS} && (${PORT_OPTIONS:MGBA} || ${PORT_OPTIONS:MSFC})
 PLIST_SUB+=	TOOLSARM7TDMI=""

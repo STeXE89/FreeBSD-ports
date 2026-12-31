@@ -1,6 +1,7 @@
 PORTNAME=	twofactor_webauthn
-PORTVERSION=	2.6.0
+PORTVERSION=	2.7.1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	brnrd@FreeBSD.org
@@ -11,6 +12,9 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 NEXTCLOUD_RUN_DEPENDS=	31
 
-USES=		nextcloud php:flavors
+USES=		cpe nextcloud php:flavors
+
+CPE_VENDOR=	nextcloud
+CPE_PRODUCT=	two-factor_webauthn
 
 .include <bsd.port.mk>

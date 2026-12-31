@@ -1,7 +1,7 @@
---- headless/BUILD.gn.orig	2026-03-13 06:02:14 UTC
+--- headless/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ headless/BUILD.gn
-@@ -872,7 +872,7 @@ component("headless_shell_lib") {
-     "//printing/buildflags",
+@@ -809,7 +809,7 @@ component("headless_shell_lib") {
+     "//v8",
    ]
  
 -  if (!is_fuchsia) {

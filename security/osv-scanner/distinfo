@@ -1,5 +1,5 @@
-TIMESTAMP = 1772341659
-SHA256 (go/security_osv-scanner/osv-scanner-v2.3.3/v2.3.3.mod) = c16b446dbcb94259648ac073d4c3a2a35df3956b26af9f7af084be7f395d3886
-SIZE (go/security_osv-scanner/osv-scanner-v2.3.3/v2.3.3.mod) = 11571
-SHA256 (go/security_osv-scanner/osv-scanner-v2.3.3/v2.3.3.zip) = f7692d7d1c422df7722474461d07a67354c80461fc791a9de64b7a0b31c7c1f3
-SIZE (go/security_osv-scanner/osv-scanner-v2.3.3/v2.3.3.zip) = 13815387
+TIMESTAMP = 1792205246
+SHA256 (go/security_osv-scanner/osv-scanner-v2.7.0/v2.7.0.mod) = 3e5985b09095a2a836bbafd4a79e126010af066acaf6d32b5d098a12f989a6a6
+SIZE (go/security_osv-scanner/osv-scanner-v2.7.0/v2.7.0.mod) = 11081
+SHA256 (go/security_osv-scanner/osv-scanner-v2.7.0/v2.7.0.zip) = 0b34fc4c107c027578746595ef22fc14c813ea30e63940dc223610601448f192
+SIZE (go/security_osv-scanner/osv-scanner-v2.7.0/v2.7.0.zip) = 16582627

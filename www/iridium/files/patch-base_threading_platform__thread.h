@@ -1,6 +1,6 @@
---- base/threading/platform_thread.h.orig	2026-03-24 16:59:08 UTC
+--- base/threading/platform_thread.h.orig	2026-11-17 21:17:00 UTC
 +++ base/threading/platform_thread.h
-@@ -61,6 +61,8 @@ class BASE_EXPORT PlatformThreadId {
+@@ -66,6 +66,8 @@ class BASE_EXPORT PlatformThreadId {
    using UnderlyingType = zx_koid_t;
  #elif BUILDFLAG(IS_APPLE)
    using UnderlyingType = uint64_t;

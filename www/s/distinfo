@@ -1,5 +1,5 @@
-TIMESTAMP = 1762710418
-SHA256 (go/www_s/s-v0.7.4/v0.7.4.mod) = a65489ca7ae28d801c5872fdad6eac7656480da5748b5d502c2dca6dfe4b81bc
-SIZE (go/www_s/s-v0.7.4/v0.7.4.mod) = 1450
-SHA256 (go/www_s/s-v0.7.4/v0.7.4.zip) = e052e988a8eaac7cf996e2e5e5214893c113b20bfc2a5d13c7dcce1d93b024d5
-SIZE (go/www_s/s-v0.7.4/v0.7.4.zip) = 118853
+TIMESTAMP = 1798656618
+SHA256 (go/www_s/s-v0.8.2/v0.8.2.mod) = a378553ff40dadd7234d5fc53ecc80d4a87c7400bd360881220d2e3dd8650eed
+SIZE (go/www_s/s-v0.8.2/v0.8.2.mod) = 325
+SHA256 (go/www_s/s-v0.8.2/v0.8.2.zip) = 64deb8c9286e1a63ebbabaecabb5e69646122018a22d71771492252e5bf975a8
+SIZE (go/www_s/s-v0.8.2/v0.8.2.zip) = 124359

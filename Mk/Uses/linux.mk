@@ -2,8 +2,8 @@
 #
 # Feature:	linux:args
 # Usage:	USES=linux or USES=linux:args
-# Valid args:	c7	Depend on CentOS 7 packages (default)
-#		rl9	Depend on Rocky Linux 9 packages
+# Valid args:	c7	Depend on CentOS 7 packages (default on i386)
+#		rl9	Depend on Rocky Linux 9 packages (default on all other arches)
 # Additional variables:
 # USE_LINUX	List of Linux packages to depend on.
 # USE_LINUX_RPM	When defined, additional variables and targets useful to Linux
@@ -37,15 +37,22 @@ linux_ARGS=		${LINUX_DEFAULT}
 .  if ${linux_ARGS} == c7
 LINUX_DIST_VER?=	7.9.2009
 .  elif ${linux_ARGS} == rl9
-LINUX_DIST_VER?=	9.7
+LINUX_DIST_VER?=	9.9
 .  else
 ERROR+=			"Invalid Linux distribution: ${linux_ARGS}"
 .  endif
 
 .  ifndef ONLY_FOR_ARCHS
 .    if ${linux_ARGS} == rl9
+# Rocky Linux packages exist for powerpc64le as well, but ports installing
+# other Linux binaries have to list that architecture themselves.
+.      ifdef USE_LINUX_RPM
+ONLY_FOR_ARCHS=		aarch64 amd64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	Rocky Linux compatibility is only available on aarch64, amd64 and powerpc64le
+.      else
 ONLY_FOR_ARCHS=		aarch64 amd64
-ONLY_FOR_ARCHS_REASON=	Rocky Linux compatibility is only available on aarch64 and amd64
+ONLY_FOR_ARCHS_REASON=	Linux binaries are assumed to be available for aarch64 and amd64 only
+.      endif
 .    else
 ONLY_FOR_ARCHS=		aarch64 amd64 i386
 ONLY_FOR_ARCHS_REASON=	CentOS Linux compatibility is only available on aarch64, amd64 and i386
@@ -75,6 +82,7 @@ _linux_c7_dosfstools=			linux-c7-dosfstools>0:filesystems/linux-c7-dosfstools
 _linux_${linux_ARGS}_dri=		linux-${linux_ARGS}-dri>0:graphics/linux-${linux_ARGS}-dri
 _linux_${linux_ARGS}_elfutils-libelf=	linux-${linux_ARGS}-elfutils-libelf>0:devel/linux-${linux_ARGS}-elfutils-libelf
 _linux_${linux_ARGS}_elfutils-libs=	linux-${linux_ARGS}-elfutils-libs>0:devel/linux-${linux_ARGS}-elfutils-libs
+_linux_rl9_enchant2=			linux-rl9-enchant2>0:textproc/linux-rl9-enchant2
 _linux_c7_expat-devel=			linux-c7-expat-devel>0:textproc/linux-c7-expat-devel
 _linux_${linux_ARGS}_expat=		linux-${linux_ARGS}-expat>0:textproc/linux-${linux_ARGS}-expat
 _linux_rl9_ffmpeg-libs=			linux-rl9-ffmpeg-libs>0:multimedia/linux-rl9-ffmpeg
@@ -93,9 +101,12 @@ _linux_rl9_gstreamer1-libav=		linux-rl9-gstreamer1-plugin-libav>0:multimedia/lin
 _linux_${linux_ARGS}_gtk2=		linux-${linux_ARGS}-gtk2>0:x11-toolkits/linux-${linux_ARGS}-gtk2
 _linux_${linux_ARGS}_gtk3=		linux-${linux_ARGS}-gtk3>0:x11-toolkits/linux-${linux_ARGS}-gtk3
 _linux_${linux_ARGS}_harfbuzz=		linux-${linux_ARGS}-harfbuzz>0:print/linux-${linux_ARGS}-harfbuzz
+_linux_rl9_harfbuzz-icu=		linux-rl9-harfbuzz-icu>0:print/linux-rl9-harfbuzz-icu
 _linux_rl9_highway=			linux-rl9-highway>0:devel/linux-rl9-highway
+_linux_rl9_hyphen=			linux-rl9-hyphen>0:textproc/linux-rl9-hyphen
 _linux_${linux_ARGS}_icu=		linux-${linux_ARGS}-icu>0:devel/linux-${linux_ARGS}-icu
 _linux_${linux_ARGS}_imageformats-libs=	linux-${linux_ARGS}-imageformats-libs>0:graphics/linux-${linux_ARGS}-imageformats-libs
+_linux_rl9_lcms2=			linux-rl9-lcms2>0:graphics/linux-rl9-lcms2
 _linux_c7_libaio=			linux-c7-libaio>0:devel/linux-c7-libaio
 _linux_rl9_libassuan=			linux-rl9-libassuan>0:security/linux-rl9-libassuan
 _linux_${linux_ARGS}_libasyncns=	linux-${linux_ARGS}-libasyncns>0:dns/linux-${linux_ARGS}-libasyncns
@@ -113,6 +124,7 @@ _linux_rl9_libnghttp2=			linux-rl9-libnghttp2>0:www/linux-rl9-libnghttp2
 _linux_${linux_ARGS}_libogg=		linux-${linux_ARGS}-libogg>0:audio/linux-${linux_ARGS}-libogg
 _linux_${linux_ARGS}_libpciaccess=	linux-${linux_ARGS}-libpciaccess>0:devel/linux-${linux_ARGS}-libpciaccess
 _linux_${linux_ARGS}_librsvg2=		linux-${linux_ARGS}-librsvg2>0:graphics/linux-${linux_ARGS}-librsvg2
+_linux_rl9_libseccomp=			linux-rl9-libseccomp>0:security/linux-rl9-libseccomp
 _linux_rl9_libsecret=			linux-rl9-libsecret>0:security/linux-rl9-libsecret
 _linux_${linux_ARGS}_libsigc++20=	linux-${linux_ARGS}-libsigc++20>0:devel/linux-${linux_ARGS}-libsigc++20
 _linux_${linux_ARGS}_libsndfile=	linux-${linux_ARGS}-libsndfile>0:audio/linux-${linux_ARGS}-libsndfile
@@ -198,8 +210,11 @@ _linux_rl9_tk86=			linux-rl9-tk86>0:x11-toolkits/linux-rl9-tk86
 _linux_${linux_ARGS}_trousers=		linux-${linux_ARGS}-trousers>0:security/linux-${linux_ARGS}-trousers
 _linux_c7_userspace-rcu=		linux-c7-userspace-rcu>0:sysutils/linux-c7-userspace-rcu
 _linux_rl9_vmaf=			linux-rl9-vmaf>0:multimedia/linux-rl9-vmaf
-_linux_rl9_vulkan=			linux-rl9-vulkan-loader>0:graphics/linux-rl9-vulkan
+_linux_rl9_vte291=			linux-rl9-vte291>0:x11-toolkits/linux-rl9-vte291
+_linux_rl9_vulkan=			linux-rl9-vulkan>0:graphics/linux-rl9-vulkan
 _linux_${linux_ARGS}_wayland=		linux-${linux_ARGS}-wayland>0:graphics/linux-${linux_ARGS}-wayland
+_linux_rl9_webkit2gtk3=			linux-rl9-webkit2gtk3>0:www/linux-rl9-webkit2gtk3
+_linux_rl9_webkit2gtk3-jsc=		linux-rl9-webkit2gtk3-jsc>0:www/linux-rl9-webkit2gtk3-jsc
 _linux_rl9_wget=			linux-rl9-wget>0:ftp/linux-rl9-wget
 _linux_${linux_ARGS}_xcb-util=		linux-${linux_ARGS}-xcb-util>0:x11/linux-${linux_ARGS}-xcb-util
 _linux_${linux_ARGS}_xorglibs=		linux-${linux_ARGS}-xorg-libs>=7.7:x11/linux-${linux_ARGS}-xorg-libs
@@ -243,12 +258,15 @@ DEPRECATED=		CentOS Linux 7 reached end of life (EOL) on June 30, 2024
 .    elif ${linux_ARGS} == rl9
 .      ifndef MASTER_SITES
 MASTER_SITES=		${MASTER_SITE_ROCKY_LINUX}
-MASTER_SITE_SUBDIR=	${LINUX_DIST_VER}/BaseOS/aarch64/os/Packages/:DEFAULT,aarch64 \
+MASTER_SITE_SUBDIR+=	${LINUX_DIST_VER}/BaseOS/aarch64/os/Packages/:DEFAULT,aarch64 \
 			${LINUX_DIST_VER}/AppStream/aarch64/os/Packages/:DEFAULT,aarch64 \
 			${LINUX_DIST_VER}/BaseOS/x86_64/os/Packages/:DEFAULT,amd64 \
 			${LINUX_DIST_VER}/CRB/aarch64/os/Packages/:DEFAULT,aarch64 \
 			${LINUX_DIST_VER}/AppStream/x86_64/os/Packages/:DEFAULT,amd64 \
 			${LINUX_DIST_VER}/CRB/x86_64/os/Packages/:DEFAULT,amd64 \
+			${LINUX_DIST_VER}/BaseOS/ppc64le/os/Packages/:DEFAULT,powerpc64le \
+			${LINUX_DIST_VER}/AppStream/ppc64le/os/Packages/:DEFAULT,powerpc64le \
+			${LINUX_DIST_VER}/CRB/ppc64le/os/Packages/:DEFAULT,powerpc64le \
 			${LINUX_DIST_VER}/BaseOS/source/tree/Packages/:SOURCE \
 			${LINUX_DIST_VER}/AppStream/source/tree/Packages/:SOURCE \
 			${LINUX_DIST_VER}/CRB/source/tree/Packages/:SOURCE
@@ -262,6 +280,7 @@ EXTRACT_SUFX_aarch64?=	.aarch64${EXTRACT_SUFX}
 EXTRACT_SUFX_amd64?=	.x86_64${EXTRACT_SUFX}
 EXTRACT_SUFX_i386?=	.i686${EXTRACT_SUFX}
 EXTRACT_SUFX_noarch?=	.noarch${EXTRACT_SUFX}
+EXTRACT_SUFX_powerpc64le?=	.ppc64le${EXTRACT_SUFX}
 SRC_SUFX?=		.src${EXTRACT_SUFX}
 
 NO_BUILD=		yes
@@ -306,7 +325,9 @@ DISTFILES_aarch64?=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_aarch64}:aarch64/} \
 .    if !(defined(ONLY_FOR_ARCHS) && empty(ONLY_FOR_ARCHS:Mamd64)) \
  && empty(NOT_FOR_ARCHS:Mamd64)
 .      ifndef DISTFILES_amd64
-.        if ${linux_ARGS} == c7
+.        if ${linux_ARGS} == c7 \
+   && !(defined(ONLY_FOR_ARCHS) && empty(ONLY_FOR_ARCHS:Mi386)) \
+   && empty(NOT_FOR_ARCHS:Mi386)
 DISTFILES_amd64=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_i386}:amd64,i386/} \
 			${LIB_DISTNAMES_i386:S/$/${EXTRACT_SUFX_i386}:amd64,i386/}
 .        endif
@@ -326,6 +347,14 @@ DISTFILES_i386?=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_i386}:amd64,i386/} \
 			${BIN_DISTNAMES:S/$/${EXTRACT_SUFX_i386}:i386/} \
 			${SHARE_DISTNAMES:S/$/${EXTRACT_SUFX_noarch}/}
 .    endif
+.    if ${linux_ARGS} == rl9 \
+ && !(defined(ONLY_FOR_ARCHS) && empty(ONLY_FOR_ARCHS:Mpowerpc64le)) \
+ && empty(NOT_FOR_ARCHS:Mpowerpc64le)
+DISTFILES_powerpc64le?=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/} \
+			${BIN_DISTNAMES:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/} \
+			${SHARE_DISTNAMES:S/$/${EXTRACT_SUFX_noarch}/} \
+			${LIB_DISTNAMES_powerpc64le:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/}
+.    endif
 SRC_DISTFILES?=		${DISTNAME}${SRC_SUFX}:SOURCE
 .    if ${linux_ARGS} == rl9
 SRC_DISTFILES:=		${SRC_DISTFILES:@i@${i:C/^([A-Za-z0-9]).*/\1/:tl}/${i}@}
@@ -339,7 +368,13 @@ EXTRACT_AFTER_ARGS=	| ${TAR} xf - --no-same-owner --no-same-permissions
 .    endif
 
 .    if ${USE_LINUX_RPM} != noarch
+# Like aarch64, powerpc64le has no 32-bit compatibility libraries, so the
+# two usually install the same set of files.
+.      if ${ARCH} == powerpc64le && !exists(${PKGDIR}/pkg-plist.${ARCH})
+PLIST?=			${PKGDIR}/pkg-plist.aarch64
+.      else
 PLIST?=			${PKGDIR}/pkg-plist.${ARCH}
+.      endif
 .    endif
 
 .    if !target(do-install)
@@ -370,11 +405,16 @@ DISTFILES_amd64?=	${DISTNAME_amd64}${EXTRACT_SUFX}
 .  ifdef DISTNAME_i386
 DISTFILES_i386?=	${DISTNAME_i386}${EXTRACT_SUFX}
 .  endif
+.  ifdef DISTNAME_powerpc64le
+DISTFILES_powerpc64le?=	${DISTNAME_powerpc64le}${EXTRACT_SUFX}
+.  endif
 
 .  ifndef DISTFILES
-.    ifdef DISTFILES_aarch64 || DISTFILES_amd64 || DISTFILES_i386
+.    ifdef DISTFILES_aarch64 || DISTFILES_amd64 || DISTFILES_i386 || \
+   DISTFILES_powerpc64le
 .      if make(makesum)
-_ALL_DISTFILES=		${DISTFILES_aarch64} ${DISTFILES_amd64} ${DISTFILES_i386}
+_ALL_DISTFILES=		${DISTFILES_aarch64} ${DISTFILES_amd64} ${DISTFILES_i386} \
+			${DISTFILES_powerpc64le}
 DISTFILES=		${_ALL_DISTFILES:O:u}
 .      else
 DISTFILES=		${DISTFILES_${ARCH}}

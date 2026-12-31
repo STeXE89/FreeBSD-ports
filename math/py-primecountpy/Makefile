@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Primecount Cython interface
 WWW=		https://pypi.org/project/primecountpy/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-2.0-only
 
 BUILD_DEPENDS=	${PYDEPS}
 LIB_DEPENDS=	libprimecount.so:math/primecount
@@ -16,6 +16,8 @@ RUN_DEPENDS=	${PYDEPS}
 
 USES=		cmake:indirect localbase meson pkgconfig python
 USE_PYTHON=	cython
+BINARY_ALIAS=	cython=cython-${PYTHON_VER}
+
 .if !defined(WITH_DEBUG)
 LDFLAGS+=	-s
 .endif

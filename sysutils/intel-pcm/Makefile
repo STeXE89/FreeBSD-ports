@@ -1,9 +1,9 @@
 PORTNAME=	intel-pcm
 DISTVERSION=	202405
-PORTREVISION=	6
+PORTREVISION=	10
 CATEGORIES=	sysutils
 
-MAINTAINER=	imp@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Process Count Monitor (PCM) for Intel processors
 WWW=		https://github.com/intel/pcm
 

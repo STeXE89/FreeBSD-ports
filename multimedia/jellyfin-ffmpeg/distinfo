@@ -1,0 +1,5 @@
+TIMESTAMP = 1798471872
+SHA256 (jellyfin-jellyfin-ffmpeg-8.1.4.1-v8.1.4-1_GH0.tar.gz) = a9eb0f7cab48da8c6f609fb5aee7ec71a4df33354a6e173b4c1ac8395fffb925
+SIZE (jellyfin-jellyfin-ffmpeg-8.1.4.1-v8.1.4-1_GH0.tar.gz) = 17855452
+SHA256 (acoustid-chromaprint-v1.6.2_GH0.tar.gz) = 7f92ea1141429b43f695a1ba56d5058132f89fae5f137ce705afc57734f6b5fa
+SIZE (acoustid-chromaprint-v1.6.2_GH0.tar.gz) = 1587735

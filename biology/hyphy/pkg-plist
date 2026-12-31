@@ -186,6 +186,7 @@ bin/hyphy
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/BranchSiteREL.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/FADE.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/FEL.bf
+%%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/FitModel.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/FUBAR.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/FitMultiModel.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/MEME.bf
@@ -195,6 +196,7 @@ bin/hyphy
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/SLAC.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/SingleOmega.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/aBSREL.bf
+%%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/clade_support.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/contrast-fel.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/contrast-meme.bf
 %%DATADIR%%/TemplateBatchFiles/SelectionAnalyses/error-filter.bf

@@ -1,6 +1,6 @@
-
 PORTNAME=	vtk
-DISTVERSION=	9.6.0
+DISTVERSION=	9.7.3
+PORTREVISION=	1
 CATEGORIES=	math graphics
 MASTER_SITES=	https://vtk.org/files/release/${VTK_SHORT_VER}/
 PKGNAMESUFFIX=	9
@@ -22,7 +22,8 @@ LIB_DEPENDS=	\
 		libpng.so:graphics/png \
 		libtiff.so:graphics/tiff
 
-USES=		cmake compiler:c++11-lang jpeg localbase xorg
+USES=		cmake compiler:c++11-lang cpe gl jpeg localbase xorg
+USE_GL=		gl glu
 USE_LDCONFIG=	${PREFIX}/lib/vtk-${VTK_SHORT_VER}
 USE_XORG=	ice x11 xt xext sm xcursor xfixes xrender
 
@@ -41,9 +42,6 @@ CMAKE_ARGS=	-DVTK_INSTALL_LIBRARY_DIR=lib/vtk-${VTK_SHORT_VER} \
 		# all modules can be obtailed by: find . -name vtk.module
 		# there's also CMake/vtkWrapSettings.cmake with options
 
-# disable finding Qt6
-CMAKE_ON+=	CMAKE_DISABLE_FIND_PACKAGE_Qt6
-
 # enable all modules
 #CMAKE_ON+=	VTK_BUILD_ALL_MODULES
 
@@ -53,10 +51,9 @@ DOCSDIR=	${PREFIX}/share/doc/vtk-${VTK_SHORT_VER}
 DATADIR=	${PREFIX}/share/vtk-${VTK_SHORT_VER}
 
 # Options
-OPTIONS_DEFINE=	DESIGNER DOCS OMPI OSMESA PYTHON QT5 EXAMPLES
-OPTIONS_DEFAULT=	OMPI PYTHON QT5 # vtk python binding is needed by other packages, and is unfortunately is unseparable. It is a candidate to be a subpackage.
-OSMESA_DESC=	Use Mesa for off-screen rendering
-OMPI_DESC=	OpenMPI (Message Passing Interface) support
+OPTIONS_DEFINE=	DESIGNER DOCS MPICH PYTHON QT EXAMPLES
+OPTIONS_DEFAULT=	MPICH PYTHON QT # vtk python binding is needed by other packages, and is unfortunately is unseparable. It is a candidate to be a subpackage.
+MPICH_DESC=	MPICH (Message Passing Interface) support
 DESIGNER_DESC=	Build the Qt Designer plugin
 OPTIONS_SUB=	yes
 
@@ -74,31 +71,20 @@ PYTHON_CMAKE_BOOL=	VTK_WRAP_PYTHON
 PYTHON_CMAKE_ON=	-DVTK_PYTHON_VERSION=${PYTHON_MAJOR_VER} -DPython3_EXECUTABLE=${PYTHON_CMD}
 PYTHON_VARS=		SUB_FILES=PKG-INFO SUB_LIST=PORTVERSION=${PORTVERSION}
 
-QT5_USES=		qt:5
-QT5_USE=		QT=core,declarative,gui,network,opengl,sql,uiplugin,widgets,x11extras,qmake,buildtools # qmake and buildtools should be with :build, but see https://gitlab.kitware.com/vtk/vtk/-/issues/18705
-QT5_CMAKE_ON=		-DVTK_GROUP_ENABLE_Qt:STRING=YES \
-			-DCMAKE_PREFIX_PATH:STRING=${LOCALBASE}/lib/qt5
-
-#QT6_USES=		qt:6
-#QT6_USE=		QT=base,declarative,tools:build
-#QT6_CMAKE_ON=		-DVTK_GROUP_ENABLE_Qt:STRING=YES \
-			-DCMAKE_PREFIX_PATH:STRING=${LOCALBASE}/lib/qt5
+QT_USES=		qt:6
+QT_USE=			QT=base,declarative,tools:build
+QT_CMAKE_ON=		-DVTK_GROUP_ENABLE_Qt:STRING=YES \
+			-DCMAKE_PREFIX_PATH:STRING=${LOCALBASE}/lib/qt6 \
+			-DVTK_QT_VERSION=6
 
 DESIGNER_CMAKE_BOOL=	QT_DESIGNER_PLUGIN
 DESIGNER_USE=		QT=designer
-DESIGNER_IMPLIES=	QT5
+DESIGNER_IMPLIES=	QT
 
-OMPI_CMAKE_BOOL=	VTK_USE_MPI
-OMPI_USES=		mpi:openmpi
-OMPI_CMAKE_ON=		-DMPI_HOME=${LOCALBASE}/mpi/openmpi
-OMPI_LDFLAGS=		${MPI_LIBS}
-
-OSMESA_CMAKE_ON=	-DVTK_OPENGL_HAS_OSMESA:BOOL=ON \
-			-DOSMESA_INCLUDE_DIR:PATH=${LOCALBASE}/include/Mesa \
-			-DOSMESA_LIBRARY:FILEPATH=${LOCALBASE}/lib/libOSMesa.so \
-			-DOPENGL_gl_LIBRARY:FILEPATH=${LOCALBASE}/lib/libOSMesa.so \
-			-DVTK_USE_X:BOOL=OFF
-OSMESA_LIB_DEPENDS=	libOSMesa.so:graphics/libosmesa
+MPICH_CMAKE_BOOL=	VTK_USE_MPI
+MPICH_USES=		mpi
+MPICH_CMAKE_ON=		-DMPI_HOME=${MPI_HOME}
+MPICH_LDFLAGS=		${MPI_LIBS}
 
 JAVA_USES=		java
 JAVA_CMAKE_BOOL=	VTK_WRAP_JAVA
@@ -119,17 +105,9 @@ EXAMPLES_CMAKE_BOOL=	BUILD_EXAMPLES
 
 .include <bsd.port.options.mk>
 
-.if !${PORT_OPTIONS:MOSMESA}
-USES+=		gl
-USE_GL=		gl glu
+.if ${PORT_OPTIONS:MPYTHON} && ${PORT_OPTIONS:MMPICH}
+BUILD_RUN_DEPENDS=	${MPI4PY}
 .endif
-
-.if ${PORT_OPTIONS:MPYTHON} && ${PORT_OPTIONS:MOMPI}
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mpi4py>0:net/py-mpi4py@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mpi4py>0:net/py-mpi4py@${PY_FLAVOR}
-.endif
-
-CONFLICTS=	vtk6 vtk8
 
 do-install-PYTHON-on:
 	${PYTHON_CMD} -m compileall -d ${PYTHON_SITELIBDIR} -f ${STAGEDIR}${PYTHON_SITELIBDIR}

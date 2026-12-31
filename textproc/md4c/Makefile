@@ -1,8 +1,10 @@
 PORTNAME=	md4c
-DISTVERSION=	0.5.2.20240225
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.6.0
+PORTREVISION=	1
 CATEGORIES=	textproc
 
-MAINTAINER=	rosenke@dssgmbh.de
+MAINTAINER=	fsbruva@yahoo.com
 COMMENT=	Markdown Parser written in C
 WWW=		https://github.com/mity/md4c/
 
@@ -13,7 +15,8 @@ USES=		cmake cpe
 CPE_VENDOR=	${PORTNAME}_project
 USE_GITHUB=	yes
 GH_ACCOUNT=	mity
-GH_TAGNAME=	481fbfb
 USE_LDCONFIG=	yes
+
+PLIST_SUB=	SOVER=${DISTVERSION}
 
 .include <bsd.port.mk>

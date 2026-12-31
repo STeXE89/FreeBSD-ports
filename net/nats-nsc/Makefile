@@ -1,7 +1,6 @@
 PORTNAME=	nsc
-PORTVERSION=	2.12.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	8
+DISTVERSION=	2.16.0
 CATEGORIES=	net
 PKGNAMEPREFIX=	nats-
 
@@ -15,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		go:modules
 
 GO_MODULE=	github.com/nats-io/nsc/v2
+GO_LDFLAGS=	-X main.version=${DISTVERSION}
 
 PLIST_FILES=	bin/nsc \
 		share/doc/${PORTNAME}/README.md

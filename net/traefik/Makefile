@@ -1,7 +1,8 @@
 PORTNAME=	traefik
-PORTVERSION=	3.6.11
+PORTVERSION=	3.8.3
 CATEGORIES=	net
 MASTER_SITES=	LOCAL/riggs/${PORTNAME}
+DISTNAME=	${PORTNAME}-${DISTVERSIONPREFIX}${BASE_SRC}${DISTVERSIONSUFFIX}
 
 MAINTAINER=	riggs@FreeBSD.org
 COMMENT=	High availability reverse proxy and load balancer
@@ -12,8 +13,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 BUILD_DEPENDS=	go-bindata:devel/go-bindata
 
-USES=		cpe go:1.25+,modules tar:xz
+USES=		cpe go:modules tar:xz
 
+BASE_SRC=	${PORTVERSION}
+WRKSRC=		${WRKDIR}/traefik-${BASE_SRC}
 USE_RC_SUBR=	traefik
 
 GO_BUILDFLAGS=	-ldflags "-s -w \

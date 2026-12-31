@@ -9,9 +9,12 @@ share/applications/org.kde.smb4k.desktop
 share/config.kcfg/smb4k.kcfg
 share/dbus-1/system-services/org.kde.smb4k.mounthelper.service
 share/dbus-1/system.d/org.kde.smb4k.mounthelper.conf
+share/doc/HTML/ar/smb4k/index.cache.bz2
+share/doc/HTML/ar/smb4k/index.docbook
 share/doc/HTML/ca/smb4k/index.cache.bz2
 share/doc/HTML/ca/smb4k/index.docbook
 share/doc/HTML/en/smb4k/bookmarks_add_bookmark_dialog.png
+share/doc/HTML/en/smb4k/bookmarks_add_bookmark_dialog_input_widget.png
 share/doc/HTML/en/smb4k/bookmarks_editor.png
 share/doc/HTML/en/smb4k/bookmarks_editor_popup_menu.png
 share/doc/HTML/en/smb4k/bookmarks_editor_with_input_widget.png
@@ -91,9 +94,6 @@ share/knotifications6/smb4k.notifyrc
 share/locale/ar/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo
 share/locale/ar/LC_MESSAGES/smb4k-core.mo
 share/locale/ar/LC_MESSAGES/smb4k.mo
-share/locale/bg/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo
-share/locale/bg/LC_MESSAGES/smb4k-core.mo
-share/locale/bg/LC_MESSAGES/smb4k.mo
 share/locale/bs/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo
 share/locale/bs/LC_MESSAGES/smb4k-core.mo
 share/locale/bs/LC_MESSAGES/smb4k.mo
@@ -136,6 +136,7 @@ share/locale/fi/LC_MESSAGES/smb4k.mo
 share/locale/fr/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo
 share/locale/fr/LC_MESSAGES/smb4k-core.mo
 share/locale/fr/LC_MESSAGES/smb4k.mo
+share/locale/ga/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo
 share/locale/ga/LC_MESSAGES/smb4k-core.mo
 share/locale/ga/LC_MESSAGES/smb4k.mo
 share/locale/gl/LC_MESSAGES/plasma_applet_org.kde.smb4kqml.mo

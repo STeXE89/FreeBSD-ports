@@ -1,5 +1,5 @@
-TIMESTAMP = 1755920463
-SHA256 (go/databases_timescaledb-tune/timescaledb-tune-v0.18.1/v0.18.1.mod) = 59d5957ceda1cfa6d5fd68dff1036e83c4a8e209e2f91af81ad36bb5981719e4
-SIZE (go/databases_timescaledb-tune/timescaledb-tune-v0.18.1/v0.18.1.mod) = 310
-SHA256 (go/databases_timescaledb-tune/timescaledb-tune-v0.18.1/v0.18.1.zip) = ba1ba8671593812be18b6a41d4bebec843ea18cb0afb0d9678c6ac5867ecbd86
-SIZE (go/databases_timescaledb-tune/timescaledb-tune-v0.18.1/v0.18.1.zip) = 87075
+TIMESTAMP = 1794457135
+SHA256 (go/databases_timescaledb-tune/timescaledb-tune-v0.19.1/v0.19.1.mod) = e438fc50da2617e2ffcacabda31e28ed1a8473311ffce65afe8bb60bd6e9835e
+SIZE (go/databases_timescaledb-tune/timescaledb-tune-v0.19.1/v0.19.1.mod) = 312
+SHA256 (go/databases_timescaledb-tune/timescaledb-tune-v0.19.1/v0.19.1.zip) = a6e89e5cbf5092ac6385d041cd25e0be686f4a8d2bcf8c591ed15919747c0452
+SIZE (go/databases_timescaledb-tune/timescaledb-tune-v0.19.1/v0.19.1.zip) = 94604

@@ -1,6 +1,6 @@
---- chrome/browser/media/webrtc/webrtc_logging_controller.h.orig	2026-03-24 16:59:08 UTC
+--- chrome/browser/media/webrtc/webrtc_logging_controller.h.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/media/webrtc/webrtc_logging_controller.h
-@@ -131,7 +131,7 @@ class WebRtcLoggingController
+@@ -160,7 +160,7 @@ class WebRtcLoggingController
  
    base::RepeatingCallback<void(const std::string&)> GetLogMessageCallback();
  
@@ -9,9 +9,9 @@
    // Ensures that the WebRTC Logs directory exists and then grants render
    // process access to the 'WebRTC Logs' directory, and invokes |callback| with
    // the ids necessary to create a DirectoryEntry object.
-@@ -195,7 +195,7 @@ class WebRtcLoggingController
- 
-   webrtc_logging::ApiType GetApiType() const;
+@@ -244,7 +244,7 @@ class WebRtcLoggingController
+   bool CheckCanOperationProceed(GenericDoneCallback& callback);
+   bool CheckCanOperationProceed(UploadDoneCallback& callback);
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)

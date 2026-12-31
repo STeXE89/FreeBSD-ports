@@ -1,38 +1,29 @@
---- chrome/browser/ui/ui_features.h.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/ui/ui_features.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/ui_features.h
-@@ -26,7 +26,7 @@ BASE_DECLARE_FEATURE(kBrowserWidgetCacheThemeService);
+@@ -35,7 +35,7 @@ BASE_DECLARE_FEATURE(kFastFaviconDisplay);
  
- BASE_DECLARE_FEATURE(kCreateNewTabGroupAppMenuTopLevel);
+ BASE_DECLARE_FEATURE(kFastFaviconDisplay);
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  BASE_DECLARE_FEATURE(kDseIntegrity);
- BASE_DECLARE_FEATURE(kFewerUpdateConfirmations);
+ BASE_DECLARE_FEATURE(kFeedbackDisabledDialog);
+ BASE_DECLARE_FEATURE(kLegacySearchIntegrityCheck);
+@@ -57,7 +57,7 @@ BASE_DECLARE_FEATURE(kKeyboardLockHeldEscExitsTabFulls
+ 
+ BASE_DECLARE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen);
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ BASE_DECLARE_FEATURE(kLinuxPerProfileAppId);
  #endif
-@@ -66,7 +66,7 @@ BASE_DECLARE_FEATURE_PARAM(int,
-                            kSeparateDefaultAndPinPromptDefaultCooldownDays);
+ 
+@@ -126,7 +126,7 @@ BASE_DECLARE_FEATURE_PARAM(int, kSeparateDefaultAndPin
+ BASE_DECLARE_FEATURE_PARAM(int, kSeparateDefaultAndPinPromptMessageVersion);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- // When enabled, user may see the session restore UI flow.
- BASE_DECLARE_FEATURE(kSessionRestoreInfobar);
- 
-@@ -286,7 +286,7 @@ BASE_DECLARE_FEATURE(kViewsFirstRunDialog);
- BASE_DECLARE_FEATURE(kViewsJSAppModalDialog);
- #endif
- 
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
- BASE_DECLARE_FEATURE(kUsePortalAccentColor);
- #endif
- 
-@@ -394,7 +394,7 @@ BASE_DECLARE_FEATURE(kWhatsNewDesktopRefresh);
- BASE_DECLARE_FEATURE(kTabGroupsFocusing);
- BASE_DECLARE_FEATURE_PARAM(bool, kTabGroupsFocusingPinnedTabs);
- 
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_DECLARE_FEATURE(kUpdaterUI);
- #endif
- 
+ // When enabled, SessionService respects the should_trigger_session_restore
+ // flag on BrowserInitState when deciding whether to restore a session for a
+ // newly opened browser window.

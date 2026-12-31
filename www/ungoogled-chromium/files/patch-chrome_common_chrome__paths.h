@@ -1,6 +1,6 @@
---- chrome/common/chrome_paths.h.orig	2025-10-21 16:57:35 UTC
+--- chrome/common/chrome_paths.h.orig	2026-11-30 23:13:45 UTC
 +++ chrome/common/chrome_paths.h
-@@ -58,7 +58,7 @@ enum {
+@@ -56,7 +56,7 @@ enum {
                       // to set policies for chrome. This directory
                       // contains subdirectories.
  #endif
@@ -9,7 +9,7 @@
      (BUILDFLAG(IS_LINUX) && BUILDFLAG(CHROMIUM_BRANDING)) || BUILDFLAG(IS_MAC)
    DIR_USER_EXTERNAL_EXTENSIONS,  // Directory for per-user external extensions
                                   // on Chrome Mac and Chromium Linux.
-@@ -67,7 +67,7 @@ enum {
+@@ -65,7 +65,7 @@ enum {
                                   // create it.
  #endif
  

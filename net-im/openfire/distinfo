@@ -1,5 +1,5 @@
-TIMESTAMP = 1767343581
-SHA256 (openfire-5.0.3-deps.tar.zst) = 7016876b77c81c01eff052a182e5f76b991df9bfa245f561a996d6264ad36831
-SIZE (openfire-5.0.3-deps.tar.zst) = 172855513
-SHA256 (igniterealtime-Openfire-v5.0.3_GH0.tar.gz) = 8fb538b04b3a437216499f4b2b4071d843822c1f870c4bb9dc198509ff32e3fa
-SIZE (igniterealtime-Openfire-v5.0.3_GH0.tar.gz) = 9749172
+TIMESTAMP = 1787942134
+SHA256 (igniterealtime-Openfire-v5.1.2_GH0.tar.gz) = a4b61de6279d84313f5d08d254124e65e9ea6cc0083507e00655b90f290a5019
+SIZE (igniterealtime-Openfire-v5.1.2_GH0.tar.gz) = 10072784
+SHA256 (n1dr00-openfire-deps-5.1.2_GH0.tar.gz) = 32581dfe4ff88e0cdd1434ed914214f62aa01d3c7aaf9573489079ba87431f0d
+SIZE (n1dr00-openfire-deps-5.1.2_GH0.tar.gz) = 150995334

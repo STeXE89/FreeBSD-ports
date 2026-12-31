@@ -1,6 +1,6 @@
---- gpu/config/gpu_finch_features.h.orig	2026-03-24 16:59:08 UTC
+--- gpu/config/gpu_finch_features.h.orig	2026-11-17 21:17:00 UTC
 +++ gpu/config/gpu_finch_features.h
-@@ -102,7 +102,7 @@ GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(kPruneOldTransf
+@@ -205,7 +205,7 @@ GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(kPruneOldTransf
  
  GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(kRemoveGPULegacyIPC);
  

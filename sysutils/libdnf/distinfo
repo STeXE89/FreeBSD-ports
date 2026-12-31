@@ -1,3 +1,3 @@
-TIMESTAMP = 1764046596
-SHA256 (rpm-software-management-libdnf-0.75.0_GH0.tar.gz) = 0a06cc9656b10518c50f230ec8f7cf0218530823f6b2f28bf164899f8d569622
-SIZE (rpm-software-management-libdnf-0.75.0_GH0.tar.gz) = 1215141
+TIMESTAMP = 1798315592
+SHA256 (rpm-software-management-libdnf-0.77.0_GH0.tar.gz) = 8565468fc6beb525db602123f6794daea5e3165465bfd831279adef759dbd2dc
+SIZE (rpm-software-management-libdnf-0.77.0_GH0.tar.gz) = 1229863

@@ -1,6 +1,6 @@
---- media/webrtc/audio_processor.cc.orig	2026-01-14 08:33:23 UTC
+--- media/webrtc/audio_processor.cc.orig	2026-10-18 13:29:39 UTC
 +++ media/webrtc/audio_processor.cc
-@@ -516,7 +516,7 @@ std::optional<double> AudioProcessor::ProcessData(
+@@ -524,7 +524,7 @@ std::optional<double> AudioProcessor::ProcessData(
    // controller.
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
    DCHECK_LE(volume, 1.0);

@@ -1,7 +1,7 @@
 PORTNAME=	alsa-plugins
 PORTVERSION=	1.2.7.1
 DISTVERSIONSUFFIX=	-1.el9
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	audio linux
 MASTER_SITES=	ROCKY_LINUX
 MASTER_SITE_SUBDIR=	${LINUX_DIST_VER}/BaseOS/source/tree/Packages/a/ \
@@ -17,6 +17,8 @@ WWW=		https://www.alsa-project.org/
 
 LICENSE=	LGPL21+
 
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
+
 USES=		autoreconf:build gmake libtool:build linux:rl9 pkgconfig
 USE_LDCONFIG=	yes
 USE_LINUX=	alsalib:build,run alsa-lib-devel:build base:build devtools:build
@@ -26,12 +28,13 @@ CONFIG_ARGS=	--disable-static --disable-mix --disable-usbstream \
 		--disable-arcamav --disable-jack --disable-pulseaudio \
 		--disable-samplerate --disable-libav --disable-a52 \
 		--disable-lavrate --disable-speexdsp --with-speex=no
-CPPFLAGS+=	-DFREEBSD_OSS -DFREEBSD_OSS_USE_IO_PTR
+CPPFLAGS+=	-DFREEBSD_OSS
 CFLAGS+=	--sysroot=${LINUXBASE}
 COMPAT32_CFLAGS_amd64=	-m32
 LIBDIR_aarch64=	/usr/lib64
 LIBDIR_amd64=	/usr/lib64
 LIBDIR_i386=	/usr/lib
+LIBDIR_powerpc64le=	/usr/lib64
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 WRKSRC32=	${WRKDIR}/32/${PORTNAME}-${PORTVERSION}

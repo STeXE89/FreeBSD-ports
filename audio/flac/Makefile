@@ -1,5 +1,6 @@
 PORTNAME=	flac
 DISTVERSION=	1.5.0
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://downloads.xiph.org/releases/flac/ \
@@ -9,12 +10,12 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	Free lossless audio codec
 WWW=		https://www.xiph.org/flac/
 
-LICENSE=	BSD3CLAUSE GFDL GPLv2 LGPL21
+LICENSE=	BSD-3-Clause GFDL GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	multi
-LICENSE_FILE_BSD3CLAUSE=${WRKSRC}/COPYING.Xiph
-LICENSE_FILE_GFDL=	${WRKSRC}/COPYING.FDL
-LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING.GPL
-LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LGPL
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/COPYING.Xiph
+LICENSE_FILE_GFDL=		${WRKSRC}/COPYING.FDL
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING.GPL
+LICENSE_FILE_LGPL-2.1-only=	${WRKSRC}/COPYING.LGPL
 
 LIB_DEPENDS=	libogg.so:audio/libogg
 
@@ -22,10 +23,6 @@ USES=		compiler:c11 cpe iconv libtool pkgconfig tar:xz
 USE_LDCONFIG=	yes
 
 CPE_VENDOR=	flac_project
-
-# Preserve UTF-8 filenames in test/flac-to-flac-metadata-test-files/.
-# They are referenced by the test suite.
-EXTRACT_CMD=	${SETENV} LC_ALL=C.UTF-8 ${TAR}
 
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes

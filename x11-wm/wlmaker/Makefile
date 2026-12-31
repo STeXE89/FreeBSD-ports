@@ -1,7 +1,6 @@
 PORTNAME=	wlmaker
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.7.1
-PORTREVISION=	1
+DISTVERSION=	0.8.1
 CATEGORIES=	x11-wm wayland
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -15,6 +14,7 @@ BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto \
 LIB_DEPENDS=	libepoll-shim.so:devel/libepoll-shim \
 		libwayland-server.so:graphics/wayland \
 		libwlroots-0.20.so:x11-toolkits/wlroots020 \
+		libinput.so:x11/libinput \
 		libxdg-basedir.so:x11/libxdg-basedir \
 		libxkbcommon.so:x11/libxkbcommon
 RUN_DEPENDS=	foot:x11/foot
@@ -24,9 +24,9 @@ USE_GITHUB=	yes
 USE_GNOME=	cairo
 USE_XORG=	xcb
 GH_ACCOUNT=	phkaeser
-GH_TUPLE=	phkaeser:libbase:a6c6a27:libbase/submodules/libbase \
+GH_TUPLE=	phkaeser:libbase:54e6055:libbase/submodules/libbase \
 		benhoyt:inih:r62:inih/submodules/inih
-CMAKE_OFF=	${WITH_DEBUG:D:Uconfig_DEBUG}
+CMAKE_ARGS=	-Dconfig_DEBUG:BOOL=${WITH_DEBUG:?ON:OFF}
 
 post-patch:
 # Respect -O level from global CFLAGS or CMAKE_BUILD_TYPE

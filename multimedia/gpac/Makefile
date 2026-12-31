@@ -1,7 +1,6 @@
 PORTNAME=		gpac
 DISTVERSIONPREFIX=	v
-DISTVERSION=		2.4.0
-PORTREVISION=		1
+DISTVERSION=		26.07.0
 CATEGORIES=		multimedia
 
 MAINTAINER=		olivier@FreeBSD.org
@@ -10,7 +9,7 @@ WWW=			https://gpac.io/
 
 LICENSE=		LGPL21
 
-USES=			gmake pkgconfig ssl
+USES=			cpe gmake pkgconfig ssl
 
 USE_GITHUB=		yes
 GH_ACCOUNT=		gpac

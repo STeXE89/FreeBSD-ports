@@ -1,8 +1,6 @@
 PORTNAME=	doggo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.4
-PORTREVISION=	3
-PORTEPOCH=	1
+DISTVERSION=	1.5.1
 CATEGORIES=	dns
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,7 +14,7 @@ FLAVORS=	default webui
 FLAVOR?=	${FLAVORS:[1]}
 webui_PKGNAMESUFFIX=	-webui
 
-USES=		go:1.25+,modules
+USES=		go:modules
 
 .if ${FLAVOR} == webui
 COMMENT+=	(web UI version)

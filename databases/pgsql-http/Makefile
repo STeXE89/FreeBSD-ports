@@ -1,10 +1,11 @@
 PORTNAME=	pgsql-http
-PORTVERSION=	1.7.0
+PORTVERSION=	1.7.2
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
-MAINTAINER=	lukas.engelhardt@gmx.de
+MAINTAINER=	develuke@gmx.de
 COMMENT=	PostgreSQL extension to trigger web services
 WWW=		https://github.com/pramsey/pgsql-http
 

@@ -75,6 +75,7 @@ libexec/postfix/postfix-non-bdb-script
 libexec/postfix/postfix-script
 libexec/postfix/postfix-tls-script
 libexec/postfix/postfix-wrapper
+libexec/postfix/postlift
 libexec/postfix/postlogd
 libexec/postfix/postmulti-script
 libexec/postfix/postscreen
@@ -155,6 +156,7 @@ share/man/man8/nbdb_reindexd.8.gz
 share/man/man8/oqmgr.8.gz
 share/man/man8/pickup.8.gz
 share/man/man8/pipe.8.gz
+share/man/man8/postlift.8.gz
 share/man/man8/postlogd.8.gz
 share/man/man8/postscreen.8.gz
 share/man/man8/proxymap.8.gz
@@ -203,5 +205,6 @@ sbin/sendmail
 @dir(postfix,,700) /var/spool/postfix/private
 @dir(postfix,maildrop,710) /var/spool/postfix/public
 @dir(postfix,,700) /var/spool/postfix/saved
+@dir(postfix,,700) /var/spool/postfix/tlstrace
 @dir(postfix,,700) /var/spool/postfix/trace
 @dir(,,755) /var/spool/postfix

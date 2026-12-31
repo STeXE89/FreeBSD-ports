@@ -1,5 +1,5 @@
-TIMESTAMP = 1770124209
-SHA256 (go/devel_athens/athens-v0.16.2/v0.16.2.mod) = 21579a23032fae25837589246e6945d975a4dcef252903e4d91ba7fcd10807c3
-SIZE (go/devel_athens/athens-v0.16.2/v0.16.2.mod) = 9863
-SHA256 (go/devel_athens/athens-v0.16.2/v0.16.2.zip) = 5bf84ed809d9c29abe864533c303f8c0a9206c960e2781621d8d4bbd20de0585
-SIZE (go/devel_athens/athens-v0.16.2/v0.16.2.zip) = 4251059
+TIMESTAMP = 1792788909
+SHA256 (go/devel_athens/athens-v0.20.0/v0.20.0.mod) = 96e0a45ac5508cd2e1b70f1459a8d73998e64bace177a49b19572209636495f7
+SIZE (go/devel_athens/athens-v0.20.0/v0.20.0.mod) = 9076
+SHA256 (go/devel_athens/athens-v0.20.0/v0.20.0.zip) = c19a86c379dc1597ec4c446991172e7718615ac4920612d6babecd26015bf947
+SIZE (go/devel_athens/athens-v0.20.0/v0.20.0.zip) = 4357310

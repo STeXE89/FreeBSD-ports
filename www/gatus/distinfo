@@ -1,5 +1,5 @@
-TIMESTAMP = 1771883507
-SHA256 (gatus-v5.35.0.vendor.tar.gz) = 009a3d19ebeee01e75f91a8a421b8337df695a5cf9883fe220dac3a989f6e81f
-SIZE (gatus-v5.35.0.vendor.tar.gz) = 53287182
-SHA256 (TwiN-gatus-v5.35.0_GH0.tar.gz) = 719a25834daf1710daeb1ff11e85037b9b93e31e54aa4cd3c2a849ff8f15a674
-SIZE (TwiN-gatus-v5.35.0_GH0.tar.gz) = 2972535
+TIMESTAMP = 1797187763
+SHA256 (gatus-v5.38.0.vendor.tar.gz) = 8536c0ebd1e2b149847c94250e7010daf64a419f598844e7a6d898b0a02513be
+SIZE (gatus-v5.38.0.vendor.tar.gz) = 32933926
+SHA256 (TwiN-gatus-v5.38.0_GH0.tar.gz) = 31f14f397188e3d1ffcc8917f0d249572ae5fffb99fe7121d122a90adfb65931
+SIZE (TwiN-gatus-v5.38.0_GH0.tar.gz) = 2988422

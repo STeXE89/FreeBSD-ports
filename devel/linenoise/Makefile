@@ -1,5 +1,6 @@
 PORTNAME=	linenoise
 DISTVERSION=	2.0
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,10 +10,12 @@ WWW=		https://github.com/antirez/linenoise
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USE_LDCONFIG=	yes
+USES=		cpe
 
+CPE_VENDOR=	antirez
 USE_GITHUB=	yes
 GH_ACCOUNT=	antirez
+USE_LDCONFIG=	yes
 
 PLIST_FILES=	include/linenoise.h \
 		lib/liblinenoise.so \

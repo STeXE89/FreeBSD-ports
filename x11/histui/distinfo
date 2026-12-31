@@ -1,5 +1,5 @@
-TIMESTAMP = 1771429481
-SHA256 (go/x11_histui/histui-v0.0.9/v0.0.9.mod) = 97876065353d424906abde9f9dd010b1bb6164114863d2860b420d0c863c6ca8
-SIZE (go/x11_histui/histui-v0.0.9/v0.0.9.mod) = 3852
-SHA256 (go/x11_histui/histui-v0.0.9/v0.0.9.zip) = 987e95f65411f26a294bcc8e705c66b29017b3c6bd9aa46b4361ef91b53fa758
-SIZE (go/x11_histui/histui-v0.0.9/v0.0.9.zip) = 3281517
+TIMESTAMP = 1784448070
+SHA256 (go/x11_histui/histui-v0.0.14/v0.0.14.mod) = 203cd182a1638166479f781293e73879be201bd4d9531b915be9dde40691bc9c
+SIZE (go/x11_histui/histui-v0.0.14/v0.0.14.mod) = 3853
+SHA256 (go/x11_histui/histui-v0.0.14/v0.0.14.zip) = 2f72ad59e74ad71f31c14699b8f18bb62810c18afcc984dbb286b8f7ce33588d
+SIZE (go/x11_histui/histui-v0.0.14/v0.0.14.zip) = 3598521

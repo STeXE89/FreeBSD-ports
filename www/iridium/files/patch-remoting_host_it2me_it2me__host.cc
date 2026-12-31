@@ -1,6 +1,6 @@
---- remoting/host/it2me/it2me_host.cc.orig	2026-02-16 10:45:29 UTC
+--- remoting/host/it2me/it2me_host.cc.orig	2026-11-17 21:17:00 UTC
 +++ remoting/host/it2me/it2me_host.cc
-@@ -73,7 +73,7 @@
+@@ -74,7 +74,7 @@
  #include "remoting/host/chromeos/features.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "remoting/host/linux/gnome_remote_desktop_session.h"
  #include "remoting/host/linux/portal_remote_desktop_session.h"
  #endif
-@@ -285,7 +285,7 @@ void It2MeHost::ConnectOnNetworkThread(
+@@ -286,7 +286,7 @@ void It2MeHost::ConnectOnNetworkThread(
  
    SetState(It2MeHostState::kStarting, ErrorCode::OK);
  

@@ -1,5 +1,5 @@
 PORTNAME=	nanopb
-DISTVERSION=	0.4.9.1
+DISTVERSION=	0.4.93
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,7 +16,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}protobuf>0:devel/py-protobuf@${PY_FLAVOR} \
 		${PY_SETUPTOOLS} # for the pkg_resources package
 TEST_DEPENDS=	scons:devel/scons
 
-USES=		cmake python shebangfix
+USES=		cmake cpe python shebangfix
+CPE_VENDOR=	nanopb_project
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
@@ -39,5 +40,7 @@ post-install:
 
 do-test:
 	@cd ${WRKSRC}/tests && ${SETENV} ${TEST_ENV} scons LINKLIBS=-lm
+
+# tests as of 0.4.93: all tests pass
 
 .include <bsd.port.mk>

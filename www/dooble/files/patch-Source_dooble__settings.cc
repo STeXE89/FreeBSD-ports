@@ -1,29 +1,37 @@
-Starting with Qt 6.10, QFile::open() is automatically marked with
-[[nodiscard]] [1]; check return value before proceeding.
-
-[1] https://code.qt.io/cgit/qt/qtbase.git/commit/?h=6.10&id=7466831509fe163f3fd1e3a6bbf38f6f5a32ef00
-
---- Source/dooble_settings.cc.orig	2025-07-19 00:27:24 UTC
+--- Source/dooble_settings.cc.orig	2026-12-25 16:26:42 UTC
 +++ Source/dooble_settings.cc
-@@ -2095,8 +2095,8 @@ void dooble_settings::restore(bool read_database)
-       file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
-     else
-       {
--	file.open(QIODevice::Truncate | QIODevice::WriteOnly);
--	file.setPermissions(QFileDevice::ReadOwner);
-+       if(file.open(QIODevice::Truncate | QIODevice::WriteOnly))
-+         file.setPermissions(QFileDevice::ReadOwner);
-       }
-   }
+@@ -2888,34 +2888,6 @@ void dooble_settings::show_qtwebengine_dictionaries_wa
  
-@@ -2914,8 +2914,8 @@ void dooble_settings::slot_apply(void)
-       file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
-     else
-       {
--	file.open(QIODevice::Truncate | QIODevice::WriteOnly);
--	file.setPermissions(QFileDevice::ReadOwner);
-+	if(file.open(QIODevice::Truncate | QIODevice::WriteOnly))
-+	  file.setPermissions(QFileDevice::ReadOwner);
-       }
-   }
+   auto const bytes(qEnvironmentVariable("QTWEBENGINE_DICTIONARIES_PATH"));
  
+-  if(bytes.trimmed().isEmpty())
+-    {
+-      auto const directory
+-	(QDir::currentPath() + QDir::separator() + "qtwebengine_dictionaries");
+-
+-      m_ui.qtwebengine_dictionaries_warning_label->setText
+-	(tr("<b>Warning!</b> "
+-	    "The directory qtwebengine_dictionaries cannot be accessed. "
+-	    "Dooble searched %1. Please read %2, line %3.").
+-	 arg(directory).arg(__FILE__).arg(__LINE__));
+-
+-      if(!QFileInfo(directory).isReadable())
+-	{
+-	  m_ui.qtwebengine_dictionaries_warning_label->setVisible(true);
+-	  return;
+-	}
+-    }
+-  else if(!QFileInfo(bytes).isReadable())
+-    {
+-      m_ui.qtwebengine_dictionaries_warning_label->setText
+-	(tr("<b>Warning!</b> "
+-	    "The directory qtwebengine_dictionaries cannot be accessed. "
+-	    "Dooble searched %1. Please read %2, line %3.").
+-	 arg(bytes.constData()).arg(__FILE__).arg(__LINE__));
+-      m_ui.qtwebengine_dictionaries_warning_label->setVisible(true);
+-      return;
+-    }
+-
+   for(int i = 0; i < m_ui.dictionaries->count(); i++)
+     {
+       auto item = m_ui.dictionaries->item(i);

@@ -1,6 +1,9 @@
---- Makefile.orig	2025-11-28 15:27:50 UTC
+-- remove -D_POSIX_C_SOURCE=200809L, see https://github.com/LostRuins/koboldcpp/issues/2651
+-- remove -march=native and -mtune=native
+
+--- Makefile.orig	2026-12-20 02:52:03 UTC
 +++ Makefile
-@@ -45,8 +45,8 @@ endif
+@@ -67,8 +67,8 @@ endif
  #
  
  # keep standard at C11 and C++17
@@ -11,7 +14,7 @@
  ifdef KCPP_DEBUG
  CFLAGS = -g -O0
  CXXFLAGS = -g -O0
-@@ -178,10 +178,10 @@ else
+@@ -209,10 +209,10 @@ else
  endif # LLAMA_NOAVX2
  endif # LLAMA_NOAVX1
  else
@@ -26,16 +29,16 @@
  endif # LLAMA_PORTABLE
  endif # if x86
  
-@@ -251,7 +251,7 @@ else
- endif
+@@ -291,7 +291,7 @@ else
+ NVCCFLAGS += -Wno-deprecated-gpu-targets -arch=all
  
  else
 -NVCCFLAGS += -arch=native
 +#NVCCFLAGS += -arch=native
- endif # LLAMA_PORTABLE
+ endif
  
  ifdef LLAMA_CUDA_CCBIN
-@@ -368,15 +368,15 @@ ifneq ($(findstring clang, $(CCV)), )
+@@ -448,15 +448,15 @@ ifneq ($(findstring clang, $(CCV)), )
  # sve is cooked on termux so we are disabling it
  ifeq ($(UNAME_O), Android)
  ifneq ($(findstring clang, $(CCV)), )

@@ -1,6 +1,6 @@
---- chrome/browser/devtools/devtools_policy_dialog.cc.orig	2026-02-16 10:45:29 UTC
+--- chrome/browser/devtools/devtools_policy_dialog.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/devtools/devtools_policy_dialog.cc
-@@ -32,7 +32,7 @@
+@@ -38,7 +38,7 @@
  
  namespace {
  

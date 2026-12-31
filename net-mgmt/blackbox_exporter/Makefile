@@ -1,7 +1,6 @@
 PORTNAME=	blackbox_exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.28.0
-PORTREVISION=	4
+DISTVERSION=	0.30.0
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -15,6 +14,7 @@ USES=		cpe go:modules
 CPE_VENDOR=	prometheus
 USE_RC_SUBR=	blackbox_exporter
 GO_MODULE=	github.com/prometheus/blackbox_exporter
+GO_LDFLAGS=	-X github.com/prometheus/common/version.Version=${DISTVERSION}
 
 SUB_FILES=	pkg-message
 SUB_LIST=	DISTVERSIONFULL=${DISTVERSIONFULL}
@@ -22,13 +22,13 @@ SUB_LIST=	DISTVERSIONFULL=${DISTVERSIONFULL}
 USERS=		prometheus
 GROUPS=		prometheus
 
-PORTEXAMPLES=	${WRKSRC}/*.yml
-
 OPTIONS_DEFINE=	EXAMPLES
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${WRKSRC}/*.yml ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/example.yml ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/blackbox.yml \
+		${STAGEDIR}${PREFIX}/etc/blackbox_exporter.yml.sample
 	${MKDIR} ${STAGEDIR}${DATADIR}/syslog.d \
 		${STAGEDIR}${DATADIR}/newsyslog.conf.d
 	${INSTALL_DATA} ${PATCHDIR}/blackbox_exporter.syslog \

@@ -1,0 +1,10 @@
+--- Doc/Zsh/builtins.yo.orig	2026-12-18 00:00:00 UTC
++++ Doc/Zsh/builtins.yo
+@@ -1237,6 +1237,7 @@ sitem(tt(vnodemonitors))(Maximum number of open vnode 
+ sitem(tt(umtxp))(Maximum number of POSIX thread library objects.)
+ sitem(tt(vmemorysize))(Maximum amount of virtual memory.)
+ sitem(tt(vnodemonitors))(Maximum number of open vnode monitors.)
++sitem(tt(virtualmachines))(Maximum number of virtual machines.)
+ endsitem()
+ 
+ Which of these resource limits are available depends on the system.

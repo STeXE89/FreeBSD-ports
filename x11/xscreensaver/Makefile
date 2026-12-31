@@ -1,7 +1,9 @@
 PORTNAME=	xscreensaver
-DISTVERSION=	6.14
+DISTVERSION=	6.17
+PORTREVISION=	1
 CATEGORIES=	x11
-MASTER_SITES=	${WWW}
+MASTER_SITES=	${WWW} \
+		LOCAL/vvd
 
 MAINTAINER=	vsasjason@gmail.com
 COMMENT=	Save your screen while you entertain your cat
@@ -18,8 +20,8 @@ RUN_DEPENDS=	giftopnm:graphics/netpbm \
 		p5-LWP-Protocol-https>0:www/p5-LWP-Protocol-https \
 		unix-selfauth-helper>0:security/unix-selfauth-helper
 
-USES=		cpe gettext gl gmake gnome jpeg localbase:ldflags perl5 \
-		pkgconfig shebangfix xorg
+USES=		cpe gettext-runtime gettext-tools gl gmake gnome jpeg \
+		localbase:ldflags perl5 pkgconfig shebangfix xorg
 CPE_VENDOR=	xscreensaver_project
 USE_GL=		gl glu
 USE_GNOME=	cairo gdkpixbuf gtk30 intltool libxml2
@@ -46,7 +48,7 @@ CONFIGURE_ARGS=	--enable-locking \
 		--with-xshm-ext \
 		--without-kerberos \
 		--without-shadow
-CONFIGURE_ENV=	PERL="${PERL}" INSTALL_PROGRAM="${INSTALL_SCRIPT}"
+CONFIGURE_ENV=	PERL="${PERL}"
 
 MAKE_ARGS=	install_prefix=${STAGEDIR}
 
@@ -68,8 +70,8 @@ XPLANET_DESC=		Add extra port astro/xplanet
 XSNOW_DESC=		Add extra port x11/xsnow
 
 FIREF_RUN_DEPENDS=		${FIREF_HACKBIN}:x11/fireflies
-NLS_USES=			gettext-runtime
 NLS_CONFIGURE_ENABLE=		nls
+NLS_LDFLAGS=			-lintl
 SETUID_HACKS_CONFIGURE_WITH=	setuid-hacks
 WAYLAND_BUILD_DEPENDS=		wayland-protocols>0:graphics/wayland-protocols
 WAYLAND_LIB_DEPENDS=		libwayland-client.so:graphics/wayland
@@ -92,8 +94,8 @@ post-patch-NSFW-off:
 	${REINPLACE_CMD} -e 's|Dick Pix|Cat Pix|; s|dick pics|cat pics|' \
 		${WRKSRC}/hacks/bsod.c
 
-pre-configure-NLS-on:
-	cd ${WRKSRC} && ${LOCALBASE}/bin/intltoolize -f -c
+#pre-configure-NLS-on:
+#	cd ${WRKSRC} && ${LOCALBASE}/bin/intltoolize -f -c
 
 post-install:
 	${INSTALL_DATA} ${FILESDIR}/x*.xml ${STAGEDIR}${DATADIR}/config/
@@ -101,12 +103,5 @@ post-install:
 	${RM} ${STAGEDIR}${PREFIX}/etc/pam.d/xscreensaver
 	${LN} -s ${LOCALBASE}/etc/pam.d/unix-selfauth \
 		${STAGEDIR}${PREFIX}/etc/pam.d/xscreensaver
-	#XXX: Get rid of this after issue with trying to strip ShaderToy savers
-	# will be fixed. Those are shell scripts, not binaries.
-	${STRIP_CMD} ${xscreensaver xscreensaver-command xscreensaver-settings \
-		:L:S|^|${STAGEDIR}${PREFIX}/bin/|}
-	${FIND} ${STAGEDIR}${PREFIX}/bin/xscreensaver-hacks/ -type f -exec \
-		${AWK} 'RS="\0" FNR>1 {next} !/^#!( +)?\// {print FILENAME ; next}' {} + | \
-		${XARGS} ${STRIP_CMD}
 
 .include <bsd.port.mk>

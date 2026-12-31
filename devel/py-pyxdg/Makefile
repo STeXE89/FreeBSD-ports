@@ -1,5 +1,6 @@
 PORTNAME=	pyxdg
 PORTVERSION=	0.28
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,7 +19,8 @@ LICENSE=	LGPL20
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
+CPE_VENDOR=	python
 USE_PYTHON=	autoplist pep517 pytest
 
 NO_ARCH=	yes

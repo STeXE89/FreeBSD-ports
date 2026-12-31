@@ -1,8 +1,8 @@
---- chrome/browser/ui/views/passwords/password_bubble_view_base.cc.orig	2026-01-16 14:21:21 UTC
+--- chrome/browser/ui/views/passwords/password_bubble_view_base.cc.orig	2026-11-17 21:17:00 UTC
 +++ chrome/browser/ui/views/passwords/password_bubble_view_base.cc
-@@ -42,7 +42,7 @@
+@@ -37,7 +37,7 @@
+ #include "content/public/browser/navigation_controller.h"
  #include "ui/base/metadata/metadata_impl_macros.h"
- #include "ui/views/controls/button/button.h"
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

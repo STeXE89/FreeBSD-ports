@@ -1,7 +1,5 @@
 PORTNAME=	vaultwarden
-DISTVERSION=	1.35.4
-PORTREVISION=	1
-#PORTREVISION=	0
+DISTVERSION=	1.38.0
 CATEGORIES=	security
 
 MAINTAINER=	mr@FreeBSD.org
@@ -11,15 +9,16 @@ WWW=		https://github.com/dani-garcia/vaultwarden
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BROKEN_i386=    doesn't buld on pkg builder
-BROKEN_FreeBSD_13=      fails to compile : Needs OpenSSL v3.0.0 or later to compile
+BROKEN_i386=	doesn't build on pkg builder
 
 LIB_DEPENDS+=	libcapnp.so:devel/capnproto \
 		libgmp.so:math/gmp \
 		libnettle.so:security/nettle \
 		libzstd.so:archivers/zstd
 
-USES=		cargo ssl
+USES=		cargo cpe ssl
+
+CPE_VENDOR=	dani-garcia
 
 # make makeplist > pkg-plist #One has to edit/review the generated plist
 # make generate-plist && make check-plist
@@ -34,11 +33,11 @@ PLIST_SUB=	WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
 OPTIONS_DEFINE=	WEBVAULT S3
 OPTIONS_MULTI=	DATABASE
 OPTIONS_MULTI_DATABASE=	MYSQL PGSQL SQLITE
-OPTIONS_DEFAULT= WEBVAULT ${OPTIONS_MULTI_DATABASE}
+OPTIONS_DEFAULT=	WEBVAULT ${OPTIONS_MULTI_DATABASE}
 
 DATABASE_DESC=	Database support
 WEBVAULT_DESC=	Vaultwarden web (bw_web_builds)
-S3_DESC=        S3 storage backend support (experimental)
+S3_DESC=	S3 storage backend support (experimental)
 
 MYSQL_USES=	mysql:client
 MYSQL_VARS=	cargo_features+=mysql
@@ -46,7 +45,7 @@ PGSQL_USES=	pgsql
 PGSQL_VARS=	cargo_features+=postgresql
 SQLITE_VARS=	cargo_features+=sqlite
 WEBVAULT_RUN_DEPENDS=	${WWWDIR}/web-vault/index.html:www/vaultwarden-web_vault
-S3_VARS=        cargo_features+=s3
+S3_VARS=	cargo_features+=s3
 
 # make cargo-crates > Makefile.crates
 

@@ -3,13 +3,13 @@ bin/servicemenuinstaller
 include/Dolphin/KVersionControlPlugin
 include/Dolphin/dolphinvcs_version.h
 include/Dolphin/kversioncontrolplugin.h
-include/dolphin_export.h
 include/dolphinvcs_export.h
 lib/cmake/DolphinVcs/DolphinVcsConfig.cmake
 lib/cmake/DolphinVcs/DolphinVcsConfigVersion.cmake
 lib/cmake/DolphinVcs/DolphinVcsTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/DolphinVcs/DolphinVcsTargets.cmake
 lib/kconf_update_bin/dolphin_25.04_update_statusandlocationbarssettings
+lib/kconf_update_bin/dolphin_update_splitviewsettings
 lib/libdolphinprivate.so.%%KDE_APPLICATIONS_VERSION%%
 lib/libdolphinprivate.so.%%SHLIB_SHVER%%
 lib/libdolphinvcs.so
@@ -23,6 +23,7 @@ lib/libdolphinvcs.so.%%SHLIB_SHVER%%
 %%QT_PLUGINDIR%%/kf6/parts/dolphinpart.so
 lib/systemd/user/plasma-dolphin.service
 share/applications/org.kde.dolphin.desktop
+share/config.kcfg/dolphin_columnsmodesettings.kcfg
 share/config.kcfg/dolphin_compactmodesettings.kcfg
 share/config.kcfg/dolphin_contextmenusettings.kcfg
 share/config.kcfg/dolphin_detailsmodesettings.kcfg
@@ -38,6 +39,8 @@ share/kconf_update/dolphin_detailsmodesettings.upd
 share/kconf_update/dolphin_replace_view_mode_with_view_settings_in_toolbar.py
 share/kconf_update/dolphin_replace_view_mode_with_view_settings_in_toolbar.upd
 share/kconf_update/dolphin_statusandlocationbarssettings.upd
+share/kconf_update/dolphin_tab_key_shortcut_for_focus_other_view.py
+share/kconf_update/dolphin_tab_key_shortcut_for_focus_other_view.upd
 share/kglobalaccel/org.kde.dolphin.desktop
 share/knsrcfiles/servicemenu.knsrc
 share/locale/ar/LC_MESSAGES/dolphin.mo
@@ -161,9 +164,13 @@ share/locale/sl/LC_MESSAGES/dolphin.mo
 share/locale/sl/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/sq/LC_MESSAGES/dolphin.mo
 share/locale/sr/LC_MESSAGES/dolphin.mo
+share/locale/sr/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/sr@ijekavian/LC_MESSAGES/dolphin.mo
+share/locale/sr@ijekavian/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/dolphin.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/sr@latin/LC_MESSAGES/dolphin.mo
+share/locale/sr@latin/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/sv/LC_MESSAGES/dolphin.mo
 share/locale/sv/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/ta/LC_MESSAGES/dolphin.mo
@@ -174,6 +181,7 @@ share/locale/th/LC_MESSAGES/dolphin.mo
 share/locale/tr/LC_MESSAGES/dolphin.mo
 share/locale/tr/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/ug/LC_MESSAGES/dolphin.mo
+share/locale/ug/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/uk/LC_MESSAGES/dolphin.mo
 share/locale/uk/LC_MESSAGES/dolphin_servicemenuinstaller.mo
 share/locale/uz/LC_MESSAGES/dolphin.mo

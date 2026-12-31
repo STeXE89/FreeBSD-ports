@@ -1,10 +1,9 @@
 PORTNAME=	plasma
 DISTVERSION=	${KDE_PLASMA_VERSION}
-CATEGORIES=	x11 kde
-PKGNAMEPREFIX=	plasma6-
+CATEGORIES=	x11 kde kde-plasma
 
 MAINTAINER=	kde@FreeBSD.org
-COMMENT=	KDE Plasma 6 Desktop (meta port)
+COMMENT=	KDE Plasma desktop environment (meta port)
 WWW=		https://www.kde.org/plasma-desktop
 
 USES=		kde:6 metaport qt:6

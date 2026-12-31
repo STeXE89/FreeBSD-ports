@@ -1,5 +1,5 @@
 PORTNAME=	google-resumable-media
-PORTVERSION=	2.8.0
+PORTVERSION=	2.11.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,8 @@ DISTNAME=	google_resumable_media-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Utilities for Google Media Downloads and Resumable Uploads
-WWW=		https://github.com/googleapis/google-resumable-media-python
+WWW=		https://github.com/googleapis/google-cloud-python/tree/main/packages/google-resumable-media \
+		https://github.com/googleapis/google-cloud-python
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -27,7 +28,7 @@ AIOHTTP_DESC=	Use aiohttp
 REQUESTS_DESC=	Use requests
 
 AIOHTTP_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.6.2<4.0.0:www/py-aiohttp@${PY_FLAVOR} \
-			${PYTHON_PKGNAMEPREFIX}google-auth>=1.22.0<3.0.0:security/py-google-auth@${PY_FLAVOR}
+			${PYTHON_PKGNAMEPREFIX}google-auth>=2.14.1<3.0.0:security/py-google-auth@${PY_FLAVOR}
 REQUESTS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}requests>=2.18.0:www/py-requests@${PY_FLAVOR}
 
 .include <bsd.port.mk>

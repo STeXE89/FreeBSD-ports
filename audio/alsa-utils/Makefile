@@ -1,5 +1,5 @@
 PORTNAME=	alsa-utils
-PORTVERSION=	1.2.15.2
+PORTVERSION=	1.2.16
 CATEGORIES=	audio
 MASTER_SITES=	https://www.alsa-project.org/files/pub/utils/
 
@@ -7,7 +7,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	ALSA compatibility utilities
 WWW=		https://www.alsa-project.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libepoll-shim.so:devel/libepoll-shim \

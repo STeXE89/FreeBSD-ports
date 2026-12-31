@@ -1,0 +1,5 @@
+TIMESTAMP = 1798079158
+SHA256 (go/devel_gitea-cli/gitea-cli-v2.3.0/v2.3.0.tar.gz) = ec59eb0e8163bb396274e926427e246e75081d53a80007188e5a064e3a64f976
+SIZE (go/devel_gitea-cli/gitea-cli-v2.3.0/v2.3.0.tar.gz) = 1284295
+SHA256 (go/devel_gitea-cli/gitea-cli-v2.3.0/go.mod) = b0d601a05863ea646c661901da0b3911533f68e195a2dfe54b29129af035150a
+SIZE (go/devel_gitea-cli/gitea-cli-v2.3.0/go.mod) = 3274

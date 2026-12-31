@@ -1,5 +1,5 @@
 PORTNAME=	calculix
-DISTVERSION=	2.22
+DISTVERSION=	2.23
 CATEGORIES=	cad
 MASTER_SITES=	http://www.dhondt.de/
 DISTFILES=	${DIST_SOURCES}
@@ -43,7 +43,7 @@ PSVIEWER?=	gv
 .include <bsd.port.options.mk>
 
 .if ${OPSYS} == FreeBSD
-USES+=		llvm:max=15
+USES+=		llvm:max=14
 CPPFLAGS+=	-Wno-error=int-conversion
 .endif
 CFLAGS+=	-fpic

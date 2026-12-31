@@ -1,4 +1,4 @@
---- content/browser/gpu/gpu_data_manager_impl.h.orig	2025-09-06 10:01:20 UTC
+--- content/browser/gpu/gpu_data_manager_impl.h.orig	2026-10-18 13:29:39 UTC
 +++ content/browser/gpu/gpu_data_manager_impl.h
 @@ -224,7 +224,7 @@ class CONTENT_EXPORT GpuDataManagerImpl : public GpuDa
    void OnDisplayMetricsChanged(const display::Display& display,

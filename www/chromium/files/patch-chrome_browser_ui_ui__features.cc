@@ -1,38 +1,29 @@
---- chrome/browser/ui/ui_features.cc.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/ui/ui_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/ui_features.cc
-@@ -33,7 +33,7 @@ BASE_FEATURE(kBrowserWidgetCacheThemeService,
- BASE_FEATURE(kCreateNewTabGroupAppMenuTopLevel,
-              base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -90,7 +90,7 @@ BASE_FEATURE(kFindInPageSkipViewport, base::FEATURE_DI
+ BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,
+              base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ // Gives browser windows of non-default profiles their own identity for the
+ // desktop environment: the X11 WM_CLASS res_name and the Wayland app_id are set
+ // to a per-profile desktop entry ID (e.g. "google-chrome-Profile_1"), so the
+@@ -214,7 +214,7 @@ bool ShouldUseActionsForBrowserCommands() {
+          base::FeatureList::IsEnabled(kAppMenuGlowUp);
+ }
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  BASE_FEATURE(kDseIntegrity, base::FEATURE_ENABLED_BY_DEFAULT);
- // Enables the feature to remove the last confirmation dialog when relaunching
- // to update Chrome.
-@@ -313,7 +313,7 @@ BASE_FEATURE(kViewsFirstRunDialog, base::FEATURE_ENABL
- BASE_FEATURE(kViewsJSAppModalDialog, base::FEATURE_DISABLED_BY_DEFAULT);
- #endif
  
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kUsePortalAccentColor, base::FEATURE_ENABLED_BY_DEFAULT);
- #endif
+ // Enables the dialog shown when user feedback is disabled.
+@@ -429,7 +429,7 @@ BASE_FEATURE(kTabsFromOtherDevicesSidePanel, base::FEA
  
-@@ -513,7 +513,7 @@ bool IsBookmarkTabGroupConversionEnabled() {
-   return base::FeatureList::IsEnabled(kBookmarkTabGroupConversion);
- }
+ BASE_FEATURE(kNonMilestoneUpdateToast, base::FEATURE_ENABLED_BY_DEFAULT);
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kSessionRestoreInfobar, base::FEATURE_DISABLED_BY_DEFAULT);
- 
- BASE_FEATURE_PARAM(bool,
-@@ -576,7 +576,7 @@ BASE_FEATURE_PARAM(bool,
-                    "tab_groups_focusing_pinned_tabs",
-                    false);
- 
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kUpdaterUI, base::FEATURE_DISABLED_BY_DEFAULT);
- #endif
+ BASE_FEATURE(kRespectShouldTriggerSessionRestoreOnDesktop,
+              base::FEATURE_ENABLED_BY_DEFAULT);
  

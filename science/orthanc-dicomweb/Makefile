@@ -1,5 +1,5 @@
 PORTNAME=	orthanc-dicomweb
-DISTVERSION=	1.21
+DISTVERSION=	1.24
 PORTREVISION=	1
 CATEGORIES=	science
 MASTER_SITES=	https://orthanc.uclouvain.be/downloads/sources/orthanc-dicomweb/:dicomweb \
@@ -7,6 +7,7 @@ MASTER_SITES=	https://orthanc.uclouvain.be/downloads/sources/orthanc-dicomweb/:d
 		https://orthanc.uclouvain.be/downloads/third-party-downloads/dicom-web/:thirdpartyweb \
 		https://orthanc.uclouvain.be/downloads/sources/orthanc/:orthanc
 DISTFILES=	OrthancDicomWeb-${PORTVERSION}.tar.gz:dicomweb
+# Grep -r the source dist to find the correct versions
 EXTRADISTFILES=	Orthanc-${ORTHANC_VER}.tar.gz:orthanc \
 		e2fsprogs-1.44.5.tar.gz:thirdparty \
 		bootstrap-5.3.3.zip:thirdparty \
@@ -18,7 +19,7 @@ DISTFILES+=	${EXTRADISTFILES}
 DIST_SUBDIR=	orthanc
 EXTRACT_ONLY=	OrthancDicomWeb-${PORTVERSION}.tar.gz
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	longros@FreeBSD.org
 COMMENT=	Orthanc DICOMWeb plugin
 WWW=		https://www.orthanc-server.com/static.php?page=dicomweb
 

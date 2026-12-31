@@ -1,6 +1,8 @@
 PORTNAME=	gstreamer
 PORTVERSION?=	${BASE_PORTVERSION}
-# plug-in port instead, like ${category}/gstreamer1-plugin-${PLUGIN}.
+# Please don't bump PORTREVISION here, unless you mean it for this port.
+# PORTREVISON bumps should typically be done in individual GStreamer
+# plugins ports instead, like ${category}/gstreamer1-plugins-${PLUGIN}.
 PORTREVISION?=	0
 CATEGORIES?=	multimedia audio
 MASTER_SITES=	https://gstreamer.freedesktop.org/src/gst-plugins-base/:base \
@@ -22,7 +24,7 @@ LIB_DEPENDS+=	libfreetype.so:print/freetype2 \
 RUN_DEPENDS+=	iso-codes>=0:misc/iso-codes
 
 USES+=		meson cpe gettext gnome gstreamer pathfix pkgconfig python:build tar:xz
-CPE_VENDOR=	gstreamer_project
+CPE_VENDOR=	gstreamer
 CPE_PRODUCT=	gstreamer
 USE_GNOME+=	glib20 introspection:build libxml2
 USE_LDCONFIG=	yes

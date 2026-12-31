@@ -1,5 +1,5 @@
-TIMESTAMP = 1769982645
-SHA256 (go/www_tgpt/tgpt-v2.11.1/v2.11.1.mod) = 882e96c2db446ba01f0b903000cf895855e2ee5bfc7b3355c1f348c63e15d6f8
-SIZE (go/www_tgpt/tgpt-v2.11.1/v2.11.1.mod) = 3350
-SHA256 (go/www_tgpt/tgpt-v2.11.1/v2.11.1.zip) = ca42960816b7ab56b40629222328d34d9624494c5ec1f4df840fe55cd3262673
-SIZE (go/www_tgpt/tgpt-v2.11.1/v2.11.1.zip) = 85915
+TIMESTAMP = 1796659702
+SHA256 (go/www_tgpt/tgpt-v2.17.0/v2.17.0.mod) = f47dbcc82d6020cc34d48c7d0f6e4f5dd4ee5120e41b40443596a9bf93deb0ad
+SIZE (go/www_tgpt/tgpt-v2.17.0/v2.17.0.mod) = 3143
+SHA256 (go/www_tgpt/tgpt-v2.17.0/v2.17.0.zip) = a6645ba6d74251ad120642a1efdb9cde86f0eaace9b9279169f2ea947ba6e1d1
+SIZE (go/www_tgpt/tgpt-v2.17.0/v2.17.0.zip) = 252592

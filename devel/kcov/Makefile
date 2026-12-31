@@ -1,10 +1,9 @@
 PORTNAME=	kcov
 DISTVERSIONPREFIX=	v
-DISTVERSION=	37
-PORTREVISION=	2
+DISTVERSION=	44
 CATEGORIES=	devel
 
-MAINTAINER=	asomers@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Coverage checker for ELF, Bash, and Python programs
 WWW=		https://simonkagstrom.github.io/kcov/index.html
 
@@ -35,7 +34,7 @@ PLIST_FILES=	bin/kcov \
 		share/man/man1/kcov.1.gz
 
 OPTIONS_DEFINE=	DOCS
-PORTDOCS=	COPYING.externals \
+PORTDOCS=	COPYING.spdx \
 		ChangeLog
 
 post-stage:

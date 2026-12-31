@@ -1,8 +1,8 @@
 # Based on the graphics/ilmbase port that was done by: nork@FreeBSD.org
 
 PORTNAME=	Imath
-PORTVERSION=	3.2.2
-PORTREVISION=	2
+PORTVERSION=	3.2.3
+PORTREVISION=	1
 CATEGORIES=	math devel graphics
 MASTER_SITES=	https://github.com/AcademySoftwareFoundation/${PORTNAME}/releases/download/v${PORTVERSION}/ \
 		LOCAL/mandree/
@@ -39,10 +39,10 @@ OPTIONS_SUB=	yes
 LARGE_STACK_DESC=	Enable sys-dependent large stack optimizations
 LARGE_STACK_CMAKE_BOOL=	IMATH_ENABLE_LARGE_STACK
 
-PYTHON_BUILD_DEPENDS=	${PYNUMPY}
+PYTHON_BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 PYTHON_LIB_DEPENDS=	${PY_BOOST} \
 			libboost_container.so:devel/boost-libs
-PYTHON_RUN_DEPENDS=	${PYNUMPY}
+PYTHON_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 PYTHON_USES=		python
 PYTHON_CMAKE_BOOL=	PYTHON
 
@@ -60,5 +60,11 @@ post-install:
 
 do-test:
 	cd ${BUILD_WRKSRC} && ctest -j ${MAKE_JOBS_NUMBER}
+
+verify-sigstore: ${DISTFILES}.sigstore.json
+	sigstore verify github --cert-identity https://github.com/AcademySoftwareFoundation/Imath/.github/workflows/release-sign.yml@refs/tags/v${PORTVERSION} ${DISTDIR}/${DIST_SUBDIR}/${DISTFILES} --bundle ${DISTFILES}.sigstore.json
+
+${DISTFILES}.sigstore.json:
+	${FETCH_CMD} https://github.com/AcademySoftwareFoundation/Imath/releases/download/v${PORTVERSION}/${DISTFILES}.sigstore.json
 
 .include <bsd.port.mk>

@@ -1,26 +1,26 @@
---- chrome/browser/ui/views/frame/system_menu_model_builder.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/ui/views/frame/system_menu_model_builder.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/frame/system_menu_model_builder.cc
-@@ -88,7 +88,7 @@ void SystemMenuModelBuilder::BuildMenu(ui::SimpleMenuM
+@@ -152,7 +152,7 @@ void SystemMenuModelBuilder::BuildSystemMenuForBrowser
+   }
+ #endif  // BUILDFLAG(IS_WIN)
  
- void SystemMenuModelBuilder::BuildSystemMenuForBrowserWindow(
-     ui::SimpleMenuModel* model) {
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   model->AddItemWithStringId(IDC_MINIMIZE_WINDOW, IDS_MINIMIZE_WINDOW_MENU);
-   model->AddItemWithStringId(IDC_MAXIMIZE_WINDOW, IDS_MAXIMIZE_WINDOW_MENU);
-   model->AddItemWithStringId(IDC_RESTORE_WINDOW, IDS_RESTORE_WINDOW_MENU);
-@@ -156,7 +156,7 @@ void SystemMenuModelBuilder::BuildSystemMenuForBrowser
-     model->AddSeparator(ui::NORMAL_SEPARATOR);
-     model->AddItemWithStringId(IDC_TASK_MANAGER_CONTEXT_MENU, IDS_TASK_MANAGER);
+   AddItemWithIconMaybe(model, IDC_MINIMIZE_WINDOW, IDS_MINIMIZE_WINDOW_MENU,
+                        views::kChromeMinimizeIcon);
+   AddItemWithIconMaybe(model, IDC_MAXIMIZE_WINDOW, IDS_MAXIMIZE_WINDOW_MENU,
+@@ -276,7 +276,7 @@ void SystemMenuModelBuilder::BuildSystemMenuForBrowser
+     model->AddItemWithStringId(IDC_TASK_MANAGER_CONTEXT_MENU,
+                                task_manager_string_id);
    }
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    model->AddSeparator(ui::NORMAL_SEPARATOR);
    bool supports_server_side_decorations = true;
  #if BUILDFLAG(IS_OZONE) && !BUILDFLAG(IS_CHROMEOS)
-@@ -231,7 +231,7 @@ void SystemMenuModelBuilder::BuildSystemMenuForAppOrPo
-     model->AddSeparator(ui::NORMAL_SEPARATOR);
-     model->AddItemWithStringId(IDC_TASK_MANAGER, IDS_TASK_MANAGER);
+@@ -368,7 +368,7 @@ void SystemMenuModelBuilder::BuildSystemMenuForAppOrPo
+ #endif
+     model->AddItemWithStringId(IDC_TASK_MANAGER, task_manager_string_id);
    }
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

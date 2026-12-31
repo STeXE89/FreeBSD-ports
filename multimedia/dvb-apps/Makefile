@@ -7,9 +7,9 @@ DISTNAME=	${PORTNAME}-3d43b280298c
 
 MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Linux DVB API applications and utilities
-WWW=		https://linuxtv.org/hg/dvb-apps/
+WWW=		https://www.linuxtv.org/wiki/index.php/LinuxTV_dvb-apps
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/COPYING.LGPL
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/dvb/version.h:multimedia/v4l_compat \

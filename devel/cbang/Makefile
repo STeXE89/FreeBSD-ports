@@ -1,13 +1,14 @@
 PORTNAME=	cbang
 PORTVERSION=	1.8.0
-PORTREVISION=	2
+PORTREVISION=	5
 CATEGORIES=	devel
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C! (cbang) is a library of cross-platform C++ utilities
 WWW=		https://cbang.org/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	boost-libs>0:devel/boost-libs
 LIB_DEPENDS=	libv8.so:lang/v8		\
@@ -19,13 +20,16 @@ LIB_DEPENDS=	libv8.so:lang/v8		\
 		libsnappy.so:archivers/snappy	\
 		libsysinfo.so:devel/libsysinfo	\
 		libleveldb.so:databases/leveldb
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}six>0:devel/py-six@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	CauldronDevelopmentLLC
 
-USES=		compiler:c++17-lang localbase mysql:client python:test scons	\
+USES=		compiler:c++20-lang cpe localbase mysql:client python:test scons	\
 		sqlite ssl
-USE_CXXSTD=	gnu++17
+CPE_VENDOR=	cauldrondevelopment
+USE_CXXSTD=	gnu++20
 USE_LDCONFIG=	yes
 
 OPTIONS_DEFINE=		DEBUG DOCS
@@ -36,7 +40,7 @@ MAKE_ARGS+=	cc="${CC}"	\
 		cxx="${CXX}"	\
 		ccflags="${CCFLAGS}"	\
 		cxxflags="${CXXFLAGS}"	\
-		cxxstd="c++17"	\
+		cxxstd="c++20"	\
 		libpath="/lib"	\
 		sharedlib=1	\
 		prefix="${STAGEDIR}${PREFIX}"	\

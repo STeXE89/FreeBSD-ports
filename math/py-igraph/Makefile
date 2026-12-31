@@ -1,6 +1,5 @@
 PORTNAME=	igraph
-DISTVERSION=	0.11.9
-PORTREVISION=	1
+DISTVERSION=	1.0.0
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,7 +22,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}texttable>=1.6.2:textproc/py-texttable@${PY_
 		${PYTHON_PKGNAMEPREFIX}cairocffi>0:graphics/py-cairocffi@${PY_FLAVOR}
 TEST_DEPENDS=	py.test:devel/py-pytest@${PY_FLAVOR}
 
-USES=		bison gnome pkgconfig python
+USES=		bison cpe gnome pkgconfig python
 USE_PYTHON=	distutils concurrent autoplist
 USE_GNOME=	libxml2
 

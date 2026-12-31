@@ -1,5 +1,6 @@
 PORTNAME=	moonlight-embedded
 DISTVERSION=	2.7.1
+PORTREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	https://github.com/moonlight-stream/moonlight-embedded/releases/download/v${DISTVERSION}/
 
@@ -21,10 +22,12 @@ LIB_DEPENDS=	libavahi-client.so:net/avahi-app \
 		libudev.so:devel/libudev-devd \
 		libuuid.so:misc/libuuid
 
-USES=		cmake localbase:ldflags perl5 pkgconfig sdl ssl tar:xz
+USES=		cmake cpe localbase:ldflags perl5 pkgconfig sdl ssl tar:xz
 USE_LDCONFIG=	yes
 USE_PERL5=	build
 USE_SDL=	sdl2
+CPE_VENDOR=	moonlight-stream
+CPE_PRODUCT=	moonlight_embedded
 
 CFLAGS+=	-DHAS_SOCKLEN_T=1 -I${LOCALBASE}/include/libepoll-shim/
 LDFLAGS+=	-lepoll-shim

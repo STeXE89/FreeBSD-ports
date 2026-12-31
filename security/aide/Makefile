@@ -1,5 +1,5 @@
 PORTNAME=	aide
-PORTVERSION=	0.19.2
+PORTVERSION=	0.19.4
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/aide/aide/releases/download/v${PORTVERSION}/
 
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libmhash.so:security/mhash \
 		libpcre2-8.so:devel/pcre2
 
-USES=		bison gmake localbase pkgconfig:build
+USES=		bison cpe gmake localbase pkgconfig:build
+CPE_VENDOR=	advanced_intrusion_detection_environment_project
+CPE_PRODUCT=	advanced_intrusion_detection_environment
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX= ${PREFIX}/share

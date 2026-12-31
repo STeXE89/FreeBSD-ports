@@ -1,5 +1,6 @@
 PORTNAME=	lief
-PORTVERSION=	0.17.5
+PORTVERSION=	0.17.6
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -15,11 +16,12 @@ BUILD_DEPENDS=	${LOCALBASE}/include/tcb/span.hpp:devel/span \
 		nanobind>=0:devel/nanobind \
 		nlohmann-json>=0:devel/nlohmann-json \
 		tl-expected>=0:devel/tl-expected \
-		utf8cpp>=0:devel/utf8cpp
-LIB_DEPENDS=	libmbedtls.so:security/mbedtls3 \
+		utf8cpp>=4.2.0:devel/utf8cpp
+LIB_DEPENDS=	libfmt.so:devel/libfmt \
+		libmbedtls.so:security/mbedtls3 \
 		libspdlog.so:devel/spdlog
 
-USES=		cmake:testing localbase:ldflags pkgconfig
+USES=		cmake:testing cpe localbase:ldflags pkgconfig
 
 CMAKE_OFF=	LIEF_ASAN \
 		LIEF_ASM \
@@ -71,9 +73,13 @@ CMAKE_ON=	BUILD_SHARED_LIBS \
 CMAKE_TESTING_ON=	\
 		LIEF_TESTS
 
+PLIST_SUB=	PORTVERSION=${PORTVERSION}
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	lief-project
 GH_PROJECT=	LIEF
+
+CPE_VENDOR=	lief-project
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|g' ${WRKSRC}/CMakeLists.txt

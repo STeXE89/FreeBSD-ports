@@ -1,5 +1,5 @@
 PORTNAME=	rails
-PORTVERSION=	8.0.4
+PORTVERSION=	8.0.5.2
 PORTREVISION=	1
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
@@ -72,7 +72,7 @@ USES=		cpe gem
 NO_ARCH=	yes
 
 CPE_VENDOR=	rubyonrails
-CPE_PRODUCT=	ruby_on_rails
+CPE_PRODUCT=	rails
 
 PORTSCOUT=	limit:^8\.0\.
 

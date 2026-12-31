@@ -1,5 +1,5 @@
-TIMESTAMP = 1770755327
-SHA256 (go/devel_go-wire/wire-v0.7.0/v0.7.0.mod) = 177ea8a26706ccf73b400398daec398a0e893567473d32db0945e5fc77d65409
-SIZE (go/devel_go-wire/wire-v0.7.0/v0.7.0.mod) = 278
-SHA256 (go/devel_go-wire/wire-v0.7.0/v0.7.0.zip) = 52caf8484835c9b71dba76963606ea4b801b6837422c3080f45a9e5f69b0f25d
-SIZE (go/devel_go-wire/wire-v0.7.0/v0.7.0.zip) = 256665
+TIMESTAMP = 1798502732
+SHA256 (go/devel_go-wire/wire-v1.5.0/v1.5.0.mod) = bfdf4241ae01ffede205a40014211c103dcbe46d4cca0f7238931fecd74c7a21
+SIZE (go/devel_go-wire/wire-v1.5.0/v1.5.0.mod) = 376
+SHA256 (go/devel_go-wire/wire-v1.5.0/v1.5.0.zip) = 41f8cbedf8d55fbd992d6a4f75dbb795f799cb4ea5af2cc7202170cf943bd634
+SIZE (go/devel_go-wire/wire-v1.5.0/v1.5.0.zip) = 1398263

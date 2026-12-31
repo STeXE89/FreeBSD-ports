@@ -42,7 +42,7 @@ _GST_VER=	${_GST_VER_DEFAULT}
 
 # When modifying _GST1_VERSION, run `make -C ${PORTSDIR}/multimedia/gstreamer1 makesum-all`
 # to update the distinfo files for the entire suite.
-_GST1_VERSION=		1.28.1
+_GST1_VERSION=		1.28.10
 _GST1_LIB_VER=		1.0
 _GST1_SOVERSION=	0.${_GST1_VERSION:R:E}${${_GST1_VERSION:E} > 9:?:0}${_GST1_VERSION:E}.0
 
@@ -62,14 +62,14 @@ _GST1_PLUGINS_multimedia=	aom assrender bad dash dts dv dvdread \
 			editing-services good hls libav libde265 \
 			mpeg2dec mpeg2enc mplex mm msdk openh264 resindvd \
 			rtsp-server rust smoothstreaming svtav1 theora ttml \
-			ugly v4l2 vaapi vpx webrtc x264 x265
+			ugly v4l2 vpx webrtc x264 x265
 _GST1_PLUGINS_net=	sctp srtp
 _GST1_PLUGINS_security=	dtls
 _GST1_PLUGINS_sysutils=	cdio
 _GST1_PLUGINS_textproc=	zxing
 _GST1_PLUGINS_www=	neon srt
 _GST1_PLUGINS_x11=	x ximagesrc
-_GST1_PLUGINS_x11-toolkits=	gtk pango qt5 qt6
+_GST1_PLUGINS_x11-toolkits=	gtk pango qt6
 
 #== Unversioned information
 
@@ -353,8 +353,6 @@ gst-rtsp-server_IMPL=	#
 
 gst-rust_PORT=		multimedia/gstreamer${_GST_VER}-plugins-rust
 gst-rust_IMPL=		#
-gst-rust_GST1_VERSION=	0.15.1
-gst-rust_VERSION=	${gst-rust_GST${_GST_VER}_VERSION}
 
 gst-smoothstreaming_PORT=	multimedia/gstreamer${_GST_VER}-plugins-smoothstreaming
 gst-smoothstreaming_IMPL=	bad
@@ -370,12 +368,6 @@ gst-ttml_IMPL=		bad
 
 gst-v4l2_PORT=		multimedia/gstreamer${_GST_VER}-plugins-v4l2
 gst-v4l2_IMPL=		good
-
-gst-vaapi_PORT=		multimedia/gstreamer${_GST_VER}-vaapi
-gst-vaapi_SUFFIX=	#
-gst-vaapi_IMPL=		#
-gst-vaapi_GST1_VERSION=	1.26.10
-gst-vaapi_VERSION=	${gst-vaapi_GST${_GST_VER}_VERSION}
 
 gst-vpx_PORT=		multimedia/gstreamer${_GST_VER}-plugins-vpx
 gst-vpx_IMPL=		good
@@ -435,9 +427,6 @@ gst-gtk_IMPL=		bad
 
 gst-pango_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-pango
 gst-pango_IMPL=		#
-
-gst-qt5_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-qt5
-gst-qt5_IMPL=		good
 
 gst-qt6_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-qt6
 gst-qt6_IMPL=		good

@@ -1,7 +1,6 @@
 PORTNAME=	onnx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.19.1
-PORTREVISION=	2
+DISTVERSION=	1.24.0
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,7 +15,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libprotobuf.so:devel/protobuf
 
-USES=		cmake:testing compiler:c++17-lang python:build
+USES=		cmake:testing compiler:c++17-lang cpe python:build
+
+CPE_VENDOR=	linuxfoundation
 
 USE_GITHUB=	yes
 
@@ -33,8 +34,9 @@ post-install:
 post-test:
 	cd ${BUILD_WRKSRC} && ./onnx_gtests
 
-# tests as of 1.19.1: (NOTE: tests require static build, so the CMAKE_ON=BUILD_SHARED_LIBS needs to be commented out)
-# [==========] 95 tests from 13 test suites ran. (18 ms total)
-# [  PASSED  ] 95 tests.
+# tests as of 1.24.0:
+# [----------] Global test environment tear-down
+# [==========] 170 tests from 20 test suites ran. (152 ms total)
+# [  PASSED  ] 170 tests.
 
 .include <bsd.port.mk>

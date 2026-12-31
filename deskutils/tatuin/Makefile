@@ -1,6 +1,6 @@
 PORTNAME=	tatuin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.26.0
+DISTVERSION=	0.27.0
 PORTREVISION=	2
 CATEGORIES=	deskutils
 
@@ -16,5 +16,9 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	panter-dsd
 
 PLIST_FILES=	bin/tatuin
+
+# Build with system OpenSSL instead of vendored one
+post-patch:
+	@${REINPLACE_CMD} -e '/openssl =/s/"vendored"//' ${WRKSRC}/Cargo.toml
 
 .include <bsd.port.mk>

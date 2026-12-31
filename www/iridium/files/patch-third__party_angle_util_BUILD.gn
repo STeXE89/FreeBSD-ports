@@ -1,6 +1,6 @@
---- third_party/angle/util/BUILD.gn.orig	2025-12-10 15:04:57 UTC
+--- third_party/angle/util/BUILD.gn.orig	2026-11-17 21:17:00 UTC
 +++ third_party/angle/util/BUILD.gn
-@@ -334,7 +334,7 @@ foreach(is_shared_library,
+@@ -351,7 +351,7 @@ foreach(is_shared_library,
      ]
      libs = []
  

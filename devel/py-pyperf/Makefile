@@ -1,12 +1,13 @@
 PORTNAME=	pyperf
-PORTVERSION=	2.10.0
+PORTVERSION=	2.11.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Run and analyze benchmarks
-WWW=		https://github.com/psf/pyperf
+WWW=		https://pyperf.readthedocs.io/en/latest/ \
+		https://github.com/psf/pyperf
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING

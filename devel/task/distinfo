@@ -1,5 +1,5 @@
-TIMESTAMP = 1773645658
-SHA256 (go/devel_task/task-v3.49.1/v3.49.1.mod) = ae9afb11a447746f917a23dde81b75bd983cf1a45dbb84af1089210771715e07
-SIZE (go/devel_task/task-v3.49.1/v3.49.1.mod) = 7050
-SHA256 (go/devel_task/task-v3.49.1/v3.49.1.zip) = c56ebfa4a564355c08430775b4a6ab6aa4d90d4454c4e4690a34513bdca53c14
-SIZE (go/devel_task/task-v3.49.1/v3.49.1.zip) = 835283
+TIMESTAMP = 1796169163
+SHA256 (go/devel_task/task-v3.55.0/v3.55.0.mod) = 04c39330342977df4de31b4500afcd386208a9a9091c986d19a4b110eb238685
+SIZE (go/devel_task/task-v3.55.0/v3.55.0.mod) = 6652
+SHA256 (go/devel_task/task-v3.55.0/v3.55.0.zip) = d218ed3c6b58f73d9ae08d53b39ef687ecec5af449b75a4145ab62b440cc56e4
+SIZE (go/devel_task/task-v3.55.0/v3.55.0.zip) = 1242770

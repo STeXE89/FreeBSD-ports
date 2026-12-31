@@ -43,7 +43,7 @@ CONFIGURE_ENV=	PORTSDIR=${PORTSDIR}
 CFLAGS+=	-I${TCL_INCLUDEDIR} \
 		-I${LOCALBASE}/include
 
-TK_VERSION=	8.6.17
+TK_VERSION=	8.6.18
 TK_VER=		${TK_VERSION:R}
 TK_RC=
 SHORT_TK_VER=	${TK_VER:S/.//}
@@ -71,5 +71,9 @@ post-patch:
 post-test:
 	${ECHO_CMD} "package require Tk" | tclsh${TK_VER}
 	${ECHO_CMD} "load libtk${SHORT_TK_VER}.so" | tclsh${TK_VER}
+
+USES+=		cpe
+CPE_VENDOR=	tcl
+CPE_PRODUCT=	tcl\/tk
 
 .include <bsd.port.mk>

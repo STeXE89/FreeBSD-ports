@@ -1,6 +1,6 @@
---- pdf/pdfium/pdfium_engine.cc.orig	2026-02-11 09:05:39 UTC
+--- pdf/pdfium/pdfium_engine.cc.orig	2026-11-11 14:44:17 UTC
 +++ pdf/pdfium/pdfium_engine.cc
-@@ -119,7 +119,7 @@
+@@ -133,7 +133,7 @@
  #include "ui/accessibility/ax_features.mojom-features.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "pdf/pdfium/pdfium_font_linux.h"
  #endif
  
-@@ -636,7 +636,7 @@ void InitializeSDK(bool enable_v8,
+@@ -1013,7 +1013,7 @@ void InitializeSDK(bool enable_v8,
  
    FPDF_InitLibraryWithConfig(&config);
  

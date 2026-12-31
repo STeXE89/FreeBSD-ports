@@ -1,6 +1,6 @@
---- content/public/common/content_switches.cc.orig	2026-03-13 06:02:14 UTC
+--- content/public/common/content_switches.cc.orig	2026-11-19 12:25:27 UTC
 +++ content/public/common/content_switches.cc
-@@ -355,6 +355,8 @@ const char kEnableIsolatedWebAppsInRenderer[] =
+@@ -354,6 +354,8 @@ const char kEnableIsolatedWebAppsInRenderer[] =
  // builds.
  const char kEnableLogging[]                 = "enable-logging";
  
@@ -9,7 +9,7 @@
  // Enables the type, downlinkMax attributes of the NetInfo API. Also, enables
  // triggering of change attribute of the NetInfo API when there is a change in
  // the connection type.
-@@ -942,7 +944,7 @@ const char kPreventResizingContentsForTesting[] =
+@@ -935,7 +937,7 @@ const char kPreventResizingContentsForTesting[] =
      "prevent-resizing-contents-for-testing";
  #endif
  

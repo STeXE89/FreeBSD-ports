@@ -1,5 +1,5 @@
-TIMESTAMP = 1774189437
-SHA256 (go/sysutils_eksctl/eksctl-v0.224.0/v0.224.0.mod) = 579ad9c7c7d9b2404d7ac897af8b3049c95e67d02b4a44e9337c2cdbfaa4c036
-SIZE (go/sysutils_eksctl/eksctl-v0.224.0/v0.224.0.mod) = 25628
-SHA256 (go/sysutils_eksctl/eksctl-v0.224.0/v0.224.0.zip) = 7c4603a0951a657b9bbbf08f8eb4f16d285c5961ac6e8ff8e4b8437cf14cd4d4
-SIZE (go/sysutils_eksctl/eksctl-v0.224.0/v0.224.0.zip) = 13973118
+TIMESTAMP = 1798049449
+SHA256 (go/sysutils_eksctl/eksctl-v0.234.0/v0.234.0.mod) = 538b25731caaa27be6225589def4942359ea7c0f9a6d0e0a8e7226a0404c7536
+SIZE (go/sysutils_eksctl/eksctl-v0.234.0/v0.234.0.mod) = 25075
+SHA256 (go/sysutils_eksctl/eksctl-v0.234.0/v0.234.0.zip) = c214e8ab1f731d0700df1fa9b4919de4f0cbac7871669c65550074240498050e
+SIZE (go/sysutils_eksctl/eksctl-v0.234.0/v0.234.0.zip) = 14277584

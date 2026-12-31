@@ -1,5 +1,7 @@
-TIMESTAMP = 1760285357
-SHA256 (go/graphics_gowall/gowall-v0.2.3/v0.2.3.mod) = 7a4f2e628182dc4e3bec87f4f1fef9f399fa8d744220297b7b17dfe6835f338c
-SIZE (go/graphics_gowall/gowall-v0.2.3/v0.2.3.mod) = 2289
-SHA256 (go/graphics_gowall/gowall-v0.2.3/v0.2.3.zip) = 3bdff68aad21129c387d7720fc5f7474fd89b8e20d514e10141dae20e6873342
-SIZE (go/graphics_gowall/gowall-v0.2.3/v0.2.3.zip) = 3410684
+TIMESTAMP = 1797624911
+SHA256 (go/graphics_gowall/gowall-v0.2.5/v0.2.5.mod) = e2f010f52aed834ade2acbeb6450475f0c9fdfdf98cbba47b8ed04bfa5a34248
+SIZE (go/graphics_gowall/gowall-v0.2.5/v0.2.5.mod) = 2671
+SHA256 (go/graphics_gowall/gowall-v0.2.5/v0.2.5.zip) = 3bf8d67317911a83383ddf5b51bce8066795ff7e732aca1c6f94b2391446d6da
+SIZE (go/graphics_gowall/gowall-v0.2.5/v0.2.5.zip) = 3522162
+SHA256 (go/graphics_gowall/gowall-v0.2.5/42ba57aa9d3b0c516e166641e8fa7dcd5017ce1e.patch) = f57c4221b50f558a34db20a5519fbb1f32c9a6c66cfe201b11dd12d3a01913a8
+SIZE (go/graphics_gowall/gowall-v0.2.5/42ba57aa9d3b0c516e166641e8fa7dcd5017ce1e.patch) = 3173

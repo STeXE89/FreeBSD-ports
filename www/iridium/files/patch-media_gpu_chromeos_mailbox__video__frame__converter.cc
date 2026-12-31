@@ -1,6 +1,6 @@
---- media/gpu/chromeos/mailbox_video_frame_converter.cc.orig	2026-02-16 10:45:29 UTC
+--- media/gpu/chromeos/mailbox_video_frame_converter.cc.orig	2026-11-17 21:17:00 UTC
 +++ media/gpu/chromeos/mailbox_video_frame_converter.cc
-@@ -224,7 +224,7 @@ MailboxVideoFrameConverter::GenerateSharedImage(
+@@ -229,7 +229,7 @@ MailboxVideoFrameConverter::GenerateSharedImage(
                             VideoPixelFormatToString(origin_frame->format()));
      return nullptr;
    }

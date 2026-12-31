@@ -1,5 +1,5 @@
 PORTNAME=	gstreamer1-plugins-rust
-DISTVERSION=	${gst-rust_VERSION}
+DISTVERSION=	${_GST_VERSION}
 PORTREVISION=	1
 CATEGORIES=	multimedia
 
@@ -13,14 +13,15 @@ LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 LICENSE_FILE_MPL20=	${WRKSRC}/LICENSE-MPL-2.0
 
-BUILD_DEPENDS=	cargo-cbuild:devel/cargo-c \
-		${PY_TOMLI}
+BUILD_DEPENDS=	cargo-cbuild:devel/cargo-c
 
-USES=		cargo gnome gstreamer meson pkgconfig python:build shebangfix ssl
+USES=		cargo gnome gstreamer llvm:build,noexport meson \
+		pkgconfig python:build shebangfix ssl
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.freedesktop.org
 GL_ACCOUNT=	gstreamer
 GL_PROJECT=	gst-plugins-rs
+GL_TAGNAME=	gstreamer-${DISTVERSION}
 USE_GNOME=	glib20
 USE_GSTREAMER=	webrtc
 

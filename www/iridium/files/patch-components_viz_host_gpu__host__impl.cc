@@ -1,6 +1,6 @@
---- components/viz/host/gpu_host_impl.cc.orig	2026-02-16 10:45:29 UTC
+--- components/viz/host/gpu_host_impl.cc.orig	2026-11-17 21:17:00 UTC
 +++ components/viz/host/gpu_host_impl.cc
-@@ -159,7 +159,7 @@ GpuHostImpl::GpuHostImpl(Delegate* delegate,
+@@ -172,7 +172,7 @@ GpuHostImpl::GpuHostImpl(Delegate* delegate,
        mojom::GpuServiceCreationParams::New();
  #if BUILDFLAG(IS_OZONE)
  

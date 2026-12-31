@@ -1,11 +1,10 @@
 PORTNAME=	jsonlite
-DISTVERSION=	2.0.0
+DISTVERSION=	2.1.0
 CATEGORIES=	converters
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	uzsolt@FreeBSD.org
 COMMENT=	Robust, High Performance JSON Parser and Generator for R
-WWW=		https://cran.r-project.org/web/packages/jsonlite/
 
 LICENSE=	MIT
 

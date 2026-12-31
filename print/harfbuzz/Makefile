@@ -1,6 +1,6 @@
 PORTNAME=	harfbuzz
-DISTVERSION=	13.1.1
-PORTREVISION?=	0
+DISTVERSION=	15.2.0
+PORTREVISION?=	1
 CATEGORIES=	print
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -12,7 +12,8 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
-		libgraphite2.so:graphics/graphite2
+		libgraphite2.so:graphics/graphite2 \
+		libpng16.so:graphics/png
 
 USES=		compiler:c++11-lib cpe gnome meson \
 		pkgconfig python:build shebangfix tar:xz
@@ -23,6 +24,7 @@ USE_LDCONFIG=	yes
 
 MESON_ARGS=	-Dgraphite2=enabled \
 		-Dchafa=disabled \
+		-Dgpu=disabled \
 		-Dtests=disabled
 
 PLIST_SUB+=	LIBVER=0.6${DISTVERSION:S|.||g}.0

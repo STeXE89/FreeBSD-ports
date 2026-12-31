@@ -1,29 +1,29 @@
---- chrome/browser/ui/browser_window/public/browser_window_features.h.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/ui/browser_window/public/browser_window_features.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/browser_window/public/browser_window_features.h
-@@ -109,7 +109,7 @@ class PinInfoBarController;
- }  // namespace default_browser
+@@ -129,7 +129,7 @@ class ZoomBubbleManager;
+ class WindowsTaskbarIconUpdater;
  #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  class ProfileCustomizationBubbleSyncController;
- namespace session_restore_infobar {
- class SessionRestoreInfobarController;
-@@ -457,7 +457,7 @@ class BrowserWindowFeatures {
-     return browser_select_file_dialog_controller_.get();
-   }
+ #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+ 
+@@ -218,7 +218,7 @@ class PdfInfoBarController;
+ }  // namespace pdf::infobar
+ #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   ProfileCustomizationBubbleSyncController*
-   profile_customization_bubble_sync_controller() {
-     return profile_customization_bubble_sync_controller_.get();
-@@ -647,7 +647,7 @@ class BrowserWindowFeatures {
-   std::unique_ptr<BrowserSelectFileDialogController>
-       browser_select_file_dialog_controller_;
+ namespace session_restore_infobar {
+ class SessionRestoreInfobarController;
+ }  // namespace session_restore_infobar
+@@ -528,7 +528,7 @@ class BrowserWindowFeatures {
+       pin_infobar_controller_;
+ #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    std::unique_ptr<ProfileCustomizationBubbleSyncController>
        profile_customization_bubble_sync_controller_;
- 
+   std::unique_ptr<session_restore_infobar::SessionRestoreInfobarController>

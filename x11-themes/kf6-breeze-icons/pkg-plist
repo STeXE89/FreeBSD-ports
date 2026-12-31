@@ -300,6 +300,8 @@ share/icons/breeze-dark/actions/16/chronometer-symbolic.svg
 share/icons/breeze-dark/actions/16/chronometer.svg
 share/icons/breeze-dark/actions/16/circular-arrow-shape-symbolic.svg
 share/icons/breeze-dark/actions/16/circular-arrow-shape.svg
+share/icons/breeze-dark/actions/16/city-symbolic.svg
+share/icons/breeze-dark/actions/16/city.svg
 share/icons/breeze-dark/actions/16/class-or-package-symbolic.svg
 share/icons/breeze-dark/actions/16/class-or-package.svg
 share/icons/breeze-dark/actions/16/class-symbolic.svg
@@ -394,6 +396,10 @@ share/icons/breeze-dark/actions/16/contents-symbolic.svg
 share/icons/breeze-dark/actions/16/contents.svg
 share/icons/breeze-dark/actions/16/convert-symbolic.svg
 share/icons/breeze-dark/actions/16/convert.svg
+share/icons/breeze-dark/actions/16/country-state-symbolic.svg
+share/icons/breeze-dark/actions/16/country-state.svg
+share/icons/breeze-dark/actions/16/country-symbolic.svg
+share/icons/breeze-dark/actions/16/country.svg
 share/icons/breeze-dark/actions/16/createpath-symbolic.svg
 share/icons/breeze-dark/actions/16/createpath.svg
 share/icons/breeze-dark/actions/16/cross-shape-symbolic.svg
@@ -1536,8 +1542,6 @@ share/icons/breeze-dark/actions/16/im-ban-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/16/im-ban-kick-user.svg
 share/icons/breeze-dark/actions/16/im-ban-user-symbolic.svg
 share/icons/breeze-dark/actions/16/im-ban-user.svg
-share/icons/breeze-dark/actions/16/im-facebook-symbolic.svg
-share/icons/breeze-dark/actions/16/im-facebook.svg
 share/icons/breeze-dark/actions/16/im-icq-symbolic.svg
 share/icons/breeze-dark/actions/16/im-icq.svg
 share/icons/breeze-dark/actions/16/im-identi.ca-symbolic.svg
@@ -1550,14 +1554,12 @@ share/icons/breeze-dark/actions/16/im-jabber-symbolic.svg
 share/icons/breeze-dark/actions/16/im-jabber.svg
 share/icons/breeze-dark/actions/16/im-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/16/im-kick-user.svg
+share/icons/breeze-dark/actions/16/im-mastodon-symbolic.svg
+share/icons/breeze-dark/actions/16/im-mastodon.svg
+share/icons/breeze-dark/actions/16/im-matrix-symbolic.svg
+share/icons/breeze-dark/actions/16/im-matrix.svg
 share/icons/breeze-dark/actions/16/im-msn-symbolic.svg
 share/icons/breeze-dark/actions/16/im-msn.svg
-share/icons/breeze-dark/actions/16/im-qq-symbolic.svg
-share/icons/breeze-dark/actions/16/im-qq.svg
-share/icons/breeze-dark/actions/16/im-skype-symbolic.svg
-share/icons/breeze-dark/actions/16/im-skype.svg
-share/icons/breeze-dark/actions/16/im-twitter-symbolic.svg
-share/icons/breeze-dark/actions/16/im-twitter.svg
 share/icons/breeze-dark/actions/16/im-user-away-symbolic.svg
 share/icons/breeze-dark/actions/16/im-user-away.svg
 share/icons/breeze-dark/actions/16/im-user-busy-symbolic.svg
@@ -1570,8 +1572,6 @@ share/icons/breeze-dark/actions/16/im-user-symbolic.svg
 share/icons/breeze-dark/actions/16/im-user.svg
 share/icons/breeze-dark/actions/16/im-yahoo-symbolic.svg
 share/icons/breeze-dark/actions/16/im-yahoo.svg
-share/icons/breeze-dark/actions/16/im-youtube-symbolic.svg
-share/icons/breeze-dark/actions/16/im-youtube.svg
 share/icons/breeze-dark/actions/16/image-crop-symbolic.svg
 share/icons/breeze-dark/actions/16/image-flip-horizontal-symbolic.svg
 share/icons/breeze-dark/actions/16/image-flip-vertical-symbolic.svg
@@ -1689,6 +1689,7 @@ share/icons/breeze-dark/actions/16/keyframe-record.svg
 share/icons/breeze-dark/actions/16/keyframe-remove-symbolic.svg
 share/icons/breeze-dark/actions/16/keyframe-remove.svg
 share/icons/breeze-dark/actions/16/keyframe-symbolic.svg
+share/icons/breeze-dark/actions/16/keyframe-warn.svg
 share/icons/breeze-dark/actions/16/keyframe.svg
 share/icons/breeze-dark/actions/16/kmousetool_off-symbolic.svg
 share/icons/breeze-dark/actions/16/kmousetool_off.svg
@@ -1860,6 +1861,10 @@ share/icons/breeze-dark/actions/16/lighttable-symbolic.svg
 share/icons/breeze-dark/actions/16/lighttable.svg
 share/icons/breeze-dark/actions/16/lighttableadd-symbolic.svg
 share/icons/breeze-dark/actions/16/lighttableadd.svg
+share/icons/breeze-dark/actions/16/like-liked-symbolic.svg
+share/icons/breeze-dark/actions/16/like-liked.svg
+share/icons/breeze-dark/actions/16/like-symbolic.svg
+share/icons/breeze-dark/actions/16/like.svg
 share/icons/breeze-dark/actions/16/lines-connector-symbolic.svg
 share/icons/breeze-dark/actions/16/lines-connector.svg
 share/icons/breeze-dark/actions/16/link-symbolic.svg
@@ -1992,6 +1997,9 @@ share/icons/breeze-dark/actions/16/mark-location-symbolic.svg
 share/icons/breeze-dark/actions/16/mark-location.svg
 share/icons/breeze-dark/actions/16/markasblank-symbolic.svg
 share/icons/breeze-dark/actions/16/markasblank.svg
+share/icons/breeze-dark/actions/16/mask-alpha.svg
+share/icons/breeze-dark/actions/16/mask-invert.svg
+share/icons/breeze-dark/actions/16/mask-luma.svg
 share/icons/breeze-dark/actions/16/math0-symbolic.svg
 share/icons/breeze-dark/actions/16/math0.svg
 share/icons/breeze-dark/actions/16/math1-symbolic.svg
@@ -2319,6 +2327,8 @@ share/icons/breeze-dark/actions/16/page-simple-symbolic.svg
 share/icons/breeze-dark/actions/16/page-simple.svg
 share/icons/breeze-dark/actions/16/page-zoom-symbolic.svg
 share/icons/breeze-dark/actions/16/page-zoom.svg
+share/icons/breeze-dark/actions/16/paint-gradient-conic-symbolic.svg
+share/icons/breeze-dark/actions/16/paint-gradient-conic.svg
 share/icons/breeze-dark/actions/16/paint-gradient-linear-symbolic.svg
 share/icons/breeze-dark/actions/16/paint-gradient-linear.svg
 share/icons/breeze-dark/actions/16/paint-gradient-radial-symbolic.svg
@@ -3496,6 +3506,7 @@ share/icons/breeze-dark/actions/16/window-close-symbolic.svg
 share/icons/breeze-dark/actions/16/window-close.svg
 share/icons/breeze-dark/actions/16/window-duplicate-symbolic.svg
 share/icons/breeze-dark/actions/16/window-duplicate.svg
+share/icons/breeze-dark/actions/16/window-focus.svg
 share/icons/breeze-dark/actions/16/window-keep-above-symbolic.svg
 share/icons/breeze-dark/actions/16/window-keep-above.svg
 share/icons/breeze-dark/actions/16/window-keep-below-symbolic.svg
@@ -3933,6 +3944,8 @@ share/icons/breeze-dark/actions/22/chronometer-symbolic.svg
 share/icons/breeze-dark/actions/22/chronometer.svg
 share/icons/breeze-dark/actions/22/circular-arrow-shape-symbolic.svg
 share/icons/breeze-dark/actions/22/circular-arrow-shape.svg
+share/icons/breeze-dark/actions/22/city-symbolic.svg
+share/icons/breeze-dark/actions/22/city.svg
 share/icons/breeze-dark/actions/22/class-or-package-symbolic.svg
 share/icons/breeze-dark/actions/22/class-or-package.svg
 share/icons/breeze-dark/actions/22/class-symbolic.svg
@@ -4039,6 +4052,10 @@ share/icons/breeze-dark/actions/22/coordinate-symbolic.svg
 share/icons/breeze-dark/actions/22/coordinate.svg
 share/icons/breeze-dark/actions/22/copy-coordinates-symbolic.svg
 share/icons/breeze-dark/actions/22/copy-coordinates.svg
+share/icons/breeze-dark/actions/22/country-state-symbolic.svg
+share/icons/breeze-dark/actions/22/country-state.svg
+share/icons/breeze-dark/actions/22/country-symbolic.svg
+share/icons/breeze-dark/actions/22/country.svg
 share/icons/breeze-dark/actions/22/createpath-symbolic.svg
 share/icons/breeze-dark/actions/22/createpath.svg
 share/icons/breeze-dark/actions/22/cross-shape-symbolic.svg
@@ -5220,14 +5237,6 @@ share/icons/breeze-dark/actions/22/im-ban-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/22/im-ban-kick-user.svg
 share/icons/breeze-dark/actions/22/im-ban-user-symbolic.svg
 share/icons/breeze-dark/actions/22/im-ban-user.svg
-share/icons/breeze-dark/actions/22/im-facebook-symbolic.svg
-share/icons/breeze-dark/actions/22/im-facebook.svg
-share/icons/breeze-dark/actions/22/im-gadugadu-symbolic.svg
-share/icons/breeze-dark/actions/22/im-gadugadu.svg
-share/icons/breeze-dark/actions/22/im-google-symbolic.svg
-share/icons/breeze-dark/actions/22/im-google-talk-symbolic.svg
-share/icons/breeze-dark/actions/22/im-google-talk.svg
-share/icons/breeze-dark/actions/22/im-google.svg
 share/icons/breeze-dark/actions/22/im-icq-symbolic.svg
 share/icons/breeze-dark/actions/22/im-icq.svg
 share/icons/breeze-dark/actions/22/im-identi.ca-symbolic.svg
@@ -5240,14 +5249,12 @@ share/icons/breeze-dark/actions/22/im-jabber-symbolic.svg
 share/icons/breeze-dark/actions/22/im-jabber.svg
 share/icons/breeze-dark/actions/22/im-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/22/im-kick-user.svg
+share/icons/breeze-dark/actions/22/im-mastodon-symbolic.svg
+share/icons/breeze-dark/actions/22/im-mastodon.svg
+share/icons/breeze-dark/actions/22/im-matrix-symbolic.svg
+share/icons/breeze-dark/actions/22/im-matrix.svg
 share/icons/breeze-dark/actions/22/im-msn-symbolic.svg
 share/icons/breeze-dark/actions/22/im-msn.svg
-share/icons/breeze-dark/actions/22/im-qq-symbolic.svg
-share/icons/breeze-dark/actions/22/im-qq.svg
-share/icons/breeze-dark/actions/22/im-skype-symbolic.svg
-share/icons/breeze-dark/actions/22/im-skype.svg
-share/icons/breeze-dark/actions/22/im-twitter-symbolic.svg
-share/icons/breeze-dark/actions/22/im-twitter.svg
 share/icons/breeze-dark/actions/22/im-user-away-symbolic.svg
 share/icons/breeze-dark/actions/22/im-user-away.svg
 share/icons/breeze-dark/actions/22/im-user-busy-symbolic.svg
@@ -5260,8 +5267,6 @@ share/icons/breeze-dark/actions/22/im-user-symbolic.svg
 share/icons/breeze-dark/actions/22/im-user.svg
 share/icons/breeze-dark/actions/22/im-yahoo-symbolic.svg
 share/icons/breeze-dark/actions/22/im-yahoo.svg
-share/icons/breeze-dark/actions/22/im-youtube-symbolic.svg
-share/icons/breeze-dark/actions/22/im-youtube.svg
 share/icons/breeze-dark/actions/22/imagecomment-symbolic.svg
 share/icons/breeze-dark/actions/22/imagecomment.svg
 share/icons/breeze-dark/actions/22/info-symbolic.svg
@@ -5403,6 +5408,7 @@ share/icons/breeze-dark/actions/22/keyframe-record.svg
 share/icons/breeze-dark/actions/22/keyframe-remove-symbolic.svg
 share/icons/breeze-dark/actions/22/keyframe-remove.svg
 share/icons/breeze-dark/actions/22/keyframe-symbolic.svg
+share/icons/breeze-dark/actions/22/keyframe-warn.svg
 share/icons/breeze-dark/actions/22/keyframe.svg
 share/icons/breeze-dark/actions/22/kmousetool_off-symbolic.svg
 share/icons/breeze-dark/actions/22/kmousetool_off.svg
@@ -5676,6 +5682,10 @@ share/icons/breeze-dark/actions/22/lighttable-symbolic.svg
 share/icons/breeze-dark/actions/22/lighttable.svg
 share/icons/breeze-dark/actions/22/lighttableadd-symbolic.svg
 share/icons/breeze-dark/actions/22/lighttableadd.svg
+share/icons/breeze-dark/actions/22/like-liked-symbolic.svg
+share/icons/breeze-dark/actions/22/like-liked.svg
+share/icons/breeze-dark/actions/22/like-symbolic.svg
+share/icons/breeze-dark/actions/22/like.svg
 share/icons/breeze-dark/actions/22/lilypond-symbolic.svg
 share/icons/breeze-dark/actions/22/lilypond.svg
 share/icons/breeze-dark/actions/22/linear-symbolic.svg
@@ -5810,6 +5820,9 @@ share/icons/breeze-dark/actions/22/map-mercator-symbolic.svg
 share/icons/breeze-dark/actions/22/map-mercator.svg
 share/icons/breeze-dark/actions/22/markasblank-symbolic.svg
 share/icons/breeze-dark/actions/22/markasblank.svg
+share/icons/breeze-dark/actions/22/mask-alpha.svg
+share/icons/breeze-dark/actions/22/mask-invert.svg
+share/icons/breeze-dark/actions/22/mask-luma.svg
 share/icons/breeze-dark/actions/22/math0-symbolic.svg
 share/icons/breeze-dark/actions/22/math0.svg
 share/icons/breeze-dark/actions/22/mathmode-symbolic.svg
@@ -6146,6 +6159,8 @@ share/icons/breeze-dark/actions/22/page-simple-symbolic.svg
 share/icons/breeze-dark/actions/22/page-simple.svg
 share/icons/breeze-dark/actions/22/page-zoom-symbolic.svg
 share/icons/breeze-dark/actions/22/page-zoom.svg
+share/icons/breeze-dark/actions/22/paint-gradient-conic-symbolic.svg
+share/icons/breeze-dark/actions/22/paint-gradient-conic.svg
 share/icons/breeze-dark/actions/22/paint-none-symbolic.svg
 share/icons/breeze-dark/actions/22/paint-none.svg
 share/icons/breeze-dark/actions/22/panel-fit-height.svg
@@ -7402,6 +7417,7 @@ share/icons/breeze-dark/actions/22/window-close-symbolic.svg
 share/icons/breeze-dark/actions/22/window-close.svg
 share/icons/breeze-dark/actions/22/window-duplicate-symbolic.svg
 share/icons/breeze-dark/actions/22/window-duplicate.svg
+share/icons/breeze-dark/actions/22/window-focus.svg
 share/icons/breeze-dark/actions/22/window-keep-above-symbolic.svg
 share/icons/breeze-dark/actions/22/window-keep-above.svg
 share/icons/breeze-dark/actions/22/window-keep-below-symbolic.svg
@@ -7835,6 +7851,8 @@ share/icons/breeze-dark/actions/24/chronometer-symbolic.svg
 share/icons/breeze-dark/actions/24/chronometer.svg
 share/icons/breeze-dark/actions/24/circular-arrow-shape-symbolic.svg
 share/icons/breeze-dark/actions/24/circular-arrow-shape.svg
+share/icons/breeze-dark/actions/24/city-symbolic.svg
+share/icons/breeze-dark/actions/24/city.svg
 share/icons/breeze-dark/actions/24/class-or-package-symbolic.svg
 share/icons/breeze-dark/actions/24/class-or-package.svg
 share/icons/breeze-dark/actions/24/class-symbolic.svg
@@ -7941,6 +7959,10 @@ share/icons/breeze-dark/actions/24/coordinate-symbolic.svg
 share/icons/breeze-dark/actions/24/coordinate.svg
 share/icons/breeze-dark/actions/24/copy-coordinates-symbolic.svg
 share/icons/breeze-dark/actions/24/copy-coordinates.svg
+share/icons/breeze-dark/actions/24/country-state-symbolic.svg
+share/icons/breeze-dark/actions/24/country-state.svg
+share/icons/breeze-dark/actions/24/country-symbolic.svg
+share/icons/breeze-dark/actions/24/country.svg
 share/icons/breeze-dark/actions/24/createpath-symbolic.svg
 share/icons/breeze-dark/actions/24/createpath.svg
 share/icons/breeze-dark/actions/24/cross-shape-symbolic.svg
@@ -9122,14 +9144,6 @@ share/icons/breeze-dark/actions/24/im-ban-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/24/im-ban-kick-user.svg
 share/icons/breeze-dark/actions/24/im-ban-user-symbolic.svg
 share/icons/breeze-dark/actions/24/im-ban-user.svg
-share/icons/breeze-dark/actions/24/im-facebook-symbolic.svg
-share/icons/breeze-dark/actions/24/im-facebook.svg
-share/icons/breeze-dark/actions/24/im-gadugadu-symbolic.svg
-share/icons/breeze-dark/actions/24/im-gadugadu.svg
-share/icons/breeze-dark/actions/24/im-google-symbolic.svg
-share/icons/breeze-dark/actions/24/im-google-talk-symbolic.svg
-share/icons/breeze-dark/actions/24/im-google-talk.svg
-share/icons/breeze-dark/actions/24/im-google.svg
 share/icons/breeze-dark/actions/24/im-icq-symbolic.svg
 share/icons/breeze-dark/actions/24/im-icq.svg
 share/icons/breeze-dark/actions/24/im-identi.ca-symbolic.svg
@@ -9142,14 +9156,12 @@ share/icons/breeze-dark/actions/24/im-jabber-symbolic.svg
 share/icons/breeze-dark/actions/24/im-jabber.svg
 share/icons/breeze-dark/actions/24/im-kick-user-symbolic.svg
 share/icons/breeze-dark/actions/24/im-kick-user.svg
+share/icons/breeze-dark/actions/24/im-mastodon-symbolic.svg
+share/icons/breeze-dark/actions/24/im-mastodon.svg
+share/icons/breeze-dark/actions/24/im-matrix-symbolic.svg
+share/icons/breeze-dark/actions/24/im-matrix.svg
 share/icons/breeze-dark/actions/24/im-msn-symbolic.svg
 share/icons/breeze-dark/actions/24/im-msn.svg
-share/icons/breeze-dark/actions/24/im-qq-symbolic.svg
-share/icons/breeze-dark/actions/24/im-qq.svg
-share/icons/breeze-dark/actions/24/im-skype-symbolic.svg
-share/icons/breeze-dark/actions/24/im-skype.svg
-share/icons/breeze-dark/actions/24/im-twitter-symbolic.svg
-share/icons/breeze-dark/actions/24/im-twitter.svg
 share/icons/breeze-dark/actions/24/im-user-away-symbolic.svg
 share/icons/breeze-dark/actions/24/im-user-away.svg
 share/icons/breeze-dark/actions/24/im-user-busy-symbolic.svg
@@ -9162,8 +9174,6 @@ share/icons/breeze-dark/actions/24/im-user-symbolic.svg
 share/icons/breeze-dark/actions/24/im-user.svg
 share/icons/breeze-dark/actions/24/im-yahoo-symbolic.svg
 share/icons/breeze-dark/actions/24/im-yahoo.svg
-share/icons/breeze-dark/actions/24/im-youtube-symbolic.svg
-share/icons/breeze-dark/actions/24/im-youtube.svg
 share/icons/breeze-dark/actions/24/imagecomment-symbolic.svg
 share/icons/breeze-dark/actions/24/imagecomment.svg
 share/icons/breeze-dark/actions/24/info-symbolic.svg
@@ -9305,6 +9315,7 @@ share/icons/breeze-dark/actions/24/keyframe-record.svg
 share/icons/breeze-dark/actions/24/keyframe-remove-symbolic.svg
 share/icons/breeze-dark/actions/24/keyframe-remove.svg
 share/icons/breeze-dark/actions/24/keyframe-symbolic.svg
+share/icons/breeze-dark/actions/24/keyframe-warn.svg
 share/icons/breeze-dark/actions/24/keyframe.svg
 share/icons/breeze-dark/actions/24/kmousetool_off-symbolic.svg
 share/icons/breeze-dark/actions/24/kmousetool_off.svg
@@ -9578,6 +9589,10 @@ share/icons/breeze-dark/actions/24/lighttable-symbolic.svg
 share/icons/breeze-dark/actions/24/lighttable.svg
 share/icons/breeze-dark/actions/24/lighttableadd-symbolic.svg
 share/icons/breeze-dark/actions/24/lighttableadd.svg
+share/icons/breeze-dark/actions/24/like-liked-symbolic.svg
+share/icons/breeze-dark/actions/24/like-liked.svg
+share/icons/breeze-dark/actions/24/like-symbolic.svg
+share/icons/breeze-dark/actions/24/like.svg
 share/icons/breeze-dark/actions/24/lilypond-symbolic.svg
 share/icons/breeze-dark/actions/24/lilypond.svg
 share/icons/breeze-dark/actions/24/linear-symbolic.svg
@@ -9712,6 +9727,9 @@ share/icons/breeze-dark/actions/24/map-mercator-symbolic.svg
 share/icons/breeze-dark/actions/24/map-mercator.svg
 share/icons/breeze-dark/actions/24/markasblank-symbolic.svg
 share/icons/breeze-dark/actions/24/markasblank.svg
+share/icons/breeze-dark/actions/24/mask-alpha.svg
+share/icons/breeze-dark/actions/24/mask-invert.svg
+share/icons/breeze-dark/actions/24/mask-luma.svg
 share/icons/breeze-dark/actions/24/math0-symbolic.svg
 share/icons/breeze-dark/actions/24/math0.svg
 share/icons/breeze-dark/actions/24/mathmode-symbolic.svg
@@ -10048,6 +10066,8 @@ share/icons/breeze-dark/actions/24/page-simple-symbolic.svg
 share/icons/breeze-dark/actions/24/page-simple.svg
 share/icons/breeze-dark/actions/24/page-zoom-symbolic.svg
 share/icons/breeze-dark/actions/24/page-zoom.svg
+share/icons/breeze-dark/actions/24/paint-gradient-conic-symbolic.svg
+share/icons/breeze-dark/actions/24/paint-gradient-conic.svg
 share/icons/breeze-dark/actions/24/paint-none-symbolic.svg
 share/icons/breeze-dark/actions/24/paint-none.svg
 share/icons/breeze-dark/actions/24/panel-fit-height.svg
@@ -11304,6 +11324,7 @@ share/icons/breeze-dark/actions/24/window-close-symbolic.svg
 share/icons/breeze-dark/actions/24/window-close.svg
 share/icons/breeze-dark/actions/24/window-duplicate-symbolic.svg
 share/icons/breeze-dark/actions/24/window-duplicate.svg
+share/icons/breeze-dark/actions/24/window-focus.svg
 share/icons/breeze-dark/actions/24/window-keep-above-symbolic.svg
 share/icons/breeze-dark/actions/24/window-keep-above.svg
 share/icons/breeze-dark/actions/24/window-keep-below-symbolic.svg
@@ -12070,6 +12091,7 @@ share/icons/breeze-dark/applets/128/osd-sbs-left.svg
 share/icons/breeze-dark/applets/128/osd-sbs-sright.svg
 share/icons/breeze-dark/applets/128/osd-shutd-laptop.svg
 share/icons/breeze-dark/applets/128/osd-shutd-screen.svg
+share/icons/breeze-dark/applets/128/osd-use-all.svg
 share/icons/breeze-dark/applets/128/user-ada-lovelace.svg
 share/icons/breeze-dark/applets/128/user-alice-in-wonderland.svg
 share/icons/breeze-dark/applets/128/user-grace-hopper.svg
@@ -12161,6 +12183,7 @@ share/icons/breeze-dark/applets/32/osd-sbs-left.svg
 share/icons/breeze-dark/applets/32/osd-sbs-sright.svg
 share/icons/breeze-dark/applets/32/osd-shutd-laptop.svg
 share/icons/breeze-dark/applets/32/osd-shutd-screen.svg
+share/icons/breeze-dark/applets/32/osd-use-all.svg
 share/icons/breeze-dark/applets/48/osd-duplicate.svg
 share/icons/breeze-dark/applets/48/osd-rotate-ccw.svg
 share/icons/breeze-dark/applets/48/osd-rotate-cw.svg
@@ -12170,6 +12193,7 @@ share/icons/breeze-dark/applets/48/osd-sbs-left.svg
 share/icons/breeze-dark/applets/48/osd-sbs-sright.svg
 share/icons/breeze-dark/applets/48/osd-shutd-laptop.svg
 share/icons/breeze-dark/applets/48/osd-shutd-screen.svg
+share/icons/breeze-dark/applets/48/osd-use-all.svg
 share/icons/breeze-dark/applets/48/weather-clear-night-symbolic.svg
 share/icons/breeze-dark/applets/48/weather-clear-night.svg
 share/icons/breeze-dark/applets/48/weather-clear-symbolic.svg
@@ -12294,6 +12318,7 @@ share/icons/breeze-dark/applets/64/osd-sbs-left.svg
 share/icons/breeze-dark/applets/64/osd-sbs-sright.svg
 share/icons/breeze-dark/applets/64/osd-shutd-laptop.svg
 share/icons/breeze-dark/applets/64/osd-shutd-screen.svg
+share/icons/breeze-dark/applets/64/osd-use-all.svg
 share/icons/breeze-dark/applets/64/preferences-system-tabbox.svg
 share/icons/breeze-dark/applets/64/preferences-system-windows-effect-blur.svg
 share/icons/breeze-dark/applets/64/preferences-system-windows-effect-contrast.svg
@@ -12337,10 +12362,12 @@ share/icons/breeze-dark/applets/64/preferences-system-windows-effect-windowapert
 share/icons/breeze-dark/applets/64/preferences-system-windows-effect-wobblywindows.svg
 share/icons/breeze-dark/applets/64/preferences-system-windows-effect-zoom.svg
 share/icons/breeze-dark/apps/16/accessories-text-editor.svg
+share/icons/breeze-dark/apps/16/alligator-symbolic.svg
 share/icons/breeze-dark/apps/16/elisa-symbolic.svg
 share/icons/breeze-dark/apps/16/fifteenpuzzle-symbolic.svg
 share/icons/breeze-dark/apps/16/hotspot-symbolic.svg
 share/icons/breeze-dark/apps/16/kate-symbolic.svg
+share/icons/breeze-dark/apps/16/kde-builder.svg
 share/icons/breeze-dark/apps/16/kdeconnect-symbolic.svg
 share/icons/breeze-dark/apps/16/kdesrc-build.svg
 share/icons/breeze-dark/apps/16/krfb-symbolic.svg
@@ -12358,6 +12385,7 @@ share/icons/breeze-dark/apps/22/TeamViewer-symbolic.svg
 share/icons/breeze-dark/apps/22/accessories-text-editor.svg
 share/icons/breeze-dark/apps/22/akonadi-symbolic.svg
 share/icons/breeze-dark/apps/22/akregator-symbolic.svg
+share/icons/breeze-dark/apps/22/alligator-symbolic.svg
 share/icons/breeze-dark/apps/22/amarok-symbolic.svg
 share/icons/breeze-dark/apps/22/cantata-symbolic.svg
 share/icons/breeze-dark/apps/22/elisa-symbolic.svg
@@ -12406,6 +12434,7 @@ share/icons/breeze-dark/apps/24/TeamViewer-symbolic.svg
 share/icons/breeze-dark/apps/24/accessories-text-editor.svg
 share/icons/breeze-dark/apps/24/akonadi-symbolic.svg
 share/icons/breeze-dark/apps/24/akregator-symbolic.svg
+share/icons/breeze-dark/apps/24/alligator-symbolic.svg
 share/icons/breeze-dark/apps/24/amarok-symbolic.svg
 share/icons/breeze-dark/apps/24/cantata-symbolic.svg
 share/icons/breeze-dark/apps/24/elisa-symbolic.svg
@@ -12459,7 +12488,6 @@ share/icons/breeze-dark/apps/32/hotspot-symbolic.svg
 share/icons/breeze-dark/apps/32/hwinfo.svg
 share/icons/breeze-dark/apps/32/kate-symbolic.svg
 share/icons/breeze-dark/apps/32/kdeconnect-symbolic.svg
-share/icons/breeze-dark/apps/32/klipper-symbolic.svg
 share/icons/breeze-dark/apps/32/knotes-symbolic.svg
 share/icons/breeze-dark/apps/32/krfb-symbolic.svg
 share/icons/breeze-dark/apps/32/kup.svg
@@ -12478,7 +12506,6 @@ share/icons/breeze-dark/apps/48/accessories-calculator.svg
 share/icons/breeze-dark/apps/48/accessories-character-map.svg
 share/icons/breeze-dark/apps/48/accessories-screenshot-tool.svg
 share/icons/breeze-dark/apps/48/accessories-text-editor.svg
-share/icons/breeze-dark/apps/48/acroread.svg
 share/icons/breeze-dark/apps/48/akregator.svg
 share/icons/breeze-dark/apps/48/alligator.svg
 share/icons/breeze-dark/apps/48/amarok.svg
@@ -12551,6 +12578,7 @@ share/icons/breeze-dark/apps/48/kcachegrind.svg
 share/icons/breeze-dark/apps/48/kcalc.svg
 share/icons/breeze-dark/apps/48/kchart.svg
 share/icons/breeze-dark/apps/48/kcolorchooser.svg
+share/icons/breeze-dark/apps/48/kde-builder.svg
 share/icons/breeze-dark/apps/48/kde-frameworks.svg
 share/icons/breeze-dark/apps/48/kde-im-log-viewer.svg
 share/icons/breeze-dark/apps/48/kde.svg
@@ -13016,6 +13044,8 @@ share/icons/breeze-dark/devices/16/network-bluetooth-symbolic.svg
 share/icons/breeze-dark/devices/16/network-bluetooth.svg
 share/icons/breeze-dark/devices/16/network-modem-symbolic.svg
 share/icons/breeze-dark/devices/16/network-modem.svg
+share/icons/breeze-dark/devices/16/network-nfc-inactive.svg
+share/icons/breeze-dark/devices/16/network-nfc.svg
 share/icons/breeze-dark/devices/16/network-rj11-female-symbolic.svg
 share/icons/breeze-dark/devices/16/network-rj11-female.svg
 share/icons/breeze-dark/devices/16/network-rj45-female-symbolic.svg
@@ -13066,16 +13096,22 @@ share/icons/breeze-dark/devices/16/uav-symbolic.svg
 share/icons/breeze-dark/devices/16/uav.svg
 share/icons/breeze-dark/devices/16@2x
 share/icons/breeze-dark/devices/16@3x
+share/icons/breeze-dark/devices/22/audio-card-bluetooth.svg
 share/icons/breeze-dark/devices/22/audio-card-symbolic.svg
 share/icons/breeze-dark/devices/22/audio-card.svg
+share/icons/breeze-dark/devices/22/audio-headphones-bluetooth.svg
 share/icons/breeze-dark/devices/22/audio-headphones-symbolic.svg
 share/icons/breeze-dark/devices/22/audio-headphones.svg
+share/icons/breeze-dark/devices/22/audio-headset-bluetooth.svg
 share/icons/breeze-dark/devices/22/audio-headset-symbolic.svg
 share/icons/breeze-dark/devices/22/audio-headset.svg
 share/icons/breeze-dark/devices/22/audio-input-microphone-symbolic.svg
 share/icons/breeze-dark/devices/22/audio-input-microphone.svg
 share/icons/breeze-dark/devices/22/audio-radio-symbolic.svg
 share/icons/breeze-dark/devices/22/audio-radio.svg
+share/icons/breeze-dark/devices/22/audio-speakers-bluetooth.svg
+share/icons/breeze-dark/devices/22/audio-speakers-symbolic.svg
+share/icons/breeze-dark/devices/22/audio-speakers.svg
 share/icons/breeze-dark/devices/22/auth-sim-symbolic.svg
 share/icons/breeze-dark/devices/22/auth-sim.svg
 share/icons/breeze-dark/devices/22/battery-ups-symbolic.svg
@@ -13200,6 +13236,8 @@ share/icons/breeze-dark/devices/22/smartphone-symbolic.svg
 share/icons/breeze-dark/devices/22/smartphone.svg
 share/icons/breeze-dark/devices/22/tablet-symbolic.svg
 share/icons/breeze-dark/devices/22/tablet.svg
+share/icons/breeze-dark/devices/22/tv-symbolic.svg
+share/icons/breeze-dark/devices/22/tv.svg
 share/icons/breeze-dark/devices/22/uav-quadcopter-symbolic.svg
 share/icons/breeze-dark/devices/22/uav-quadcopter.svg
 share/icons/breeze-dark/devices/22/uav-symbolic.svg
@@ -13209,16 +13247,22 @@ share/icons/breeze-dark/devices/22/video-television-symbolic.svg
 share/icons/breeze-dark/devices/22/video-television.svg
 share/icons/breeze-dark/devices/22@2x
 share/icons/breeze-dark/devices/22@3x
+share/icons/breeze-dark/devices/24/audio-card-bluetooth.svg
 share/icons/breeze-dark/devices/24/audio-card-symbolic.svg
 share/icons/breeze-dark/devices/24/audio-card.svg
+share/icons/breeze-dark/devices/24/audio-headphones-bluetooth.svg
 share/icons/breeze-dark/devices/24/audio-headphones-symbolic.svg
 share/icons/breeze-dark/devices/24/audio-headphones.svg
+share/icons/breeze-dark/devices/24/audio-headset-bluetooth.svg
 share/icons/breeze-dark/devices/24/audio-headset-symbolic.svg
 share/icons/breeze-dark/devices/24/audio-headset.svg
 share/icons/breeze-dark/devices/24/audio-input-microphone-symbolic.svg
 share/icons/breeze-dark/devices/24/audio-input-microphone.svg
 share/icons/breeze-dark/devices/24/audio-radio-symbolic.svg
 share/icons/breeze-dark/devices/24/audio-radio.svg
+share/icons/breeze-dark/devices/24/audio-speakers-bluetooth.svg
+share/icons/breeze-dark/devices/24/audio-speakers-symbolic.svg
+share/icons/breeze-dark/devices/24/audio-speakers.svg
 share/icons/breeze-dark/devices/24/auth-sim-symbolic.svg
 share/icons/breeze-dark/devices/24/auth-sim.svg
 share/icons/breeze-dark/devices/24/battery-ups-symbolic.svg
@@ -13343,6 +13387,8 @@ share/icons/breeze-dark/devices/24/smartphone-symbolic.svg
 share/icons/breeze-dark/devices/24/smartphone.svg
 share/icons/breeze-dark/devices/24/tablet-symbolic.svg
 share/icons/breeze-dark/devices/24/tablet.svg
+share/icons/breeze-dark/devices/24/tv-symbolic.svg
+share/icons/breeze-dark/devices/24/tv.svg
 share/icons/breeze-dark/devices/24/uav-quadcopter-symbolic.svg
 share/icons/breeze-dark/devices/24/uav-quadcopter.svg
 share/icons/breeze-dark/devices/24/uav-symbolic.svg
@@ -13366,10 +13412,14 @@ share/icons/breeze-dark/devices/32/phone-battery.svg
 share/icons/breeze-dark/devices/32/phone-symbolic.svg
 share/icons/breeze-dark/devices/32/printer-symbolic.svg
 share/icons/breeze-dark/devices/32/video-display-brightness-symbolic.svg
+share/icons/breeze-dark/devices/64/audio-card-bluetooth.svg
 share/icons/breeze-dark/devices/64/audio-card.svg
+share/icons/breeze-dark/devices/64/audio-headphones-bluetooth.svg
 share/icons/breeze-dark/devices/64/audio-headphones.svg
+share/icons/breeze-dark/devices/64/audio-headset-bluetooth.svg
 share/icons/breeze-dark/devices/64/audio-headset.svg
 share/icons/breeze-dark/devices/64/audio-input-microphone.svg
+share/icons/breeze-dark/devices/64/audio-speakers-bluetooth.svg
 share/icons/breeze-dark/devices/64/audio-speakers.svg
 share/icons/breeze-dark/devices/64/auth-sim.svg
 share/icons/breeze-dark/devices/64/battery.svg
@@ -13424,6 +13474,7 @@ share/icons/breeze-dark/devices/64/printer-laser.svg
 share/icons/breeze-dark/devices/64/printer.svg
 share/icons/breeze-dark/devices/64/scanner.svg
 share/icons/breeze-dark/devices/64/smartphone.svg
+share/icons/breeze-dark/devices/64/tv.svg
 share/icons/breeze-dark/devices/64/video-display.svg
 share/icons/breeze-dark/devices/64/video-television.svg
 share/icons/breeze-dark/emblems/16/checkmark.svg
@@ -13667,6 +13718,7 @@ share/icons/breeze-dark/mimetypes/16/application-rtf.svg
 share/icons/breeze-dark/mimetypes/16/application-sql.svg
 share/icons/breeze-dark/mimetypes/16/application-sxw.svg
 share/icons/breeze-dark/mimetypes/16/application-toml.svg
+share/icons/breeze-dark/mimetypes/16/application-vnd.android.app-bundle.svg
 share/icons/breeze-dark/mimetypes/16/application-vnd.android.package-archive.svg
 share/icons/breeze-dark/mimetypes/16/application-vnd.appimage.svg
 share/icons/breeze-dark/mimetypes/16/application-vnd.apple.pkpass.svg
@@ -13760,6 +13812,7 @@ share/icons/breeze-dark/mimetypes/16/application-x-ar.svg
 share/icons/breeze-dark/mimetypes/16/application-x-arc.svg
 share/icons/breeze-dark/mimetypes/16/application-x-archive.svg
 share/icons/breeze-dark/mimetypes/16/application-x-arj.svg
+share/icons/breeze-dark/mimetypes/16/application-x-audacity-project+sqlite3.svg
 share/icons/breeze-dark/mimetypes/16/application-x-audacity-project.svg
 share/icons/breeze-dark/mimetypes/16/application-x-awk.svg
 share/icons/breeze-dark/mimetypes/16/application-x-bittorrent.svg
@@ -14028,6 +14081,7 @@ share/icons/breeze-dark/mimetypes/16/text-vcalendar.svg
 share/icons/breeze-dark/mimetypes/16/text-vnd.abc.svg
 share/icons/breeze-dark/mimetypes/16/text-vnd.kde.kcrash-report.svg
 share/icons/breeze-dark/mimetypes/16/text-vnd.trolltech.linguist.svg
+share/icons/breeze-dark/mimetypes/16/text-vnd.typst.svg
 share/icons/breeze-dark/mimetypes/16/text-vnd.wap.wml.svg
 share/icons/breeze-dark/mimetypes/16/text-vtt.svg
 share/icons/breeze-dark/mimetypes/16/text-wiki.svg
@@ -14086,13 +14140,13 @@ share/icons/breeze-dark/mimetypes/16/text-x-rpm-spec.svg
 share/icons/breeze-dark/mimetypes/16/text-x-rust.svg
 share/icons/breeze-dark/mimetypes/16/text-x-scala.svg
 share/icons/breeze-dark/mimetypes/16/text-x-script.svg
+share/icons/breeze-dark/mimetypes/16/text-x-shellscript.svg
 share/icons/breeze-dark/mimetypes/16/text-x-sql.svg
 share/icons/breeze-dark/mimetypes/16/text-x-ssa.svg
 share/icons/breeze-dark/mimetypes/16/text-x-subviewer.svg
 share/icons/breeze-dark/mimetypes/16/text-x-tcl.svg
 share/icons/breeze-dark/mimetypes/16/text-x-tex.svg
 share/icons/breeze-dark/mimetypes/16/text-x-texinfo.svg
-share/icons/breeze-dark/mimetypes/16/text-x-typst.svg
 share/icons/breeze-dark/mimetypes/16/text-x-vcard.svg
 share/icons/breeze-dark/mimetypes/16/text-x-xslfo.svg
 share/icons/breeze-dark/mimetypes/16/text-xmcd.svg
@@ -14184,6 +14238,7 @@ share/icons/breeze-dark/mimetypes/22/application-rtf.svg
 share/icons/breeze-dark/mimetypes/22/application-sql.svg
 share/icons/breeze-dark/mimetypes/22/application-sxw.svg
 share/icons/breeze-dark/mimetypes/22/application-toml.svg
+share/icons/breeze-dark/mimetypes/22/application-vnd.android.app-bundle.svg
 share/icons/breeze-dark/mimetypes/22/application-vnd.android.package-archive.svg
 share/icons/breeze-dark/mimetypes/22/application-vnd.appimage.svg
 share/icons/breeze-dark/mimetypes/22/application-vnd.apple.pkpass.svg
@@ -14277,6 +14332,7 @@ share/icons/breeze-dark/mimetypes/22/application-x-ar.svg
 share/icons/breeze-dark/mimetypes/22/application-x-arc.svg
 share/icons/breeze-dark/mimetypes/22/application-x-archive.svg
 share/icons/breeze-dark/mimetypes/22/application-x-arj.svg
+share/icons/breeze-dark/mimetypes/22/application-x-audacity-project+sqlite3.svg
 share/icons/breeze-dark/mimetypes/22/application-x-audacity-project.svg
 share/icons/breeze-dark/mimetypes/22/application-x-awk.svg
 share/icons/breeze-dark/mimetypes/22/application-x-bittorrent.svg
@@ -14545,6 +14601,7 @@ share/icons/breeze-dark/mimetypes/22/text-vcalendar.svg
 share/icons/breeze-dark/mimetypes/22/text-vnd.abc.svg
 share/icons/breeze-dark/mimetypes/22/text-vnd.kde.kcrash-report.svg
 share/icons/breeze-dark/mimetypes/22/text-vnd.trolltech.linguist.svg
+share/icons/breeze-dark/mimetypes/22/text-vnd.typst.svg
 share/icons/breeze-dark/mimetypes/22/text-vnd.wap.wml.svg
 share/icons/breeze-dark/mimetypes/22/text-vtt.svg
 share/icons/breeze-dark/mimetypes/22/text-wiki.svg
@@ -14600,13 +14657,13 @@ share/icons/breeze-dark/mimetypes/22/text-x-readme.svg
 share/icons/breeze-dark/mimetypes/22/text-x-rpm-spec.svg
 share/icons/breeze-dark/mimetypes/22/text-x-rust.svg
 share/icons/breeze-dark/mimetypes/22/text-x-script.svg
+share/icons/breeze-dark/mimetypes/22/text-x-shellscript.svg
 share/icons/breeze-dark/mimetypes/22/text-x-sql.svg
 share/icons/breeze-dark/mimetypes/22/text-x-ssa.svg
 share/icons/breeze-dark/mimetypes/22/text-x-subviewer.svg
 share/icons/breeze-dark/mimetypes/22/text-x-tcl.svg
 share/icons/breeze-dark/mimetypes/22/text-x-tex.svg
 share/icons/breeze-dark/mimetypes/22/text-x-texinfo.svg
-share/icons/breeze-dark/mimetypes/22/text-x-typst.svg
 share/icons/breeze-dark/mimetypes/22/text-x-vcard.svg
 share/icons/breeze-dark/mimetypes/22/text-x-xslfo.svg
 share/icons/breeze-dark/mimetypes/22/text-xmcd.svg
@@ -14698,6 +14755,7 @@ share/icons/breeze-dark/mimetypes/24/application-rtf.svg
 share/icons/breeze-dark/mimetypes/24/application-sql.svg
 share/icons/breeze-dark/mimetypes/24/application-sxw.svg
 share/icons/breeze-dark/mimetypes/24/application-toml.svg
+share/icons/breeze-dark/mimetypes/24/application-vnd.android.app-bundle.svg
 share/icons/breeze-dark/mimetypes/24/application-vnd.android.package-archive.svg
 share/icons/breeze-dark/mimetypes/24/application-vnd.appimage.svg
 share/icons/breeze-dark/mimetypes/24/application-vnd.apple.pkpass.svg
@@ -14791,6 +14849,7 @@ share/icons/breeze-dark/mimetypes/24/application-x-ar.svg
 share/icons/breeze-dark/mimetypes/24/application-x-arc.svg
 share/icons/breeze-dark/mimetypes/24/application-x-archive.svg
 share/icons/breeze-dark/mimetypes/24/application-x-arj.svg
+share/icons/breeze-dark/mimetypes/24/application-x-audacity-project+sqlite3.svg
 share/icons/breeze-dark/mimetypes/24/application-x-audacity-project.svg
 share/icons/breeze-dark/mimetypes/24/application-x-awk.svg
 share/icons/breeze-dark/mimetypes/24/application-x-bittorrent.svg
@@ -15058,6 +15117,7 @@ share/icons/breeze-dark/mimetypes/24/text-vcalendar.svg
 share/icons/breeze-dark/mimetypes/24/text-vnd.abc.svg
 share/icons/breeze-dark/mimetypes/24/text-vnd.kde.kcrash-report.svg
 share/icons/breeze-dark/mimetypes/24/text-vnd.trolltech.linguist.svg
+share/icons/breeze-dark/mimetypes/24/text-vnd.typst.svg
 share/icons/breeze-dark/mimetypes/24/text-vnd.wap.wml.svg
 share/icons/breeze-dark/mimetypes/24/text-vtt.svg
 share/icons/breeze-dark/mimetypes/24/text-wiki.svg
@@ -15113,13 +15173,13 @@ share/icons/breeze-dark/mimetypes/24/text-x-readme.svg
 share/icons/breeze-dark/mimetypes/24/text-x-rpm-spec.svg
 share/icons/breeze-dark/mimetypes/24/text-x-rust.svg
 share/icons/breeze-dark/mimetypes/24/text-x-script.svg
+share/icons/breeze-dark/mimetypes/24/text-x-shellscript.svg
 share/icons/breeze-dark/mimetypes/24/text-x-sql.svg
 share/icons/breeze-dark/mimetypes/24/text-x-ssa.svg
 share/icons/breeze-dark/mimetypes/24/text-x-subviewer.svg
 share/icons/breeze-dark/mimetypes/24/text-x-tcl.svg
 share/icons/breeze-dark/mimetypes/24/text-x-tex.svg
 share/icons/breeze-dark/mimetypes/24/text-x-texinfo.svg
-share/icons/breeze-dark/mimetypes/24/text-x-typst.svg
 share/icons/breeze-dark/mimetypes/24/text-x-vcard.svg
 share/icons/breeze-dark/mimetypes/24/text-x-xslfo.svg
 share/icons/breeze-dark/mimetypes/24/text-xmcd.svg
@@ -15212,6 +15272,7 @@ share/icons/breeze-dark/mimetypes/32/application-rtf.svg
 share/icons/breeze-dark/mimetypes/32/application-sql.svg
 share/icons/breeze-dark/mimetypes/32/application-sxw.svg
 share/icons/breeze-dark/mimetypes/32/application-toml.svg
+share/icons/breeze-dark/mimetypes/32/application-vnd.android.app-bundle.svg
 share/icons/breeze-dark/mimetypes/32/application-vnd.android.package-archive.svg
 share/icons/breeze-dark/mimetypes/32/application-vnd.appimage.svg
 share/icons/breeze-dark/mimetypes/32/application-vnd.apple.pkpass.svg
@@ -15304,6 +15365,7 @@ share/icons/breeze-dark/mimetypes/32/application-x-ar.svg
 share/icons/breeze-dark/mimetypes/32/application-x-arc.svg
 share/icons/breeze-dark/mimetypes/32/application-x-archive.svg
 share/icons/breeze-dark/mimetypes/32/application-x-arj.svg
+share/icons/breeze-dark/mimetypes/32/application-x-audacity-project+sqlite3.svg
 share/icons/breeze-dark/mimetypes/32/application-x-audacity-project.svg
 share/icons/breeze-dark/mimetypes/32/application-x-awk.svg
 share/icons/breeze-dark/mimetypes/32/application-x-bittorrent.svg
@@ -15572,6 +15634,7 @@ share/icons/breeze-dark/mimetypes/32/text-vcalendar.svg
 share/icons/breeze-dark/mimetypes/32/text-vnd.abc.svg
 share/icons/breeze-dark/mimetypes/32/text-vnd.kde.kcrash-report.svg
 share/icons/breeze-dark/mimetypes/32/text-vnd.trolltech.linguist.svg
+share/icons/breeze-dark/mimetypes/32/text-vnd.typst.svg
 share/icons/breeze-dark/mimetypes/32/text-vnd.wap.wml.svg
 share/icons/breeze-dark/mimetypes/32/text-vtt.svg
 share/icons/breeze-dark/mimetypes/32/text-wiki.svg
@@ -15630,13 +15693,13 @@ share/icons/breeze-dark/mimetypes/32/text-x-rpm-spec.svg
 share/icons/breeze-dark/mimetypes/32/text-x-rust.svg
 share/icons/breeze-dark/mimetypes/32/text-x-scala.svg
 share/icons/breeze-dark/mimetypes/32/text-x-script.svg
+share/icons/breeze-dark/mimetypes/32/text-x-shellscript.svg
 share/icons/breeze-dark/mimetypes/32/text-x-sql.svg
 share/icons/breeze-dark/mimetypes/32/text-x-ssa.svg
 share/icons/breeze-dark/mimetypes/32/text-x-subviewer.svg
 share/icons/breeze-dark/mimetypes/32/text-x-tcl.svg
 share/icons/breeze-dark/mimetypes/32/text-x-tex.svg
 share/icons/breeze-dark/mimetypes/32/text-x-texinfo.svg
-share/icons/breeze-dark/mimetypes/32/text-x-typst.svg
 share/icons/breeze-dark/mimetypes/32/text-x-vcard.svg
 share/icons/breeze-dark/mimetypes/32/text-x-xslfo.svg
 share/icons/breeze-dark/mimetypes/32/text-xmcd.svg
@@ -15692,6 +15755,7 @@ share/icons/breeze-dark/mimetypes/32/x-office-document.svg
 share/icons/breeze-dark/mimetypes/32/x-office-drawing.svg
 share/icons/breeze-dark/mimetypes/32/x-office-presentation.svg
 share/icons/breeze-dark/mimetypes/32/x-office-spreadsheet.svg
+share/icons/breeze-dark/mimetypes/48/inode-directory.svg
 share/icons/breeze-dark/mimetypes/64/android-package-archive.svg
 share/icons/breeze-dark/mimetypes/64/application-atom+xml.svg
 share/icons/breeze-dark/mimetypes/64/application-certificate.svg
@@ -15726,6 +15790,7 @@ share/icons/breeze-dark/mimetypes/64/application-rtf.svg
 share/icons/breeze-dark/mimetypes/64/application-sql.svg
 share/icons/breeze-dark/mimetypes/64/application-sxw.svg
 share/icons/breeze-dark/mimetypes/64/application-toml.svg
+share/icons/breeze-dark/mimetypes/64/application-vnd.android.app-bundle.svg
 share/icons/breeze-dark/mimetypes/64/application-vnd.android.package-archive.svg
 share/icons/breeze-dark/mimetypes/64/application-vnd.appimage.svg
 share/icons/breeze-dark/mimetypes/64/application-vnd.apple.pkpass.svg
@@ -15819,6 +15884,7 @@ share/icons/breeze-dark/mimetypes/64/application-x-ar.svg
 share/icons/breeze-dark/mimetypes/64/application-x-arc.svg
 share/icons/breeze-dark/mimetypes/64/application-x-archive.svg
 share/icons/breeze-dark/mimetypes/64/application-x-arj.svg
+share/icons/breeze-dark/mimetypes/64/application-x-audacity-project+sqlite3.svg
 share/icons/breeze-dark/mimetypes/64/application-x-audacity-project.svg
 share/icons/breeze-dark/mimetypes/64/application-x-awk.svg
 share/icons/breeze-dark/mimetypes/64/application-x-bittorrent.svg
@@ -16086,6 +16152,7 @@ share/icons/breeze-dark/mimetypes/64/text-vcalendar.svg
 share/icons/breeze-dark/mimetypes/64/text-vnd.abc.svg
 share/icons/breeze-dark/mimetypes/64/text-vnd.kde.kcrash-report.svg
 share/icons/breeze-dark/mimetypes/64/text-vnd.trolltech.linguist.svg
+share/icons/breeze-dark/mimetypes/64/text-vnd.typst.svg
 share/icons/breeze-dark/mimetypes/64/text-vnd.wap.wml.svg
 share/icons/breeze-dark/mimetypes/64/text-vtt.svg
 share/icons/breeze-dark/mimetypes/64/text-wiki.svg
@@ -16145,13 +16212,13 @@ share/icons/breeze-dark/mimetypes/64/text-x-sass.svg
 share/icons/breeze-dark/mimetypes/64/text-x-scala.svg
 share/icons/breeze-dark/mimetypes/64/text-x-script.svg
 share/icons/breeze-dark/mimetypes/64/text-x-scss.svg
+share/icons/breeze-dark/mimetypes/64/text-x-shellscript.svg
 share/icons/breeze-dark/mimetypes/64/text-x-sql.svg
 share/icons/breeze-dark/mimetypes/64/text-x-ssa.svg
 share/icons/breeze-dark/mimetypes/64/text-x-subviewer.svg
 share/icons/breeze-dark/mimetypes/64/text-x-tcl.svg
 share/icons/breeze-dark/mimetypes/64/text-x-tex.svg
 share/icons/breeze-dark/mimetypes/64/text-x-texinfo.svg
-share/icons/breeze-dark/mimetypes/64/text-x-typst.svg
 share/icons/breeze-dark/mimetypes/64/text-x-vcard.svg
 share/icons/breeze-dark/mimetypes/64/text-x-xslfo.svg
 share/icons/breeze-dark/mimetypes/64/text-xmcd.svg
@@ -17273,6 +17340,7 @@ share/icons/breeze-dark/places/96/user-desktop.svg
 share/icons/breeze-dark/places/96/user-home.svg
 share/icons/breeze-dark/places/96/user-trash-full.svg
 share/icons/breeze-dark/places/96/user-trash.svg
+share/icons/breeze-dark/preferences/16/preferences-system-windows-move.svg
 share/icons/breeze-dark/preferences/22/device-notifier.svg
 share/icons/breeze-dark/preferences/22/plasma-search.svg
 share/icons/breeze-dark/preferences/22/preferences-desktop-accessibility-symbolic.svg
@@ -17367,6 +17435,7 @@ share/icons/breeze-dark/preferences/22/preferences-system-user-sudo.svg
 share/icons/breeze-dark/preferences/22/preferences-system-users-symbolic.svg
 share/icons/breeze-dark/preferences/22/preferences-system-windows-actions.svg
 share/icons/breeze-dark/preferences/22/preferences-system-windows-behavior.svg
+share/icons/breeze-dark/preferences/22/preferences-system-windows-move-symbolic.svg
 share/icons/breeze-dark/preferences/22/preferences-system-windows-move.svg
 share/icons/breeze-dark/preferences/22/preferences-system-windows.svg
 share/icons/breeze-dark/preferences/22/preferences-virtualization-container.svg
@@ -17470,6 +17539,7 @@ share/icons/breeze-dark/preferences/24/preferences-system-user-sudo.svg
 share/icons/breeze-dark/preferences/24/preferences-system-users-symbolic.svg
 share/icons/breeze-dark/preferences/24/preferences-system-windows-actions.svg
 share/icons/breeze-dark/preferences/24/preferences-system-windows-behavior.svg
+share/icons/breeze-dark/preferences/24/preferences-system-windows-move-symbolic.svg
 share/icons/breeze-dark/preferences/24/preferences-system-windows-move.svg
 share/icons/breeze-dark/preferences/24/preferences-system-windows.svg
 share/icons/breeze-dark/preferences/24/preferences-virtualization-container.svg
@@ -17564,7 +17634,7 @@ share/icons/breeze-dark/preferences/32/preferences-log.svg
 share/icons/breeze-dark/preferences/32/preferences-online-accounts.svg
 share/icons/breeze-dark/preferences/32/preferences-other.svg
 share/icons/breeze-dark/preferences/32/preferences-plugin.svg
-share/icons/breeze-dark/preferences/32/preferences-%%CMAKE_BUILD_TYPE%%notes.svg
+share/icons/breeze-dark/preferences/32/preferences-releasenotes.svg
 share/icons/breeze-dark/preferences/32/preferences-scroll.svg
 share/icons/breeze-dark/preferences/32/preferences-security-apparmor.svg
 share/icons/breeze-dark/preferences/32/preferences-security-firewall.svg
@@ -17683,7 +17753,7 @@ share/icons/breeze-dark/preferences/32/yast-nis.svg
 share/icons/breeze-dark/preferences/32/yast-ntp-client.svg
 share/icons/breeze-dark/preferences/32/yast-printer.svg
 share/icons/breeze-dark/preferences/32/yast-proxy.svg
-share/icons/breeze-dark/preferences/32/yast-%%CMAKE_BUILD_TYPE%%-notes.svg
+share/icons/breeze-dark/preferences/32/yast-release-notes.svg
 share/icons/breeze-dark/preferences/32/yast-remote.svg
 share/icons/breeze-dark/preferences/32/yast-samba-client.svg
 share/icons/breeze-dark/preferences/32/yast-samba-server.svg
@@ -17901,6 +17971,7 @@ share/icons/breeze-dark/status/16/crow-translate-tray-symbolic.svg
 share/icons/breeze-dark/status/16/crow-translate-tray.svg
 share/icons/breeze-dark/status/16/data-error.svg
 share/icons/breeze-dark/status/16/data-information.svg
+share/icons/breeze-dark/status/16/data-question.svg
 share/icons/breeze-dark/status/16/data-warning.svg
 share/icons/breeze-dark/status/16/device-notifier-symbolic.svg
 share/icons/breeze-dark/status/16/dialog-error.svg
@@ -18074,6 +18145,7 @@ share/icons/breeze-dark/status/16/view-wrapped-symbolic-rtl.svg
 share/icons/breeze-dark/status/16/view-wrapped-symbolic.svg
 share/icons/breeze-dark/status/16/waveform-off-symbolic.svg
 share/icons/breeze-dark/status/16/waveform-off.svg
+share/icons/breeze-dark/status/16/zeal-tray.svg
 share/icons/breeze-dark/status/16@2x
 share/icons/breeze-dark/status/16@3x
 share/icons/breeze-dark/status/22/appointment-recurring-symbolic.svg
@@ -18285,6 +18357,7 @@ share/icons/breeze-dark/status/22/com.github.ztefn.haguichi-disconnected-symboli
 share/icons/breeze-dark/status/22/com.github.ztefn.haguichi-disconnected.svg
 share/icons/breeze-dark/status/22/data-error.svg
 share/icons/breeze-dark/status/22/data-information.svg
+share/icons/breeze-dark/status/22/data-question.svg
 share/icons/breeze-dark/status/22/data-success.svg
 share/icons/breeze-dark/status/22/data-warning.svg
 share/icons/breeze-dark/status/22/device-notifier-symbolic.svg
@@ -18902,6 +18975,7 @@ share/icons/breeze-dark/status/22/video-off-symbolic.svg
 share/icons/breeze-dark/status/22/video-off.svg
 share/icons/breeze-dark/status/22/waveform-off-symbolic.svg
 share/icons/breeze-dark/status/22/waveform-off.svg
+share/icons/breeze-dark/status/22/zeal-tray.svg
 share/icons/breeze-dark/status/22@2x
 share/icons/breeze-dark/status/22@3x
 share/icons/breeze-dark/status/24/appointment-recurring-symbolic.svg
@@ -19113,6 +19187,7 @@ share/icons/breeze-dark/status/24/com.github.ztefn.haguichi-disconnected-symboli
 share/icons/breeze-dark/status/24/com.github.ztefn.haguichi-disconnected.svg
 share/icons/breeze-dark/status/24/data-error.svg
 share/icons/breeze-dark/status/24/data-information.svg
+share/icons/breeze-dark/status/24/data-question.svg
 share/icons/breeze-dark/status/24/data-success.svg
 share/icons/breeze-dark/status/24/data-warning.svg
 share/icons/breeze-dark/status/24/device-notifier-symbolic.svg
@@ -19730,6 +19805,7 @@ share/icons/breeze-dark/status/24/video-off-symbolic.svg
 share/icons/breeze-dark/status/24/video-off.svg
 share/icons/breeze-dark/status/24/waveform-off-symbolic.svg
 share/icons/breeze-dark/status/24/waveform-off.svg
+share/icons/breeze-dark/status/24/zeal-tray.svg
 share/icons/breeze-dark/status/24@2x
 share/icons/breeze-dark/status/24@3x
 share/icons/breeze-dark/status/32/appointment-recurring-symbolic.svg
@@ -19884,6 +19960,7 @@ share/icons/breeze-dark/status/32/input-keyboard-virtual-off.svg
 share/icons/breeze-dark/status/32/input-keyboard-virtual-on.svg
 share/icons/breeze-dark/status/32/input-num-on.svg
 share/icons/breeze-dark/status/32/keyboard-layout.svg
+share/icons/breeze-dark/status/32/klipper-symbolic.svg
 share/icons/breeze-dark/status/32/plasmavault_error.svg
 share/icons/breeze-dark/status/32/quassel_inactive.svg
 share/icons/breeze-dark/status/32/quassel_message.svg
@@ -19896,7 +19973,7 @@ share/icons/breeze-dark/status/32/rotation-locked-portrait.svg
 share/icons/breeze-dark/status/32/software-updates-additional.svg
 share/icons/breeze-dark/status/32/software-updates-important.svg
 share/icons/breeze-dark/status/32/software-updates-inactive.svg
-share/icons/breeze-dark/status/32/software-updates-%%CMAKE_BUILD_TYPE%%.svg
+share/icons/breeze-dark/status/32/software-updates-release.svg
 share/icons/breeze-dark/status/32/software-updates-security.svg
 share/icons/breeze-dark/status/32/software-updates-updates.svg
 share/icons/breeze-dark/status/32/task-recurring-symbolic.svg
@@ -20206,6 +20283,8 @@ share/icons/breeze/actions/16/chronometer-symbolic.svg
 share/icons/breeze/actions/16/chronometer.svg
 share/icons/breeze/actions/16/circular-arrow-shape-symbolic.svg
 share/icons/breeze/actions/16/circular-arrow-shape.svg
+share/icons/breeze/actions/16/city-symbolic.svg
+share/icons/breeze/actions/16/city.svg
 share/icons/breeze/actions/16/class-or-package-symbolic.svg
 share/icons/breeze/actions/16/class-or-package.svg
 share/icons/breeze/actions/16/class-symbolic.svg
@@ -20300,6 +20379,10 @@ share/icons/breeze/actions/16/contents-symbolic.svg
 share/icons/breeze/actions/16/contents.svg
 share/icons/breeze/actions/16/convert-symbolic.svg
 share/icons/breeze/actions/16/convert.svg
+share/icons/breeze/actions/16/country-state-symbolic.svg
+share/icons/breeze/actions/16/country-state.svg
+share/icons/breeze/actions/16/country-symbolic.svg
+share/icons/breeze/actions/16/country.svg
 share/icons/breeze/actions/16/createpath-symbolic.svg
 share/icons/breeze/actions/16/createpath.svg
 share/icons/breeze/actions/16/cross-shape-symbolic.svg
@@ -21442,8 +21525,6 @@ share/icons/breeze/actions/16/im-ban-kick-user-symbolic.svg
 share/icons/breeze/actions/16/im-ban-kick-user.svg
 share/icons/breeze/actions/16/im-ban-user-symbolic.svg
 share/icons/breeze/actions/16/im-ban-user.svg
-share/icons/breeze/actions/16/im-facebook-symbolic.svg
-share/icons/breeze/actions/16/im-facebook.svg
 share/icons/breeze/actions/16/im-icq-symbolic.svg
 share/icons/breeze/actions/16/im-icq.svg
 share/icons/breeze/actions/16/im-identi.ca-symbolic.svg
@@ -21456,14 +21537,12 @@ share/icons/breeze/actions/16/im-jabber-symbolic.svg
 share/icons/breeze/actions/16/im-jabber.svg
 share/icons/breeze/actions/16/im-kick-user-symbolic.svg
 share/icons/breeze/actions/16/im-kick-user.svg
+share/icons/breeze/actions/16/im-mastodon-symbolic.svg
+share/icons/breeze/actions/16/im-mastodon.svg
+share/icons/breeze/actions/16/im-matrix-symbolic.svg
+share/icons/breeze/actions/16/im-matrix.svg
 share/icons/breeze/actions/16/im-msn-symbolic.svg
 share/icons/breeze/actions/16/im-msn.svg
-share/icons/breeze/actions/16/im-qq-symbolic.svg
-share/icons/breeze/actions/16/im-qq.svg
-share/icons/breeze/actions/16/im-skype-symbolic.svg
-share/icons/breeze/actions/16/im-skype.svg
-share/icons/breeze/actions/16/im-twitter-symbolic.svg
-share/icons/breeze/actions/16/im-twitter.svg
 share/icons/breeze/actions/16/im-user-away-symbolic.svg
 share/icons/breeze/actions/16/im-user-away.svg
 share/icons/breeze/actions/16/im-user-busy-symbolic.svg
@@ -21476,8 +21555,6 @@ share/icons/breeze/actions/16/im-user-symbolic.svg
 share/icons/breeze/actions/16/im-user.svg
 share/icons/breeze/actions/16/im-yahoo-symbolic.svg
 share/icons/breeze/actions/16/im-yahoo.svg
-share/icons/breeze/actions/16/im-youtube-symbolic.svg
-share/icons/breeze/actions/16/im-youtube.svg
 share/icons/breeze/actions/16/image-crop-symbolic.svg
 share/icons/breeze/actions/16/image-flip-horizontal-symbolic.svg
 share/icons/breeze/actions/16/image-flip-vertical-symbolic.svg
@@ -21595,6 +21672,7 @@ share/icons/breeze/actions/16/keyframe-record.svg
 share/icons/breeze/actions/16/keyframe-remove-symbolic.svg
 share/icons/breeze/actions/16/keyframe-remove.svg
 share/icons/breeze/actions/16/keyframe-symbolic.svg
+share/icons/breeze/actions/16/keyframe-warn.svg
 share/icons/breeze/actions/16/keyframe.svg
 share/icons/breeze/actions/16/kmousetool_off-symbolic.svg
 share/icons/breeze/actions/16/kmousetool_off.svg
@@ -21766,6 +21844,10 @@ share/icons/breeze/actions/16/lighttable-symbolic.svg
 share/icons/breeze/actions/16/lighttable.svg
 share/icons/breeze/actions/16/lighttableadd-symbolic.svg
 share/icons/breeze/actions/16/lighttableadd.svg
+share/icons/breeze/actions/16/like-liked-symbolic.svg
+share/icons/breeze/actions/16/like-liked.svg
+share/icons/breeze/actions/16/like-symbolic.svg
+share/icons/breeze/actions/16/like.svg
 share/icons/breeze/actions/16/lines-connector-symbolic.svg
 share/icons/breeze/actions/16/lines-connector.svg
 share/icons/breeze/actions/16/link-symbolic.svg
@@ -21898,6 +21980,9 @@ share/icons/breeze/actions/16/mark-location-symbolic.svg
 share/icons/breeze/actions/16/mark-location.svg
 share/icons/breeze/actions/16/markasblank-symbolic.svg
 share/icons/breeze/actions/16/markasblank.svg
+share/icons/breeze/actions/16/mask-alpha.svg
+share/icons/breeze/actions/16/mask-invert.svg
+share/icons/breeze/actions/16/mask-luma.svg
 share/icons/breeze/actions/16/math0-symbolic.svg
 share/icons/breeze/actions/16/math0.svg
 share/icons/breeze/actions/16/math1-symbolic.svg
@@ -22225,6 +22310,8 @@ share/icons/breeze/actions/16/page-simple-symbolic.svg
 share/icons/breeze/actions/16/page-simple.svg
 share/icons/breeze/actions/16/page-zoom-symbolic.svg
 share/icons/breeze/actions/16/page-zoom.svg
+share/icons/breeze/actions/16/paint-gradient-conic-symbolic.svg
+share/icons/breeze/actions/16/paint-gradient-conic.svg
 share/icons/breeze/actions/16/paint-gradient-linear-symbolic.svg
 share/icons/breeze/actions/16/paint-gradient-linear.svg
 share/icons/breeze/actions/16/paint-gradient-radial-symbolic.svg
@@ -23402,6 +23489,7 @@ share/icons/breeze/actions/16/window-close-symbolic.svg
 share/icons/breeze/actions/16/window-close.svg
 share/icons/breeze/actions/16/window-duplicate-symbolic.svg
 share/icons/breeze/actions/16/window-duplicate.svg
+share/icons/breeze/actions/16/window-focus.svg
 share/icons/breeze/actions/16/window-keep-above-symbolic.svg
 share/icons/breeze/actions/16/window-keep-above.svg
 share/icons/breeze/actions/16/window-keep-below-symbolic.svg
@@ -23839,6 +23927,8 @@ share/icons/breeze/actions/22/chronometer-symbolic.svg
 share/icons/breeze/actions/22/chronometer.svg
 share/icons/breeze/actions/22/circular-arrow-shape-symbolic.svg
 share/icons/breeze/actions/22/circular-arrow-shape.svg
+share/icons/breeze/actions/22/city-symbolic.svg
+share/icons/breeze/actions/22/city.svg
 share/icons/breeze/actions/22/class-or-package-symbolic.svg
 share/icons/breeze/actions/22/class-or-package.svg
 share/icons/breeze/actions/22/class-symbolic.svg
@@ -23945,6 +24035,10 @@ share/icons/breeze/actions/22/coordinate-symbolic.svg
 share/icons/breeze/actions/22/coordinate.svg
 share/icons/breeze/actions/22/copy-coordinates-symbolic.svg
 share/icons/breeze/actions/22/copy-coordinates.svg
+share/icons/breeze/actions/22/country-state-symbolic.svg
+share/icons/breeze/actions/22/country-state.svg
+share/icons/breeze/actions/22/country-symbolic.svg
+share/icons/breeze/actions/22/country.svg
 share/icons/breeze/actions/22/createpath-symbolic.svg
 share/icons/breeze/actions/22/createpath.svg
 share/icons/breeze/actions/22/cross-shape-symbolic.svg
@@ -25126,14 +25220,6 @@ share/icons/breeze/actions/22/im-ban-kick-user-symbolic.svg
 share/icons/breeze/actions/22/im-ban-kick-user.svg
 share/icons/breeze/actions/22/im-ban-user-symbolic.svg
 share/icons/breeze/actions/22/im-ban-user.svg
-share/icons/breeze/actions/22/im-facebook-symbolic.svg
-share/icons/breeze/actions/22/im-facebook.svg
-share/icons/breeze/actions/22/im-gadugadu-symbolic.svg
-share/icons/breeze/actions/22/im-gadugadu.svg
-share/icons/breeze/actions/22/im-google-symbolic.svg
-share/icons/breeze/actions/22/im-google-talk-symbolic.svg
-share/icons/breeze/actions/22/im-google-talk.svg
-share/icons/breeze/actions/22/im-google.svg
 share/icons/breeze/actions/22/im-icq-symbolic.svg
 share/icons/breeze/actions/22/im-icq.svg
 share/icons/breeze/actions/22/im-identi.ca-symbolic.svg
@@ -25146,14 +25232,12 @@ share/icons/breeze/actions/22/im-jabber-symbolic.svg
 share/icons/breeze/actions/22/im-jabber.svg
 share/icons/breeze/actions/22/im-kick-user-symbolic.svg
 share/icons/breeze/actions/22/im-kick-user.svg
+share/icons/breeze/actions/22/im-mastodon-symbolic.svg
+share/icons/breeze/actions/22/im-mastodon.svg
+share/icons/breeze/actions/22/im-matrix-symbolic.svg
+share/icons/breeze/actions/22/im-matrix.svg
 share/icons/breeze/actions/22/im-msn-symbolic.svg
 share/icons/breeze/actions/22/im-msn.svg
-share/icons/breeze/actions/22/im-qq-symbolic.svg
-share/icons/breeze/actions/22/im-qq.svg
-share/icons/breeze/actions/22/im-skype-symbolic.svg
-share/icons/breeze/actions/22/im-skype.svg
-share/icons/breeze/actions/22/im-twitter-symbolic.svg
-share/icons/breeze/actions/22/im-twitter.svg
 share/icons/breeze/actions/22/im-user-away-symbolic.svg
 share/icons/breeze/actions/22/im-user-away.svg
 share/icons/breeze/actions/22/im-user-busy-symbolic.svg
@@ -25166,8 +25250,6 @@ share/icons/breeze/actions/22/im-user-symbolic.svg
 share/icons/breeze/actions/22/im-user.svg
 share/icons/breeze/actions/22/im-yahoo-symbolic.svg
 share/icons/breeze/actions/22/im-yahoo.svg
-share/icons/breeze/actions/22/im-youtube-symbolic.svg
-share/icons/breeze/actions/22/im-youtube.svg
 share/icons/breeze/actions/22/imagecomment-symbolic.svg
 share/icons/breeze/actions/22/imagecomment.svg
 share/icons/breeze/actions/22/info-symbolic.svg
@@ -25309,6 +25391,7 @@ share/icons/breeze/actions/22/keyframe-record.svg
 share/icons/breeze/actions/22/keyframe-remove-symbolic.svg
 share/icons/breeze/actions/22/keyframe-remove.svg
 share/icons/breeze/actions/22/keyframe-symbolic.svg
+share/icons/breeze/actions/22/keyframe-warn.svg
 share/icons/breeze/actions/22/keyframe.svg
 share/icons/breeze/actions/22/kmousetool_off-symbolic.svg
 share/icons/breeze/actions/22/kmousetool_off.svg
@@ -25582,6 +25665,10 @@ share/icons/breeze/actions/22/lighttable-symbolic.svg
 share/icons/breeze/actions/22/lighttable.svg
 share/icons/breeze/actions/22/lighttableadd-symbolic.svg
 share/icons/breeze/actions/22/lighttableadd.svg
+share/icons/breeze/actions/22/like-liked-symbolic.svg
+share/icons/breeze/actions/22/like-liked.svg
+share/icons/breeze/actions/22/like-symbolic.svg
+share/icons/breeze/actions/22/like.svg
 share/icons/breeze/actions/22/lilypond-symbolic.svg
 share/icons/breeze/actions/22/lilypond.svg
 share/icons/breeze/actions/22/linear-symbolic.svg
@@ -25716,6 +25803,9 @@ share/icons/breeze/actions/22/map-mercator-symbolic.svg
 share/icons/breeze/actions/22/map-mercator.svg
 share/icons/breeze/actions/22/markasblank-symbolic.svg
 share/icons/breeze/actions/22/markasblank.svg
+share/icons/breeze/actions/22/mask-alpha.svg
+share/icons/breeze/actions/22/mask-invert.svg
+share/icons/breeze/actions/22/mask-luma.svg
 share/icons/breeze/actions/22/math0-symbolic.svg
 share/icons/breeze/actions/22/math0.svg
 share/icons/breeze/actions/22/mathmode-symbolic.svg
@@ -26052,6 +26142,8 @@ share/icons/breeze/actions/22/page-simple-symbolic.svg
 share/icons/breeze/actions/22/page-simple.svg
 share/icons/breeze/actions/22/page-zoom-symbolic.svg
 share/icons/breeze/actions/22/page-zoom.svg
+share/icons/breeze/actions/22/paint-gradient-conic-symbolic.svg
+share/icons/breeze/actions/22/paint-gradient-conic.svg
 share/icons/breeze/actions/22/paint-none-symbolic.svg
 share/icons/breeze/actions/22/paint-none.svg
 share/icons/breeze/actions/22/panel-fit-height.svg
@@ -27308,6 +27400,7 @@ share/icons/breeze/actions/22/window-close-symbolic.svg
 share/icons/breeze/actions/22/window-close.svg
 share/icons/breeze/actions/22/window-duplicate-symbolic.svg
 share/icons/breeze/actions/22/window-duplicate.svg
+share/icons/breeze/actions/22/window-focus.svg
 share/icons/breeze/actions/22/window-keep-above-symbolic.svg
 share/icons/breeze/actions/22/window-keep-above.svg
 share/icons/breeze/actions/22/window-keep-below-symbolic.svg
@@ -27741,6 +27834,8 @@ share/icons/breeze/actions/24/chronometer-symbolic.svg
 share/icons/breeze/actions/24/chronometer.svg
 share/icons/breeze/actions/24/circular-arrow-shape-symbolic.svg
 share/icons/breeze/actions/24/circular-arrow-shape.svg
+share/icons/breeze/actions/24/city-symbolic.svg
+share/icons/breeze/actions/24/city.svg
 share/icons/breeze/actions/24/class-or-package-symbolic.svg
 share/icons/breeze/actions/24/class-or-package.svg
 share/icons/breeze/actions/24/class-symbolic.svg
@@ -27847,6 +27942,10 @@ share/icons/breeze/actions/24/coordinate-symbolic.svg
 share/icons/breeze/actions/24/coordinate.svg
 share/icons/breeze/actions/24/copy-coordinates-symbolic.svg
 share/icons/breeze/actions/24/copy-coordinates.svg
+share/icons/breeze/actions/24/country-state-symbolic.svg
+share/icons/breeze/actions/24/country-state.svg
+share/icons/breeze/actions/24/country-symbolic.svg
+share/icons/breeze/actions/24/country.svg
 share/icons/breeze/actions/24/createpath-symbolic.svg
 share/icons/breeze/actions/24/createpath.svg
 share/icons/breeze/actions/24/cross-shape-symbolic.svg
@@ -29028,14 +29127,6 @@ share/icons/breeze/actions/24/im-ban-kick-user-symbolic.svg
 share/icons/breeze/actions/24/im-ban-kick-user.svg
 share/icons/breeze/actions/24/im-ban-user-symbolic.svg
 share/icons/breeze/actions/24/im-ban-user.svg
-share/icons/breeze/actions/24/im-facebook-symbolic.svg
-share/icons/breeze/actions/24/im-facebook.svg
-share/icons/breeze/actions/24/im-gadugadu-symbolic.svg
-share/icons/breeze/actions/24/im-gadugadu.svg
-share/icons/breeze/actions/24/im-google-symbolic.svg
-share/icons/breeze/actions/24/im-google-talk-symbolic.svg
-share/icons/breeze/actions/24/im-google-talk.svg
-share/icons/breeze/actions/24/im-google.svg
 share/icons/breeze/actions/24/im-icq-symbolic.svg
 share/icons/breeze/actions/24/im-icq.svg
 share/icons/breeze/actions/24/im-identi.ca-symbolic.svg
@@ -29048,14 +29139,12 @@ share/icons/breeze/actions/24/im-jabber-symbolic.svg
 share/icons/breeze/actions/24/im-jabber.svg
 share/icons/breeze/actions/24/im-kick-user-symbolic.svg
 share/icons/breeze/actions/24/im-kick-user.svg
+share/icons/breeze/actions/24/im-mastodon-symbolic.svg
+share/icons/breeze/actions/24/im-mastodon.svg
+share/icons/breeze/actions/24/im-matrix-symbolic.svg
+share/icons/breeze/actions/24/im-matrix.svg
 share/icons/breeze/actions/24/im-msn-symbolic.svg
 share/icons/breeze/actions/24/im-msn.svg
-share/icons/breeze/actions/24/im-qq-symbolic.svg
-share/icons/breeze/actions/24/im-qq.svg
-share/icons/breeze/actions/24/im-skype-symbolic.svg
-share/icons/breeze/actions/24/im-skype.svg
-share/icons/breeze/actions/24/im-twitter-symbolic.svg
-share/icons/breeze/actions/24/im-twitter.svg
 share/icons/breeze/actions/24/im-user-away-symbolic.svg
 share/icons/breeze/actions/24/im-user-away.svg
 share/icons/breeze/actions/24/im-user-busy-symbolic.svg
@@ -29068,8 +29157,6 @@ share/icons/breeze/actions/24/im-user-symbolic.svg
 share/icons/breeze/actions/24/im-user.svg
 share/icons/breeze/actions/24/im-yahoo-symbolic.svg
 share/icons/breeze/actions/24/im-yahoo.svg
-share/icons/breeze/actions/24/im-youtube-symbolic.svg
-share/icons/breeze/actions/24/im-youtube.svg
 share/icons/breeze/actions/24/imagecomment-symbolic.svg
 share/icons/breeze/actions/24/imagecomment.svg
 share/icons/breeze/actions/24/info-symbolic.svg
@@ -29211,6 +29298,7 @@ share/icons/breeze/actions/24/keyframe-record.svg
 share/icons/breeze/actions/24/keyframe-remove-symbolic.svg
 share/icons/breeze/actions/24/keyframe-remove.svg
 share/icons/breeze/actions/24/keyframe-symbolic.svg
+share/icons/breeze/actions/24/keyframe-warn.svg
 share/icons/breeze/actions/24/keyframe.svg
 share/icons/breeze/actions/24/kmousetool_off-symbolic.svg
 share/icons/breeze/actions/24/kmousetool_off.svg
@@ -29484,6 +29572,10 @@ share/icons/breeze/actions/24/lighttable-symbolic.svg
 share/icons/breeze/actions/24/lighttable.svg
 share/icons/breeze/actions/24/lighttableadd-symbolic.svg
 share/icons/breeze/actions/24/lighttableadd.svg
+share/icons/breeze/actions/24/like-liked-symbolic.svg
+share/icons/breeze/actions/24/like-liked.svg
+share/icons/breeze/actions/24/like-symbolic.svg
+share/icons/breeze/actions/24/like.svg
 share/icons/breeze/actions/24/lilypond-symbolic.svg
 share/icons/breeze/actions/24/lilypond.svg
 share/icons/breeze/actions/24/linear-symbolic.svg
@@ -29618,6 +29710,9 @@ share/icons/breeze/actions/24/map-mercator-symbolic.svg
 share/icons/breeze/actions/24/map-mercator.svg
 share/icons/breeze/actions/24/markasblank-symbolic.svg
 share/icons/breeze/actions/24/markasblank.svg
+share/icons/breeze/actions/24/mask-alpha.svg
+share/icons/breeze/actions/24/mask-invert.svg
+share/icons/breeze/actions/24/mask-luma.svg
 share/icons/breeze/actions/24/math0-symbolic.svg
 share/icons/breeze/actions/24/math0.svg
 share/icons/breeze/actions/24/mathmode-symbolic.svg
@@ -29954,6 +30049,8 @@ share/icons/breeze/actions/24/page-simple-symbolic.svg
 share/icons/breeze/actions/24/page-simple.svg
 share/icons/breeze/actions/24/page-zoom-symbolic.svg
 share/icons/breeze/actions/24/page-zoom.svg
+share/icons/breeze/actions/24/paint-gradient-conic-symbolic.svg
+share/icons/breeze/actions/24/paint-gradient-conic.svg
 share/icons/breeze/actions/24/paint-none-symbolic.svg
 share/icons/breeze/actions/24/paint-none.svg
 share/icons/breeze/actions/24/panel-fit-height.svg
@@ -31210,6 +31307,7 @@ share/icons/breeze/actions/24/window-close-symbolic.svg
 share/icons/breeze/actions/24/window-close.svg
 share/icons/breeze/actions/24/window-duplicate-symbolic.svg
 share/icons/breeze/actions/24/window-duplicate.svg
+share/icons/breeze/actions/24/window-focus.svg
 share/icons/breeze/actions/24/window-keep-above-symbolic.svg
 share/icons/breeze/actions/24/window-keep-above.svg
 share/icons/breeze/actions/24/window-keep-below-symbolic.svg
@@ -31976,6 +32074,7 @@ share/icons/breeze/applets/128/osd-sbs-left.svg
 share/icons/breeze/applets/128/osd-sbs-sright.svg
 share/icons/breeze/applets/128/osd-shutd-laptop.svg
 share/icons/breeze/applets/128/osd-shutd-screen.svg
+share/icons/breeze/applets/128/osd-use-all.svg
 share/icons/breeze/applets/128/user-ada-lovelace.svg
 share/icons/breeze/applets/128/user-alice-in-wonderland.svg
 share/icons/breeze/applets/128/user-grace-hopper.svg
@@ -32067,6 +32166,7 @@ share/icons/breeze/applets/32/osd-sbs-left.svg
 share/icons/breeze/applets/32/osd-sbs-sright.svg
 share/icons/breeze/applets/32/osd-shutd-laptop.svg
 share/icons/breeze/applets/32/osd-shutd-screen.svg
+share/icons/breeze/applets/32/osd-use-all.svg
 share/icons/breeze/applets/48/osd-duplicate.svg
 share/icons/breeze/applets/48/osd-rotate-ccw.svg
 share/icons/breeze/applets/48/osd-rotate-cw.svg
@@ -32076,6 +32176,7 @@ share/icons/breeze/applets/48/osd-sbs-left.svg
 share/icons/breeze/applets/48/osd-sbs-sright.svg
 share/icons/breeze/applets/48/osd-shutd-laptop.svg
 share/icons/breeze/applets/48/osd-shutd-screen.svg
+share/icons/breeze/applets/48/osd-use-all.svg
 share/icons/breeze/applets/48/weather-clear-night-symbolic.svg
 share/icons/breeze/applets/48/weather-clear-night.svg
 share/icons/breeze/applets/48/weather-clear-symbolic.svg
@@ -32200,6 +32301,7 @@ share/icons/breeze/applets/64/osd-sbs-left.svg
 share/icons/breeze/applets/64/osd-sbs-sright.svg
 share/icons/breeze/applets/64/osd-shutd-laptop.svg
 share/icons/breeze/applets/64/osd-shutd-screen.svg
+share/icons/breeze/applets/64/osd-use-all.svg
 share/icons/breeze/applets/64/preferences-system-tabbox.svg
 share/icons/breeze/applets/64/preferences-system-windows-effect-blur.svg
 share/icons/breeze/applets/64/preferences-system-windows-effect-contrast.svg
@@ -32243,10 +32345,12 @@ share/icons/breeze/applets/64/preferences-system-windows-effect-windowaperture.s
 share/icons/breeze/applets/64/preferences-system-windows-effect-wobblywindows.svg
 share/icons/breeze/applets/64/preferences-system-windows-effect-zoom.svg
 share/icons/breeze/apps/16/accessories-text-editor.svg
+share/icons/breeze/apps/16/alligator-symbolic.svg
 share/icons/breeze/apps/16/elisa-symbolic.svg
 share/icons/breeze/apps/16/fifteenpuzzle-symbolic.svg
 share/icons/breeze/apps/16/hotspot-symbolic.svg
 share/icons/breeze/apps/16/kate-symbolic.svg
+share/icons/breeze/apps/16/kde-builder.svg
 share/icons/breeze/apps/16/kdeconnect-symbolic.svg
 share/icons/breeze/apps/16/kdesrc-build.svg
 share/icons/breeze/apps/16/krfb-symbolic.svg
@@ -32264,6 +32368,7 @@ share/icons/breeze/apps/22/TeamViewer-symbolic.svg
 share/icons/breeze/apps/22/accessories-text-editor.svg
 share/icons/breeze/apps/22/akonadi-symbolic.svg
 share/icons/breeze/apps/22/akregator-symbolic.svg
+share/icons/breeze/apps/22/alligator-symbolic.svg
 share/icons/breeze/apps/22/amarok-symbolic.svg
 share/icons/breeze/apps/22/cantata-symbolic.svg
 share/icons/breeze/apps/22/elisa-symbolic.svg
@@ -32312,6 +32417,7 @@ share/icons/breeze/apps/24/TeamViewer-symbolic.svg
 share/icons/breeze/apps/24/accessories-text-editor.svg
 share/icons/breeze/apps/24/akonadi-symbolic.svg
 share/icons/breeze/apps/24/akregator-symbolic.svg
+share/icons/breeze/apps/24/alligator-symbolic.svg
 share/icons/breeze/apps/24/amarok-symbolic.svg
 share/icons/breeze/apps/24/cantata-symbolic.svg
 share/icons/breeze/apps/24/elisa-symbolic.svg
@@ -32365,7 +32471,6 @@ share/icons/breeze/apps/32/hotspot-symbolic.svg
 share/icons/breeze/apps/32/hwinfo.svg
 share/icons/breeze/apps/32/kate-symbolic.svg
 share/icons/breeze/apps/32/kdeconnect-symbolic.svg
-share/icons/breeze/apps/32/klipper-symbolic.svg
 share/icons/breeze/apps/32/knotes-symbolic.svg
 share/icons/breeze/apps/32/krfb-symbolic.svg
 share/icons/breeze/apps/32/kup.svg
@@ -32384,7 +32489,6 @@ share/icons/breeze/apps/48/accessories-calculator.svg
 share/icons/breeze/apps/48/accessories-character-map.svg
 share/icons/breeze/apps/48/accessories-screenshot-tool.svg
 share/icons/breeze/apps/48/accessories-text-editor.svg
-share/icons/breeze/apps/48/acroread.svg
 share/icons/breeze/apps/48/akregator.svg
 share/icons/breeze/apps/48/alligator.svg
 share/icons/breeze/apps/48/amarok.svg
@@ -32457,6 +32561,7 @@ share/icons/breeze/apps/48/kcachegrind.svg
 share/icons/breeze/apps/48/kcalc.svg
 share/icons/breeze/apps/48/kchart.svg
 share/icons/breeze/apps/48/kcolorchooser.svg
+share/icons/breeze/apps/48/kde-builder.svg
 share/icons/breeze/apps/48/kde-frameworks.svg
 share/icons/breeze/apps/48/kde-im-log-viewer.svg
 share/icons/breeze/apps/48/kde.svg
@@ -32923,6 +33028,8 @@ share/icons/breeze/devices/16/network-bluetooth-symbolic.svg
 share/icons/breeze/devices/16/network-bluetooth.svg
 share/icons/breeze/devices/16/network-modem-symbolic.svg
 share/icons/breeze/devices/16/network-modem.svg
+share/icons/breeze/devices/16/network-nfc-inactive.svg
+share/icons/breeze/devices/16/network-nfc.svg
 share/icons/breeze/devices/16/network-rj11-female-symbolic.svg
 share/icons/breeze/devices/16/network-rj11-female.svg
 share/icons/breeze/devices/16/network-rj45-female-symbolic.svg
@@ -32973,16 +33080,22 @@ share/icons/breeze/devices/16/uav-symbolic.svg
 share/icons/breeze/devices/16/uav.svg
 share/icons/breeze/devices/16@2x
 share/icons/breeze/devices/16@3x
+share/icons/breeze/devices/22/audio-card-bluetooth.svg
 share/icons/breeze/devices/22/audio-card-symbolic.svg
 share/icons/breeze/devices/22/audio-card.svg
+share/icons/breeze/devices/22/audio-headphones-bluetooth.svg
 share/icons/breeze/devices/22/audio-headphones-symbolic.svg
 share/icons/breeze/devices/22/audio-headphones.svg
+share/icons/breeze/devices/22/audio-headset-bluetooth.svg
 share/icons/breeze/devices/22/audio-headset-symbolic.svg
 share/icons/breeze/devices/22/audio-headset.svg
 share/icons/breeze/devices/22/audio-input-microphone-symbolic.svg
 share/icons/breeze/devices/22/audio-input-microphone.svg
 share/icons/breeze/devices/22/audio-radio-symbolic.svg
 share/icons/breeze/devices/22/audio-radio.svg
+share/icons/breeze/devices/22/audio-speakers-bluetooth.svg
+share/icons/breeze/devices/22/audio-speakers-symbolic.svg
+share/icons/breeze/devices/22/audio-speakers.svg
 share/icons/breeze/devices/22/auth-sim-symbolic.svg
 share/icons/breeze/devices/22/auth-sim.svg
 share/icons/breeze/devices/22/battery-ups-symbolic.svg
@@ -33107,6 +33220,8 @@ share/icons/breeze/devices/22/smartphone-symbolic.svg
 share/icons/breeze/devices/22/smartphone.svg
 share/icons/breeze/devices/22/tablet-symbolic.svg
 share/icons/breeze/devices/22/tablet.svg
+share/icons/breeze/devices/22/tv-symbolic.svg
+share/icons/breeze/devices/22/tv.svg
 share/icons/breeze/devices/22/uav-quadcopter-symbolic.svg
 share/icons/breeze/devices/22/uav-quadcopter.svg
 share/icons/breeze/devices/22/uav-symbolic.svg
@@ -33116,16 +33231,22 @@ share/icons/breeze/devices/22/video-television-symbolic.svg
 share/icons/breeze/devices/22/video-television.svg
 share/icons/breeze/devices/22@2x
 share/icons/breeze/devices/22@3x
+share/icons/breeze/devices/24/audio-card-bluetooth.svg
 share/icons/breeze/devices/24/audio-card-symbolic.svg
 share/icons/breeze/devices/24/audio-card.svg
+share/icons/breeze/devices/24/audio-headphones-bluetooth.svg
 share/icons/breeze/devices/24/audio-headphones-symbolic.svg
 share/icons/breeze/devices/24/audio-headphones.svg
+share/icons/breeze/devices/24/audio-headset-bluetooth.svg
 share/icons/breeze/devices/24/audio-headset-symbolic.svg
 share/icons/breeze/devices/24/audio-headset.svg
 share/icons/breeze/devices/24/audio-input-microphone-symbolic.svg
 share/icons/breeze/devices/24/audio-input-microphone.svg
 share/icons/breeze/devices/24/audio-radio-symbolic.svg
 share/icons/breeze/devices/24/audio-radio.svg
+share/icons/breeze/devices/24/audio-speakers-bluetooth.svg
+share/icons/breeze/devices/24/audio-speakers-symbolic.svg
+share/icons/breeze/devices/24/audio-speakers.svg
 share/icons/breeze/devices/24/auth-sim-symbolic.svg
 share/icons/breeze/devices/24/auth-sim.svg
 share/icons/breeze/devices/24/battery-ups-symbolic.svg
@@ -33250,6 +33371,8 @@ share/icons/breeze/devices/24/smartphone-symbolic.svg
 share/icons/breeze/devices/24/smartphone.svg
 share/icons/breeze/devices/24/tablet-symbolic.svg
 share/icons/breeze/devices/24/tablet.svg
+share/icons/breeze/devices/24/tv-symbolic.svg
+share/icons/breeze/devices/24/tv.svg
 share/icons/breeze/devices/24/uav-quadcopter-symbolic.svg
 share/icons/breeze/devices/24/uav-quadcopter.svg
 share/icons/breeze/devices/24/uav-symbolic.svg
@@ -33273,10 +33396,14 @@ share/icons/breeze/devices/32/phone-battery.svg
 share/icons/breeze/devices/32/phone-symbolic.svg
 share/icons/breeze/devices/32/printer-symbolic.svg
 share/icons/breeze/devices/32/video-display-brightness-symbolic.svg
+share/icons/breeze/devices/64/audio-card-bluetooth.svg
 share/icons/breeze/devices/64/audio-card.svg
+share/icons/breeze/devices/64/audio-headphones-bluetooth.svg
 share/icons/breeze/devices/64/audio-headphones.svg
+share/icons/breeze/devices/64/audio-headset-bluetooth.svg
 share/icons/breeze/devices/64/audio-headset.svg
 share/icons/breeze/devices/64/audio-input-microphone.svg
+share/icons/breeze/devices/64/audio-speakers-bluetooth.svg
 share/icons/breeze/devices/64/audio-speakers.svg
 share/icons/breeze/devices/64/auth-sim.svg
 share/icons/breeze/devices/64/battery.svg
@@ -33331,6 +33458,7 @@ share/icons/breeze/devices/64/printer-laser.svg
 share/icons/breeze/devices/64/printer.svg
 share/icons/breeze/devices/64/scanner.svg
 share/icons/breeze/devices/64/smartphone.svg
+share/icons/breeze/devices/64/tv.svg
 share/icons/breeze/devices/64/video-display.svg
 share/icons/breeze/devices/64/video-television.svg
 share/icons/breeze/emblems/16/checkmark.svg
@@ -33574,6 +33702,7 @@ share/icons/breeze/mimetypes/16/application-rtf.svg
 share/icons/breeze/mimetypes/16/application-sql.svg
 share/icons/breeze/mimetypes/16/application-sxw.svg
 share/icons/breeze/mimetypes/16/application-toml.svg
+share/icons/breeze/mimetypes/16/application-vnd.android.app-bundle.svg
 share/icons/breeze/mimetypes/16/application-vnd.android.package-archive.svg
 share/icons/breeze/mimetypes/16/application-vnd.appimage.svg
 share/icons/breeze/mimetypes/16/application-vnd.apple.pkpass.svg
@@ -33667,6 +33796,7 @@ share/icons/breeze/mimetypes/16/application-x-ar.svg
 share/icons/breeze/mimetypes/16/application-x-arc.svg
 share/icons/breeze/mimetypes/16/application-x-archive.svg
 share/icons/breeze/mimetypes/16/application-x-arj.svg
+share/icons/breeze/mimetypes/16/application-x-audacity-project+sqlite3.svg
 share/icons/breeze/mimetypes/16/application-x-audacity-project.svg
 share/icons/breeze/mimetypes/16/application-x-awk.svg
 share/icons/breeze/mimetypes/16/application-x-bittorrent.svg
@@ -33935,6 +34065,7 @@ share/icons/breeze/mimetypes/16/text-vcalendar.svg
 share/icons/breeze/mimetypes/16/text-vnd.abc.svg
 share/icons/breeze/mimetypes/16/text-vnd.kde.kcrash-report.svg
 share/icons/breeze/mimetypes/16/text-vnd.trolltech.linguist.svg
+share/icons/breeze/mimetypes/16/text-vnd.typst.svg
 share/icons/breeze/mimetypes/16/text-vnd.wap.wml.svg
 share/icons/breeze/mimetypes/16/text-vtt.svg
 share/icons/breeze/mimetypes/16/text-wiki.svg
@@ -33993,13 +34124,13 @@ share/icons/breeze/mimetypes/16/text-x-rpm-spec.svg
 share/icons/breeze/mimetypes/16/text-x-rust.svg
 share/icons/breeze/mimetypes/16/text-x-scala.svg
 share/icons/breeze/mimetypes/16/text-x-script.svg
+share/icons/breeze/mimetypes/16/text-x-shellscript.svg
 share/icons/breeze/mimetypes/16/text-x-sql.svg
 share/icons/breeze/mimetypes/16/text-x-ssa.svg
 share/icons/breeze/mimetypes/16/text-x-subviewer.svg
 share/icons/breeze/mimetypes/16/text-x-tcl.svg
 share/icons/breeze/mimetypes/16/text-x-tex.svg
 share/icons/breeze/mimetypes/16/text-x-texinfo.svg
-share/icons/breeze/mimetypes/16/text-x-typst.svg
 share/icons/breeze/mimetypes/16/text-x-vcard.svg
 share/icons/breeze/mimetypes/16/text-x-xslfo.svg
 share/icons/breeze/mimetypes/16/text-xmcd.svg
@@ -34091,6 +34222,7 @@ share/icons/breeze/mimetypes/22/application-rtf.svg
 share/icons/breeze/mimetypes/22/application-sql.svg
 share/icons/breeze/mimetypes/22/application-sxw.svg
 share/icons/breeze/mimetypes/22/application-toml.svg
+share/icons/breeze/mimetypes/22/application-vnd.android.app-bundle.svg
 share/icons/breeze/mimetypes/22/application-vnd.android.package-archive.svg
 share/icons/breeze/mimetypes/22/application-vnd.appimage.svg
 share/icons/breeze/mimetypes/22/application-vnd.apple.pkpass.svg
@@ -34184,6 +34316,7 @@ share/icons/breeze/mimetypes/22/application-x-ar.svg
 share/icons/breeze/mimetypes/22/application-x-arc.svg
 share/icons/breeze/mimetypes/22/application-x-archive.svg
 share/icons/breeze/mimetypes/22/application-x-arj.svg
+share/icons/breeze/mimetypes/22/application-x-audacity-project+sqlite3.svg
 share/icons/breeze/mimetypes/22/application-x-audacity-project.svg
 share/icons/breeze/mimetypes/22/application-x-awk.svg
 share/icons/breeze/mimetypes/22/application-x-bittorrent.svg
@@ -34452,6 +34585,7 @@ share/icons/breeze/mimetypes/22/text-vcalendar.svg
 share/icons/breeze/mimetypes/22/text-vnd.abc.svg
 share/icons/breeze/mimetypes/22/text-vnd.kde.kcrash-report.svg
 share/icons/breeze/mimetypes/22/text-vnd.trolltech.linguist.svg
+share/icons/breeze/mimetypes/22/text-vnd.typst.svg
 share/icons/breeze/mimetypes/22/text-vnd.wap.wml.svg
 share/icons/breeze/mimetypes/22/text-vtt.svg
 share/icons/breeze/mimetypes/22/text-wiki.svg
@@ -34507,13 +34641,13 @@ share/icons/breeze/mimetypes/22/text-x-readme.svg
 share/icons/breeze/mimetypes/22/text-x-rpm-spec.svg
 share/icons/breeze/mimetypes/22/text-x-rust.svg
 share/icons/breeze/mimetypes/22/text-x-script.svg
+share/icons/breeze/mimetypes/22/text-x-shellscript.svg
 share/icons/breeze/mimetypes/22/text-x-sql.svg
 share/icons/breeze/mimetypes/22/text-x-ssa.svg
 share/icons/breeze/mimetypes/22/text-x-subviewer.svg
 share/icons/breeze/mimetypes/22/text-x-tcl.svg
 share/icons/breeze/mimetypes/22/text-x-tex.svg
 share/icons/breeze/mimetypes/22/text-x-texinfo.svg
-share/icons/breeze/mimetypes/22/text-x-typst.svg
 share/icons/breeze/mimetypes/22/text-x-vcard.svg
 share/icons/breeze/mimetypes/22/text-x-xslfo.svg
 share/icons/breeze/mimetypes/22/text-xmcd.svg
@@ -34605,6 +34739,7 @@ share/icons/breeze/mimetypes/24/application-rtf.svg
 share/icons/breeze/mimetypes/24/application-sql.svg
 share/icons/breeze/mimetypes/24/application-sxw.svg
 share/icons/breeze/mimetypes/24/application-toml.svg
+share/icons/breeze/mimetypes/24/application-vnd.android.app-bundle.svg
 share/icons/breeze/mimetypes/24/application-vnd.android.package-archive.svg
 share/icons/breeze/mimetypes/24/application-vnd.appimage.svg
 share/icons/breeze/mimetypes/24/application-vnd.apple.pkpass.svg
@@ -34698,6 +34833,7 @@ share/icons/breeze/mimetypes/24/application-x-ar.svg
 share/icons/breeze/mimetypes/24/application-x-arc.svg
 share/icons/breeze/mimetypes/24/application-x-archive.svg
 share/icons/breeze/mimetypes/24/application-x-arj.svg
+share/icons/breeze/mimetypes/24/application-x-audacity-project+sqlite3.svg
 share/icons/breeze/mimetypes/24/application-x-audacity-project.svg
 share/icons/breeze/mimetypes/24/application-x-awk.svg
 share/icons/breeze/mimetypes/24/application-x-bittorrent.svg
@@ -34965,6 +35101,7 @@ share/icons/breeze/mimetypes/24/text-vcalendar.svg
 share/icons/breeze/mimetypes/24/text-vnd.abc.svg
 share/icons/breeze/mimetypes/24/text-vnd.kde.kcrash-report.svg
 share/icons/breeze/mimetypes/24/text-vnd.trolltech.linguist.svg
+share/icons/breeze/mimetypes/24/text-vnd.typst.svg
 share/icons/breeze/mimetypes/24/text-vnd.wap.wml.svg
 share/icons/breeze/mimetypes/24/text-vtt.svg
 share/icons/breeze/mimetypes/24/text-wiki.svg
@@ -35020,13 +35157,13 @@ share/icons/breeze/mimetypes/24/text-x-readme.svg
 share/icons/breeze/mimetypes/24/text-x-rpm-spec.svg
 share/icons/breeze/mimetypes/24/text-x-rust.svg
 share/icons/breeze/mimetypes/24/text-x-script.svg
+share/icons/breeze/mimetypes/24/text-x-shellscript.svg
 share/icons/breeze/mimetypes/24/text-x-sql.svg
 share/icons/breeze/mimetypes/24/text-x-ssa.svg
 share/icons/breeze/mimetypes/24/text-x-subviewer.svg
 share/icons/breeze/mimetypes/24/text-x-tcl.svg
 share/icons/breeze/mimetypes/24/text-x-tex.svg
 share/icons/breeze/mimetypes/24/text-x-texinfo.svg
-share/icons/breeze/mimetypes/24/text-x-typst.svg
 share/icons/breeze/mimetypes/24/text-x-vcard.svg
 share/icons/breeze/mimetypes/24/text-x-xslfo.svg
 share/icons/breeze/mimetypes/24/text-xmcd.svg
@@ -35119,6 +35256,7 @@ share/icons/breeze/mimetypes/32/application-rtf.svg
 share/icons/breeze/mimetypes/32/application-sql.svg
 share/icons/breeze/mimetypes/32/application-sxw.svg
 share/icons/breeze/mimetypes/32/application-toml.svg
+share/icons/breeze/mimetypes/32/application-vnd.android.app-bundle.svg
 share/icons/breeze/mimetypes/32/application-vnd.android.package-archive.svg
 share/icons/breeze/mimetypes/32/application-vnd.appimage.svg
 share/icons/breeze/mimetypes/32/application-vnd.apple.pkpass.svg
@@ -35211,6 +35349,7 @@ share/icons/breeze/mimetypes/32/application-x-ar.svg
 share/icons/breeze/mimetypes/32/application-x-arc.svg
 share/icons/breeze/mimetypes/32/application-x-archive.svg
 share/icons/breeze/mimetypes/32/application-x-arj.svg
+share/icons/breeze/mimetypes/32/application-x-audacity-project+sqlite3.svg
 share/icons/breeze/mimetypes/32/application-x-audacity-project.svg
 share/icons/breeze/mimetypes/32/application-x-awk.svg
 share/icons/breeze/mimetypes/32/application-x-bittorrent.svg
@@ -35479,6 +35618,7 @@ share/icons/breeze/mimetypes/32/text-vcalendar.svg
 share/icons/breeze/mimetypes/32/text-vnd.abc.svg
 share/icons/breeze/mimetypes/32/text-vnd.kde.kcrash-report.svg
 share/icons/breeze/mimetypes/32/text-vnd.trolltech.linguist.svg
+share/icons/breeze/mimetypes/32/text-vnd.typst.svg
 share/icons/breeze/mimetypes/32/text-vnd.wap.wml.svg
 share/icons/breeze/mimetypes/32/text-vtt.svg
 share/icons/breeze/mimetypes/32/text-wiki.svg
@@ -35537,13 +35677,13 @@ share/icons/breeze/mimetypes/32/text-x-rpm-spec.svg
 share/icons/breeze/mimetypes/32/text-x-rust.svg
 share/icons/breeze/mimetypes/32/text-x-scala.svg
 share/icons/breeze/mimetypes/32/text-x-script.svg
+share/icons/breeze/mimetypes/32/text-x-shellscript.svg
 share/icons/breeze/mimetypes/32/text-x-sql.svg
 share/icons/breeze/mimetypes/32/text-x-ssa.svg
 share/icons/breeze/mimetypes/32/text-x-subviewer.svg
 share/icons/breeze/mimetypes/32/text-x-tcl.svg
 share/icons/breeze/mimetypes/32/text-x-tex.svg
 share/icons/breeze/mimetypes/32/text-x-texinfo.svg
-share/icons/breeze/mimetypes/32/text-x-typst.svg
 share/icons/breeze/mimetypes/32/text-x-vcard.svg
 share/icons/breeze/mimetypes/32/text-x-xslfo.svg
 share/icons/breeze/mimetypes/32/text-xmcd.svg
@@ -35599,6 +35739,7 @@ share/icons/breeze/mimetypes/32/x-office-document.svg
 share/icons/breeze/mimetypes/32/x-office-drawing.svg
 share/icons/breeze/mimetypes/32/x-office-presentation.svg
 share/icons/breeze/mimetypes/32/x-office-spreadsheet.svg
+share/icons/breeze/mimetypes/48/inode-directory.svg
 share/icons/breeze/mimetypes/64/android-package-archive.svg
 share/icons/breeze/mimetypes/64/application-atom+xml.svg
 share/icons/breeze/mimetypes/64/application-certificate.svg
@@ -35633,6 +35774,7 @@ share/icons/breeze/mimetypes/64/application-rtf.svg
 share/icons/breeze/mimetypes/64/application-sql.svg
 share/icons/breeze/mimetypes/64/application-sxw.svg
 share/icons/breeze/mimetypes/64/application-toml.svg
+share/icons/breeze/mimetypes/64/application-vnd.android.app-bundle.svg
 share/icons/breeze/mimetypes/64/application-vnd.android.package-archive.svg
 share/icons/breeze/mimetypes/64/application-vnd.appimage.svg
 share/icons/breeze/mimetypes/64/application-vnd.apple.pkpass.svg
@@ -35726,6 +35868,7 @@ share/icons/breeze/mimetypes/64/application-x-ar.svg
 share/icons/breeze/mimetypes/64/application-x-arc.svg
 share/icons/breeze/mimetypes/64/application-x-archive.svg
 share/icons/breeze/mimetypes/64/application-x-arj.svg
+share/icons/breeze/mimetypes/64/application-x-audacity-project+sqlite3.svg
 share/icons/breeze/mimetypes/64/application-x-audacity-project.svg
 share/icons/breeze/mimetypes/64/application-x-awk.svg
 share/icons/breeze/mimetypes/64/application-x-bittorrent.svg
@@ -35993,6 +36136,7 @@ share/icons/breeze/mimetypes/64/text-vcalendar.svg
 share/icons/breeze/mimetypes/64/text-vnd.abc.svg
 share/icons/breeze/mimetypes/64/text-vnd.kde.kcrash-report.svg
 share/icons/breeze/mimetypes/64/text-vnd.trolltech.linguist.svg
+share/icons/breeze/mimetypes/64/text-vnd.typst.svg
 share/icons/breeze/mimetypes/64/text-vnd.wap.wml.svg
 share/icons/breeze/mimetypes/64/text-vtt.svg
 share/icons/breeze/mimetypes/64/text-wiki.svg
@@ -36052,13 +36196,13 @@ share/icons/breeze/mimetypes/64/text-x-sass.svg
 share/icons/breeze/mimetypes/64/text-x-scala.svg
 share/icons/breeze/mimetypes/64/text-x-script.svg
 share/icons/breeze/mimetypes/64/text-x-scss.svg
+share/icons/breeze/mimetypes/64/text-x-shellscript.svg
 share/icons/breeze/mimetypes/64/text-x-sql.svg
 share/icons/breeze/mimetypes/64/text-x-ssa.svg
 share/icons/breeze/mimetypes/64/text-x-subviewer.svg
 share/icons/breeze/mimetypes/64/text-x-tcl.svg
 share/icons/breeze/mimetypes/64/text-x-tex.svg
 share/icons/breeze/mimetypes/64/text-x-texinfo.svg
-share/icons/breeze/mimetypes/64/text-x-typst.svg
 share/icons/breeze/mimetypes/64/text-x-vcard.svg
 share/icons/breeze/mimetypes/64/text-x-xslfo.svg
 share/icons/breeze/mimetypes/64/text-xmcd.svg
@@ -37180,6 +37324,7 @@ share/icons/breeze/places/96/user-desktop.svg
 share/icons/breeze/places/96/user-home.svg
 share/icons/breeze/places/96/user-trash-full.svg
 share/icons/breeze/places/96/user-trash.svg
+share/icons/breeze/preferences/16/preferences-system-windows-move.svg
 share/icons/breeze/preferences/22/device-notifier.svg
 share/icons/breeze/preferences/22/plasma-search.svg
 share/icons/breeze/preferences/22/preferences-desktop-accessibility-symbolic.svg
@@ -37274,6 +37419,7 @@ share/icons/breeze/preferences/22/preferences-system-user-sudo.svg
 share/icons/breeze/preferences/22/preferences-system-users-symbolic.svg
 share/icons/breeze/preferences/22/preferences-system-windows-actions.svg
 share/icons/breeze/preferences/22/preferences-system-windows-behavior.svg
+share/icons/breeze/preferences/22/preferences-system-windows-move-symbolic.svg
 share/icons/breeze/preferences/22/preferences-system-windows-move.svg
 share/icons/breeze/preferences/22/preferences-system-windows.svg
 share/icons/breeze/preferences/22/preferences-virtualization-container.svg
@@ -37377,6 +37523,7 @@ share/icons/breeze/preferences/24/preferences-system-user-sudo.svg
 share/icons/breeze/preferences/24/preferences-system-users-symbolic.svg
 share/icons/breeze/preferences/24/preferences-system-windows-actions.svg
 share/icons/breeze/preferences/24/preferences-system-windows-behavior.svg
+share/icons/breeze/preferences/24/preferences-system-windows-move-symbolic.svg
 share/icons/breeze/preferences/24/preferences-system-windows-move.svg
 share/icons/breeze/preferences/24/preferences-system-windows.svg
 share/icons/breeze/preferences/24/preferences-virtualization-container.svg
@@ -37471,7 +37618,7 @@ share/icons/breeze/preferences/32/preferences-log.svg
 share/icons/breeze/preferences/32/preferences-online-accounts.svg
 share/icons/breeze/preferences/32/preferences-other.svg
 share/icons/breeze/preferences/32/preferences-plugin.svg
-share/icons/breeze/preferences/32/preferences-%%CMAKE_BUILD_TYPE%%notes.svg
+share/icons/breeze/preferences/32/preferences-releasenotes.svg
 share/icons/breeze/preferences/32/preferences-scroll.svg
 share/icons/breeze/preferences/32/preferences-security-apparmor.svg
 share/icons/breeze/preferences/32/preferences-security-firewall.svg
@@ -37590,7 +37737,7 @@ share/icons/breeze/preferences/32/yast-nis.svg
 share/icons/breeze/preferences/32/yast-ntp-client.svg
 share/icons/breeze/preferences/32/yast-printer.svg
 share/icons/breeze/preferences/32/yast-proxy.svg
-share/icons/breeze/preferences/32/yast-%%CMAKE_BUILD_TYPE%%-notes.svg
+share/icons/breeze/preferences/32/yast-release-notes.svg
 share/icons/breeze/preferences/32/yast-remote.svg
 share/icons/breeze/preferences/32/yast-samba-client.svg
 share/icons/breeze/preferences/32/yast-samba-server.svg
@@ -37808,6 +37955,7 @@ share/icons/breeze/status/16/crow-translate-tray-symbolic.svg
 share/icons/breeze/status/16/crow-translate-tray.svg
 share/icons/breeze/status/16/data-error.svg
 share/icons/breeze/status/16/data-information.svg
+share/icons/breeze/status/16/data-question.svg
 share/icons/breeze/status/16/data-warning.svg
 share/icons/breeze/status/16/device-notifier-symbolic.svg
 share/icons/breeze/status/16/dialog-error.svg
@@ -37981,6 +38129,7 @@ share/icons/breeze/status/16/view-wrapped-symbolic-rtl.svg
 share/icons/breeze/status/16/view-wrapped-symbolic.svg
 share/icons/breeze/status/16/waveform-off-symbolic.svg
 share/icons/breeze/status/16/waveform-off.svg
+share/icons/breeze/status/16/zeal-tray.svg
 share/icons/breeze/status/16@2x
 share/icons/breeze/status/16@3x
 share/icons/breeze/status/22/appointment-recurring-symbolic.svg
@@ -38192,6 +38341,7 @@ share/icons/breeze/status/22/com.github.ztefn.haguichi-disconnected-symbolic.svg
 share/icons/breeze/status/22/com.github.ztefn.haguichi-disconnected.svg
 share/icons/breeze/status/22/data-error.svg
 share/icons/breeze/status/22/data-information.svg
+share/icons/breeze/status/22/data-question.svg
 share/icons/breeze/status/22/data-success.svg
 share/icons/breeze/status/22/data-warning.svg
 share/icons/breeze/status/22/device-notifier-symbolic.svg
@@ -38809,6 +38959,7 @@ share/icons/breeze/status/22/video-off-symbolic.svg
 share/icons/breeze/status/22/video-off.svg
 share/icons/breeze/status/22/waveform-off-symbolic.svg
 share/icons/breeze/status/22/waveform-off.svg
+share/icons/breeze/status/22/zeal-tray.svg
 share/icons/breeze/status/22@2x
 share/icons/breeze/status/22@3x
 share/icons/breeze/status/24/appointment-recurring-symbolic.svg
@@ -39020,6 +39171,7 @@ share/icons/breeze/status/24/com.github.ztefn.haguichi-disconnected-symbolic.svg
 share/icons/breeze/status/24/com.github.ztefn.haguichi-disconnected.svg
 share/icons/breeze/status/24/data-error.svg
 share/icons/breeze/status/24/data-information.svg
+share/icons/breeze/status/24/data-question.svg
 share/icons/breeze/status/24/data-success.svg
 share/icons/breeze/status/24/data-warning.svg
 share/icons/breeze/status/24/device-notifier-symbolic.svg
@@ -39637,6 +39789,7 @@ share/icons/breeze/status/24/video-off-symbolic.svg
 share/icons/breeze/status/24/video-off.svg
 share/icons/breeze/status/24/waveform-off-symbolic.svg
 share/icons/breeze/status/24/waveform-off.svg
+share/icons/breeze/status/24/zeal-tray.svg
 share/icons/breeze/status/24@2x
 share/icons/breeze/status/24@3x
 share/icons/breeze/status/32/appointment-recurring-symbolic.svg
@@ -39791,6 +39944,7 @@ share/icons/breeze/status/32/input-keyboard-virtual-off.svg
 share/icons/breeze/status/32/input-keyboard-virtual-on.svg
 share/icons/breeze/status/32/input-num-on.svg
 share/icons/breeze/status/32/keyboard-layout.svg
+share/icons/breeze/status/32/klipper-symbolic.svg
 share/icons/breeze/status/32/plasmavault_error.svg
 share/icons/breeze/status/32/quassel_inactive.svg
 share/icons/breeze/status/32/quassel_message.svg
@@ -39803,7 +39957,7 @@ share/icons/breeze/status/32/rotation-locked-portrait.svg
 share/icons/breeze/status/32/software-updates-additional.svg
 share/icons/breeze/status/32/software-updates-important.svg
 share/icons/breeze/status/32/software-updates-inactive.svg
-share/icons/breeze/status/32/software-updates-%%CMAKE_BUILD_TYPE%%.svg
+share/icons/breeze/status/32/software-updates-release.svg
 share/icons/breeze/status/32/software-updates-security.svg
 share/icons/breeze/status/32/software-updates-updates.svg
 share/icons/breeze/status/32/task-recurring-symbolic.svg

@@ -1,5 +1,5 @@
 PORTNAME=	pg_textsearch
-PORTVERSION=	0.6.1
+PORTVERSION=	1.7.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	databases
 
@@ -9,7 +9,10 @@ WWW=		https://github.com/timescale/pg_textsearch
 
 LICENSE=	PostgreSQL
 
-USES=		gmake pgsql:17-18
+NOT_FOR_ARCHS=		i386
+NOT_FOR_ARCHS_REASON=	metapage layout assumes 8-byte alignment of uint64 (offsetof asserts fail)
+
+USES=		gmake pgsql:17-19
 
 WANT_PGSQL=	server
 USE_GITHUB=	yes

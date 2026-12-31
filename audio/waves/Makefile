@@ -1,15 +1,17 @@
 PORTNAME=	waves
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.42
-PORTREVISION=	1
+DISTVERSION=	0.1.52
+PORTREVISION=	0
 CATEGORIES=	audio
 
 MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Terminal music player with MusicBrainz tagging, and Last.fm scrobbling
 WWW=		https://github.com/llehouerou/waves
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BROKEN_i386=	does not compile
 
 LIB_DEPENDS=	libasound.so:audio/alsa-lib
 RUN_DEPENDS=	alsa-plugins>=1.2.12:audio/alsa-plugins \

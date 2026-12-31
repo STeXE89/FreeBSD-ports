@@ -1,5 +1,6 @@
 PORTNAME=	emby-server
 DISTVERSION=	4.9.3.0
+PORTREVISION=	7
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/MediaBrowser/Emby.Releases/releases/download/${DISTVERSION}/ \
 		https://mediabrowser.github.io/embytools/
@@ -71,9 +72,11 @@ RUN_DEPENDS=	dotnet8>0:lang/dotnet8 \
 		pango>0:x11-toolkits/pango \
 		tiff>0:graphics/tiff
 
-USES=		compiler:c11 gmake iconv libarchive:run localbase:ldflags pkgconfig sqlite ssl:run
+USES=		compiler:c11 cpe gmake iconv libarchive:run localbase:ldflags pkgconfig sqlite ssl:run
 USE_GNOME=	cairo glib20 librsvg2
 USE_RC_SUBR=	${PORTNAME}
+
+CPE_PRODUCT=	emby
 
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--cc="${CC}" \
@@ -117,6 +120,7 @@ CONFIGURE_ARGS=	--cc="${CC}" \
 		--enable-version3
 
 MAKE_ENV=	V=1
+CFLAGS+=	-Wno-incompatible-function-pointer-types
 
 NOPRECIOUSMAKEVARS=	yes
 SUB_FILES=	SQLitePCLRaw.provider.sqlite3.dll.config

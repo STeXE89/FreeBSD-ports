@@ -1,6 +1,7 @@
 PORTNAME=	elephant
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.20.2
+DISTVERSION=	2.22.1
+PORTREVISION=	4
 CATEGORIES=	sysutils
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -13,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 NOT_FOR_ARCHS=		aarch64 armv7 i386
 NOT_FOR_ARCHS_REASON=	-buildmode=plugin is not supported on these architectures
 
-USES=		go:1.25+,modules
+USES=		go:1.27+,modules
 
 GO_MODULE=	github.com/abenz1267/elephant/v2
 GO_TARGET=	./cmd/elephant
@@ -22,13 +23,13 @@ PLIST_FILES=	bin/${PORTNAME}
 PORTDOCS=	README.md
 
 OPTIONS_DEFINE=		DOCS
-# BITWARDEN: Runtime dependency rbw is not in ports tree yet
-OPTIONS_DEFAULT=	${OPTIONS_GROUP_PROVIDERS:NBITWARDEN:NNIRIACTIONS:NNIRISESSIONS}
+OPTIONS_DEFAULT=	${OPTIONS_GROUP_PROVIDERS:NNIRIACTIONS:NNIRISESSIONS}
 OPTIONS_GROUP=		PROVIDERS
 OPTIONS_GROUP_PROVIDERS=1PASSWORD BITWARDEN BOOKMARKS CALC CLIPBOARD \
 			DESKTOPAPPLICATIONS FILES MENUS NIRIACTIONS \
-			NIRISESSIONS PROVIDERLIST RUNNER SNIPPETS SYMBOLS TODO \
-			UNICODE WEBSEARCH WINDOWS WIREPLUMBER
+			NIRISESSIONS PLAYERCTL PROTONPASS PROVIDERLIST RUNNER \
+			SNIPPETS SYMBOLS TODO UNICODE WEBSEARCH WINDOWS \
+			WIREPLUMBER
 
 PROVIDERS_DESC=		Enabled providers
 1PASSWORD_DESC=		Access your 1Password vaults
@@ -41,7 +42,9 @@ FILES_DESC=		Find files/folders
 MENUS_DESC=		Create custom menus
 NIRIACTIONS_DESC=	Search and execute Niri actions
 NIRISESSIONS_DESC=	Create predefined session layouts and open them
+PROTONPASS_DESC=	Access your Proton Pass vaults
 PROVIDERLIST_DESC=	Lists all providers and configured menus
+PLAYERCTL_DESC=		Control media/audio players with playerctl
 RUNNER_DESC=		Execute everything installed in your PATH
 SNIPPETS_DESC=		Create and access text snippets
 SYMBOLS_DESC=		Search for emojis and symbols
@@ -53,7 +56,8 @@ WIREPLUMBER_DESC=	Configure audio devices via Pipewire/Wireplumber
 
 1PASSWORD_RUN_DEPENDS=	op:security/1password-client2
 1PASSWORD_PLIST_FILES=	etc/xdg/elephant/providers/1password.so
-BITWARDEN_RUN_DEPENDS=	wl-copy:x11/wl-clipboard \
+BITWARDEN_RUN_DEPENDS=	rbw:security/rbw \
+			wl-copy:x11/wl-clipboard \
 			wtype:x11/wtype
 BITWARDEN_PLIST_FILES=	etc/xdg/elephant/providers/bitwarden.so
 BOOKMARKS_RUN_DEPENDS=	jq:textproc/jq
@@ -73,6 +77,11 @@ NIRIACTIONS_RUN_DEPENDS=niri:x11-wm/niri
 NIRIACTIONS_PLIST_FILES=etc/xdg/elephant/providers/niriactions.so
 NIRISESSIONS_RUN_DEPENDS=niri:x11-wm/niri
 NIRISESSIONS_PLIST_FILES=etc/xdg/elephant/providers/nirisessions.so
+PLAYERCTL_RUN_DEPENDS=	playerctl:multimedia/playerctl
+PLAYERCTL_PLIST_FILES=	etc/xdg/elephant/providers/playerctl.so
+PROTONPASS_RUN_DEPENDS=	pass-cli:security/pass-cli \
+			wl-copy:x11/wl-clipboard
+PROTONPASS_PLIST_FILES=	etc/xdg/elephant/providers/protonpass.so
 PROVIDERLIST_PLIST_FILES=etc/xdg/elephant/providers/providerlist.so
 RUNNER_PLIST_FILES=	etc/xdg/elephant/providers/runner.so
 SNIPPETS_RUN_DEPENDS=	wtype:x11/wtype

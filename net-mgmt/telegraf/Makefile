@@ -1,7 +1,8 @@
 PORTNAME=	telegraf
 DISTVERSIONPREFIX=v
-DISTVERSION=	1.38.1
-CATEGORIES=	net-mgmt
+DISTVERSION=	1.40.4
+PORTREVISION=	1
+CATEGORIES=	net-mgmt sysutils
 
 MAINTAINER=	girgen@FreeBSD.org
 COMMENT=	Time-series data collection
@@ -11,7 +12,7 @@ LICENSE=	MIT
 
 ONLY_FOR_ARCHS=	aarch64 amd64 armv6 armv7
 
-USES=		go:modules
+USES=		go:modules,1.27
 
 USE_RC_SUBR=	telegraf
 

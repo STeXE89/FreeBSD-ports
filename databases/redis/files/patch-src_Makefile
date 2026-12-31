@@ -1,6 +1,6 @@
---- src/Makefile.orig	2025-11-28 10:22:14 UTC
+--- src/Makefile.orig	2026-07-29 17:14:07 UTC
 +++ src/Makefile
-@@ -67,7 +67,7 @@ endif
+@@ -69,7 +69,7 @@ endif
  	STD+=-std=c99
  endif
  
@@ -9,10 +9,19 @@
  INSTALL_BIN=$(PREFIX)/bin
  INSTALL=install
  PKG_CONFIG?=pkg-config
-@@ -150,7 +150,6 @@ FINAL_LIBS=-lm -lstdc++
- FINAL_CFLAGS=$(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS) $(REDIS_CFLAGS)
- FINAL_LDFLAGS=$(LDFLAGS) $(OPT) $(REDIS_LDFLAGS) $(DEBUG)
- FINAL_LIBS=-lm -lstdc++
+@@ -80,7 +80,7 @@ MALLOC=libc
+ 
+ # Default allocator defaults to Jemalloc on Linux and libc otherwise
+ MALLOC=libc
+-ifeq ($(uname_S),Linux)
++ifeq ($(uname_S),FreeBSD)
+ 	MALLOC=jemalloc
+ endif
+ 
+@@ -169,7 +169,6 @@ endif
+ 	FINAL_CFLAGS+=-DUSE_COMPRESSION=1 $(LIBZSTD_CFLAGS)
+ 	FINAL_LIBS+=$(LIBZSTD_LIBS)
+ endif
 -DEBUG=-g -ggdb
  
  # Linux ARM32 needs -latomic at linking time

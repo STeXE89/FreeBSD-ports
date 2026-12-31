@@ -1,6 +1,6 @@
---- media/capture/video/linux/v4l2_capture_delegate.cc.orig	2025-09-10 13:22:16 UTC
+--- media/capture/video/linux/v4l2_capture_delegate.cc.orig	2026-12-02 00:03:03 UTC
 +++ media/capture/video/linux/v4l2_capture_delegate.cc
-@@ -10,8 +10,10 @@
+@@ -5,8 +5,10 @@
  #include "media/capture/video/linux/v4l2_capture_delegate.h"
  
  #include <fcntl.h>
@@ -11,7 +11,7 @@
  #include <poll.h>
  #include <sys/ioctl.h>
  #include <sys/mman.h>
-@@ -35,17 +37,19 @@
+@@ -32,17 +34,19 @@
  #include "media/capture/video/blob_utils.h"
  #include "media/capture/video/linux/video_capture_device_linux.h"
  
@@ -32,7 +32,7 @@
  
  // TODO(aleksandar.stojiljkovic): Wrap this with kernel version check once the
  // format is introduced to kernel.
-@@ -55,6 +59,14 @@ using media::mojom::MeteringMode;
+@@ -52,6 +56,14 @@ using media::mojom::MeteringMode;
  #define V4L2_PIX_FMT_INVZ v4l2_fourcc('I', 'N', 'V', 'Z')
  #endif
  
@@ -47,7 +47,7 @@
  namespace media {
  
  namespace {
-@@ -274,7 +286,7 @@ bool V4L2CaptureDelegate::IsBlockedControl(int control
+@@ -274,7 +286,7 @@ bool V4L2CaptureDelegate::IsControllableControl(
  // static
  bool V4L2CaptureDelegate::IsControllableControl(
      int control_id,
@@ -74,7 +74,7 @@
    if (use_gpu_buffer_) {
      v4l2_gpu_helper_ = std::make_unique<V4L2CaptureDelegateGpuHelper>();
    }
-@@ -801,7 +813,7 @@ base::WeakPtr<V4L2CaptureDelegate> V4L2CaptureDelegate
+@@ -801,7 +813,7 @@ V4L2CaptureDelegate::~V4L2CaptureDelegate() = default;
  
  V4L2CaptureDelegate::~V4L2CaptureDelegate() = default;
  
@@ -92,7 +92,7 @@
    return HANDLE_EINTR(v4l2_->ioctl(device_fd_.get(), request, argp));
  }
  
-@@ -822,6 +834,7 @@ bool V4L2CaptureDelegate::IsControllableControl(int co
+@@ -822,6 +834,7 @@ void V4L2CaptureDelegate::ReplaceControlEventSubscript
  }
  
  void V4L2CaptureDelegate::ReplaceControlEventSubscriptions() {
@@ -144,8 +144,8 @@
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
        if (use_gpu_buffer_) {
          v4l2_gpu_helper_->OnIncomingCapturedData(
-             client_.get(), buffer_tracker->start(),
-@@ -1227,7 +1247,7 @@ void V4L2CaptureDelegate::SetErrorState(VideoCaptureEr
+             client_.get(), buffer_tracker->as_span(), capture_format_,
+@@ -1228,7 +1248,7 @@ void V4L2CaptureDelegate::SetErrorState(VideoCaptureEr
    client_->OnError(error, from_here, reason);
  }
  

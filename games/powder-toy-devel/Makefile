@@ -1,5 +1,5 @@
 PORTNAME=	powder-toy
-DISTVERSION=	snapshot-391
+DISTVERSION=	snapshot-401
 CATEGORIES=	games
 PKGNAMESUFFIX=	-devel
 

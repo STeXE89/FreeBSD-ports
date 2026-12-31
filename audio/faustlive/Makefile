@@ -1,5 +1,5 @@
 PORTNAME=	faustlive
-DISTVERSION=	2.5.19
+DISTVERSION=	2.5.22
 #MASTER_SITES=	https://github.com/grame-cncm/faustlive/releases/download/${DISTVERSION}/
 #DISTFILES=	FaustLive-${DISTVERSION}${EXTRACT_SUFX}
 CATEGORIES=	audio
@@ -20,13 +20,13 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libqrencode.so:graphics/libqrencode \
 		libsndfile.so:audio/libsndfile # audio/alsa-lib isn't really needed: https://github.com/grame-cncm/faustlive/issues/3
 
-USES=		compiler:c++11-lang desktop-file-utils gl ncurses pkgconfig qmake qt:5 shebangfix
-USE_QT=		core gui network widgets buildtools:build
+USES=		compiler:c++11-lang desktop-file-utils gl ncurses pkgconfig qmake qt:6 shebangfix
+USE_QT=		base tools:build
 USE_GL=		gl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	grame-cncm
-GH_TUPLE=	grame-cncm:faustlibraries:3e74c39:grame_cncm_faustlibraries/Resources/Libs
+GH_TUPLE=	grame-cncm:faustlibraries:d02cd24:grame_cncm_faustlibraries/Resources/Libs
 
 SHEBANG_GLOB=	build install makelibs
 

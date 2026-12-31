@@ -1,0 +1,3 @@
+%%PYTHON_SITELIBDIR%%/vhacdx%%PYTHON_TAG%%.so
+%%PYTHON_SITELIBDIR%%/vhacdx/VHACD.h
+%%PYTHON_SITELIBDIR%%/vhacdx/main.cpp

@@ -1,7 +1,7 @@
 PORTNAME=	oq
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.0.21
-PORTREVISION=	3
+DISTVERSION=	0.0.22
+PORTREVISION=	11
 CATEGORIES=	devel
 
 MAINTAINER=	hoanga@gmail.com
@@ -11,7 +11,7 @@ WWW=		https://github.com/plutov/oq
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.25+,modules
+USES=		go:modules
 GO_MODULE=	github.com/plutov/oq
 
 PLIST_FILES=	bin/${PORTNAME}
@@ -20,7 +20,6 @@ PORTEXAMPLES=	*
 OPTIONS_DEFINE=	EXAMPLES
 
 post-install-EXAMPLES-on:
-	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
 	cd ${WRKSRC}/examples && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR}
 

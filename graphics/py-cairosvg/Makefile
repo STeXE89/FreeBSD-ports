@@ -1,5 +1,5 @@
 PORTNAME=	cairosvg
-PORTVERSION=	2.8.2
+PORTVERSION=	2.9.1
 PORTREVISION=	1
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
@@ -29,8 +29,5 @@ USE_PYTHON=	autoplist concurrent pep517 pytest
 NO_ARCH=	yes
 
 CPE_VENDOR=	courtbouillon
-
-post-patch:
-	@${LN} -s .. ${WRKSRC}/test_non_regression/cairosvg_reference
 
 .include <bsd.port.mk>

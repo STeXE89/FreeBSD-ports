@@ -4,14 +4,13 @@ PORTREVISION=	1
 DISTVERSIONSUFFIX=	-g9c26dc1
 CATEGORIES=	devel
 
-MAINTAINER=	pat@patmaddox.com
+MAINTAINER=	patmaddox@FreeBSD.org
 COMMENT=	Emacs major-mode for editing Rust source code
 WWW=		https://github.com/rust-lang/
 
 LICENSE=	APACHE20
 
 USES=			emacs
-EMACS_NO_DEPENDS=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	rust-lang

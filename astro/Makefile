@@ -8,6 +8,7 @@
     SUBDIR += celestia
     SUBDIR += celestia-gtk
     SUBDIR += cfitsio
+    SUBDIR += cspice
     SUBDIR += erfa
     SUBDIR += fowsr
     SUBDIR += foxtrotgps
@@ -40,7 +41,6 @@
     SUBDIR += merkaartor
     SUBDIR += mkgmap
     SUBDIR += mkgmap-splitter
-    SUBDIR += mymoon
     SUBDIR += nightfall
     SUBDIR += opencpn
     SUBDIR += openuniverse
@@ -91,6 +91,7 @@
     SUBDIR += py-astropy-helpers
     SUBDIR += py-astropy-iers-data
     SUBDIR += py-astroquery
+    SUBDIR += py-earthkit-utils
     SUBDIR += py-ephem
     SUBDIR += py-extension-helpers
     SUBDIR += py-fitsio
@@ -104,7 +105,7 @@
     SUBDIR += py-pykep
     SUBDIR += py-pymeeus
     SUBDIR += py-pymetar
-    SUBDIR += py-pysofa
+    SUBDIR += py-pysofa2
     SUBDIR += py-pysolar
     SUBDIR += py-pytest-astropy
     SUBDIR += py-pytest-astropy-header
@@ -115,6 +116,7 @@
     SUBDIR += py-skyfield
     SUBDIR += py-skyfield-data
     SUBDIR += py-spacetrack
+    SUBDIR += py-spiceypy
     SUBDIR += py-spktype01
     SUBDIR += py-spktype21
     SUBDIR += py-sunpy

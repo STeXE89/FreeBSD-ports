@@ -1,5 +1,5 @@
 PORTNAME=	picolisp
-PORTVERSION=	25.12
+PORTVERSION=	26.6
 CATEGORIES=	lang
 MASTER_SITES=	https://software-lab.de/
 DISTNAME=	picoLisp-${PORTVERSION}
@@ -9,6 +9,7 @@ COMMENT=	Minimal Lisp interpreter with a focus on simplicity
 WWW=		https://picolisp.com
 
 LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/../COPYING
 
 ONLY_FOR_ARCHS=	amd64
 
@@ -26,7 +27,6 @@ post-patch:
 		-e 's|llvm-link|llvm-link${LLVM_VERSION}|' \
 		-e 's|llvm-config|${LLVM_CONFIG}|' \
 		-e '/^.SILENT:/d' \
-		-e '52s|$$| `pkg-config --cflags readline libffi`|' \
 		${WRKSRC}/Makefile
 	${REINPLACE_CMD} -i '' -e 's|/usr|${PREFIX}|g' ${WRKSRC}/../bin/*
 

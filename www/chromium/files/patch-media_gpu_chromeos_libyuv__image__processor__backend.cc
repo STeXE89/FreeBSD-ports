@@ -1,6 +1,6 @@
---- media/gpu/chromeos/libyuv_image_processor_backend.cc.orig	2026-03-13 06:02:14 UTC
+--- media/gpu/chromeos/libyuv_image_processor_backend.cc.orig	2026-09-25 15:26:43 UTC
 +++ media/gpu/chromeos/libyuv_image_processor_backend.cc
-@@ -48,7 +48,7 @@ static constexpr struct {
+@@ -49,7 +49,7 @@ static constexpr struct {
  #define CONV(in, out, trans, result) \
    {Fourcc::in, Fourcc::out, Transform::trans, SupportResult::result}
      // Conversion.
@@ -9,7 +9,7 @@
      CONV(NV12, AR24, kConversion, Supported),
  #endif
      CONV(NV12, NV12, kConversion, Supported),
-@@ -409,7 +409,7 @@ int LibYUVImageProcessorBackend::DoConversion(const Fr
+@@ -419,7 +419,7 @@ int LibYUVImageProcessorBackend::DoConversion(const Fr
            fr->GetWritableVisibleData(VideoFrame::Plane::kUV)), \
        fr->stride(VideoFrame::Plane::kUV)
  
@@ -18,7 +18,7 @@
  #define ARGB_DATA(fr)                                   \
    fr->GetWritableVisibleData(VideoFrame::Plane::kARGB), \
        fr->stride(VideoFrame::Plane::kARGB)
-@@ -571,7 +571,7 @@ int LibYUVImageProcessorBackend::DoConversion(const Fr
+@@ -581,7 +581,7 @@ int LibYUVImageProcessorBackend::DoConversion(const Fr
      }
    }
  

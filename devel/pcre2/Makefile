@@ -1,6 +1,5 @@
 PORTNAME=	pcre2
-DISTVERSION=	10.47
-PORTREVISION=	1
+DISTVERSION=	10.50
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/PCRE2Project/${PORTNAME}/releases/download/${PORTNAME}-${DISTVERSION}/
 
@@ -48,7 +47,7 @@ STATIC_CMAKE_BOOL=	BUILD_STATIC_LIBS
 
 .include <bsd.port.options.mk>
 
-.if ${ARCH:Mmips64*} == "" && ${ARCH:Mriscv64*} == ""
+.if ${ARCH:Mriscv64*} == ""
 CMAKE_ON+=	PCRE2_SUPPORT_JIT
 .else
 CMAKE_OFF+=	PCRE2_SUPPORT_JIT

@@ -1,0 +1,10 @@
+--- kernel/CMakeLists.txt.orig	2026-01-01 00:00:00 UTC
++++ kernel/CMakeLists.txt
+@@ -100,6 +100,7 @@
+ 		${pybind11_INCLUDE_DIR}
+ 	LIBRARIES
+ 		cxxopts
++		Threads::Threads
+ 		$<${YOSYS_ENABLE_PLUGINS}:${Dlfcn_LIBRARIES}>
+ 		$<${YOSYS_ENABLE_ZLIB}:PkgConfig::zlib>
+ 		$<${YOSYS_ENABLE_READLINE}:PkgConfig::readline>

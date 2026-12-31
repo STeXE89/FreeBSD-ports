@@ -1,7 +1,7 @@
 PORTNAME=	imap-tools
-DISTVERSION=	1.8.3
+DISTVERSION=	1.13.3
 CATEGORIES=	mail
-MASTER_SITES=	CRATESIO
+MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
 DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
 
 MAINTAINER=	mat@FreeBSD.org
@@ -11,8 +11,6 @@ WWW=		https://gitlab.com/mat813/imap-tools-rs
 LICENSE=	MIT
 
 USES=		cargo
-
-CARGO_FEATURES=	--no-default-features rustls
 
 PLIST_FILES=	bin/imap-tools
 

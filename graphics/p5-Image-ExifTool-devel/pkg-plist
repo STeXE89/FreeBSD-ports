@@ -84,6 +84,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/GIMP.pm
 %%SITE_PERL%%/Image/ExifTool/GM.pm
 %%SITE_PERL%%/Image/ExifTool/GPS.pm
+%%SITE_PERL%%/Image/ExifTool/Garmin.pm
 %%SITE_PERL%%/Image/ExifTool/GeoTiff.pm
 %%SITE_PERL%%/Image/ExifTool/Geolocation.dat
 %%SITE_PERL%%/Image/ExifTool/Geolocation.pm
@@ -93,6 +94,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/H264.pm
 %%SITE_PERL%%/Image/ExifTool/HP.pm
 %%SITE_PERL%%/Image/ExifTool/HTML.pm
+%%SITE_PERL%%/Image/ExifTool/Hasselblad.pm
 %%SITE_PERL%%/Image/ExifTool/HtmlDump.pm
 %%SITE_PERL%%/Image/ExifTool/ICC_Profile.pm
 %%SITE_PERL%%/Image/ExifTool/ICO.pm
@@ -107,6 +109,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/JPEGDigest.pm
 %%SITE_PERL%%/Image/ExifTool/JSON.pm
 %%SITE_PERL%%/Image/ExifTool/JVC.pm
+%%SITE_PERL%%/Image/ExifTool/JXL.pm
 %%SITE_PERL%%/Image/ExifTool/Jpeg2000.pm
 %%SITE_PERL%%/Image/ExifTool/Kandao.pm
 %%SITE_PERL%%/Image/ExifTool/Kodak.pm
@@ -151,6 +154,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/MakerNotes.pm
 %%SITE_PERL%%/Image/ExifTool/Matroska.pm
 %%SITE_PERL%%/Image/ExifTool/Microsoft.pm
+%%SITE_PERL%%/Image/ExifTool/Mini.pm
 %%SITE_PERL%%/Image/ExifTool/Minolta.pm
 %%SITE_PERL%%/Image/ExifTool/MinoltaRaw.pm
 %%SITE_PERL%%/Image/ExifTool/Motorola.pm
@@ -222,6 +226,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/Unknown.pm
 %%SITE_PERL%%/Image/ExifTool/VCard.pm
 %%SITE_PERL%%/Image/ExifTool/Validate.pm
+%%SITE_PERL%%/Image/ExifTool/Vivo.pm
 %%SITE_PERL%%/Image/ExifTool/Vorbis.pm
 %%SITE_PERL%%/Image/ExifTool/WPG.pm
 %%SITE_PERL%%/Image/ExifTool/WTV.pm
@@ -295,6 +300,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::GIMP.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::GM.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::GPS.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::Garmin.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::GeoTiff.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Geolocation.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Geotag.3.gz
@@ -303,6 +309,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::H264.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HP.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HTML.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::Hasselblad.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HtmlDump.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::ICC_Profile.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::ICO.3.gz
@@ -317,6 +324,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::JPEGDigest.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::JSON.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::JVC.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::JXL.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Jpeg2000.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Kandao.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Kodak.3.gz
@@ -361,6 +369,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::MakerNotes.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Matroska.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Microsoft.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::Mini.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Minolta.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::MinoltaRaw.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Motorola.3.gz
@@ -431,6 +440,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::Unknown.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::VCard.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Validate.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::Vivo.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Vorbis.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::WPG.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::WTV.3.gz

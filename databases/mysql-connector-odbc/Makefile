@@ -24,14 +24,16 @@ FLAVOR?=	${FLAVORS:[1]}
 iodbc_PKGNAMESUFFIX=		-iodbc
 unixodbc_PKGNAMESUFFIX=		-unixodbc
 
-USES=		cmake localbase:ldflags mysql ssl
-USE_GCC=	yes
+USES=		cmake cpe localbase:ldflags mysql ssl
 USE_LDCONFIG=	yes
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	mysql_connector\/odbc
 
 CMAKE_ARGS=		-DINSTALL_DOCDIR=${DOCSDIR} \
 				-DINSTALL_TESTDIR=${DATADIR}/test
 CMAKE_ON=		DISABLE_GUI
 .if ${FLAVOR:U} == unixodbc
+USE_GCC=	yes
 CMAKE_ON+=		WITH_UNIXODBC
 .elif ${FLAVOR:U} == iodbc
 CMAKE_OFF+=		WITH_UNIXODBC

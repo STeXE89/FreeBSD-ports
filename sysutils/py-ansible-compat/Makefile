@@ -1,11 +1,11 @@
 PORTNAME=	ansible-compat
-PORTVERSION=	4.1.2
-PORTREVISION=	1
+PORTVERSION=	26.9.0
 CATEGORIES=	sysutils python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+DISTFILES=	ansible_compat-${PORTVERSION}${EXTRACT_SUFX}
 
-MAINTAINER=	matthew@FreeBSD.org
+MAINTAINER=	cy@FreeBSD.org
 COMMENT=	Ansible compatibility goodies
 WWW=		https://github.com/ansible-community/ansible-compat
 
@@ -29,7 +29,9 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}coverage>0:devel/py-coverage@${PY_FLAVOR} \
 USES=		python
 USE_PYTHON=	autoplist pep517 pytest
 
-TEST_ENV=	LC_ALL=C.UTF-8 PYTHONPATH=${WRKSRC}/src TMPDIR=${WRKDIR}/
+WRKSRC=		${WRKDIR}/ansible_compat-${PORTVERSION}
+
+TEST_ENV=	PYTHONPATH=${WRKSRC}/src TMPDIR=${WRKDIR}/
 
 NO_ARCH=	yes
 

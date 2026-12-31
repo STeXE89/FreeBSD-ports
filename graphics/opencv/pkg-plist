@@ -158,6 +158,14 @@ include/opencv4/opencv2/core/version.hpp
 include/opencv4/opencv2/core/vsx_utils.hpp
 %%PROTOBUF%%include/opencv4/opencv2/core_detect.hpp
 include/opencv4/opencv2/cvconfig.h
+%%QT6%%include/opencv4/opencv2/cvv.hpp
+%%QT6%%include/opencv4/opencv2/cvv/call_meta_data.hpp
+%%QT6%%include/opencv4/opencv2/cvv/cvv.hpp
+%%QT6%%include/opencv4/opencv2/cvv/debug_mode.hpp
+%%QT6%%include/opencv4/opencv2/cvv/dmatch.hpp
+%%QT6%%include/opencv4/opencv2/cvv/filter.hpp
+%%QT6%%include/opencv4/opencv2/cvv/final_show.hpp
+%%QT6%%include/opencv4/opencv2/cvv/show_image.hpp
 include/opencv4/opencv2/datasets/ar_hmdb.hpp
 include/opencv4/opencv2/datasets/ar_sports.hpp
 include/opencv4/opencv2/datasets/dataset.hpp
@@ -615,6 +623,9 @@ lib/libopencv_ccalib.so.%%SHORTVERSION%%
 lib/libopencv_core.so
 lib/libopencv_core.so.%%SHLIB_VER%%
 lib/libopencv_core.so.%%SHORTVERSION%%
+%%QT6%%lib/libopencv_cvv.so
+%%QT6%%lib/libopencv_cvv.so.%%SHLIB_VER%%
+%%QT6%%lib/libopencv_cvv.so.%%SHORTVERSION%%
 lib/libopencv_datasets.so
 lib/libopencv_datasets.so.%%SHLIB_VER%%
 lib/libopencv_datasets.so.%%SHORTVERSION%%
@@ -782,7 +793,7 @@ lib/libopencv_xphoto.so.%%SHORTVERSION%%
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/bioinspired/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/ccm/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/colored_kinfu/__init__.pyi
-%%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/config-%%PYTHON_VER%%.py
+%%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/config-%%PYTHON_BASEVER%%.py
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/config.py
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/cuda/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/datasets/__init__.pyi
@@ -853,7 +864,7 @@ lib/libopencv_xphoto.so.%%SHORTVERSION%%
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/plot/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/ppf_match_3d/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/py.typed
-%%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/python-%%PYTHON_VER%%/cv2%%PYTHON_TAG%%.so
+%%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/python-%%PYTHON_BASEVER%%/cv2%%PYTHON_SOABI%%.so
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/quality/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/rapid/__init__.pyi
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/cv2/reg/__init__.pyi

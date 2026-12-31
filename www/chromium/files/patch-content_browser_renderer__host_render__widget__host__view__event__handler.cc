@@ -1,6 +1,6 @@
---- content/browser/renderer_host/render_widget_host_view_event_handler.cc.orig	2025-09-06 10:01:20 UTC
+--- content/browser/renderer_host/render_widget_host_view_event_handler.cc.orig	2026-11-19 12:25:27 UTC
 +++ content/browser/renderer_host/render_widget_host_view_event_handler.cc
-@@ -618,7 +618,7 @@ bool RenderWidgetHostViewEventHandler::CanRendererHand
+@@ -704,7 +704,7 @@ bool RenderWidgetHostViewEventHandler::CanRendererHand
    if (event->type() == ui::EventType::kMouseExited) {
      if (mouse_locked || selection_popup)
        return false;

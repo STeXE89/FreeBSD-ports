@@ -1,5 +1,5 @@
 PORTNAME=	lxml
-DISTVERSION=	6.0.2
+DISTVERSION=	6.2.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,8 +14,9 @@ LICENSE_FILE=	${WRKSRC}/doc/licenses/BSD.txt
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cssselect>0:www/py-cssselect@${PY_FLAVOR}
 
-USES=		compiler cpe gnome python
+USES=		compiler cpe gnome pkgconfig python
 USE_GNOME=	libxml2 libxslt
 USE_PYTHON=	autoplist concurrent cython pep517
 
@@ -30,6 +31,11 @@ OPTIONS_DEFINE=	DOCS
 post-extract:
 	@${FIND} ${WRKSRC} -name "*.c" -delete
 
+# remove after lang/cython updated to 3.3
+post-patch:
+	@${REINPLACE_CMD} -e 's|Cython>=3.3.2|Cython>=3.2.9|g' \
+		${WRKSRC}/pyproject.toml ${WRKSRC}/requirements.txt
+
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
 
@@ -41,9 +47,8 @@ post-install-DOCS-on:
 # see upstream Makefile, test target
 # tests require compiled extensions in the source directories
 do-test:
-	cd ${BUILD_WRKSRC} && \
-		${SETENV} ${MAKE_ENV} ${PYTHON_CMD} ${PYDISTUTILS_SETUP} build_ext --inplace && \
-		${PYTHON_CMD} test.py -p -v
+	${CP} -a ${BUILD_WRKSRC}/build/lib.*/lxml/ ${BUILD_WRKSRC}/src/lxml/
+	cd ${BUILD_WRKSRC} && ${PYTHON_CMD} test.py -p -v
 
 .include <bsd.port.pre.mk>
 

@@ -1,5 +1,5 @@
 PORTNAME=	fnt
-DISTVERSION=	1.9.1
+DISTVERSION=	2.0
 CATEGORIES=	x11-fonts sysutils
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -40,7 +40,7 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/${PORTNAME}.1 \
 		${STAGEDIR}${PREFIX}/share/man/man1
 
-do-install-ZSH-on:
+post-install-ZSH-on:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/share/zsh/site-functions/
 	${INSTALL_DATA} ${WRKSRC}/completions/_fnt \
 		${STAGEDIR}${PREFIX}/share/zsh/site-functions/

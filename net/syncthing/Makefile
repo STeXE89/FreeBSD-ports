@@ -1,7 +1,7 @@
 PORTNAME=	syncthing
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.15
-PORTREVISION=	1
+DISTVERSION=	2.2.0
+PORTREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-source-${DISTVERSIONFULL}
@@ -26,7 +26,6 @@ MAKE_ENV+=	BUILD_HOST=freebsd \
 
 CONFLICTS_INSTALL=	syncthing1
 
-NO_CCACHE=	yes
 NO_WRKSUBDIR=	yes
 
 USERS=		syncthing
@@ -35,17 +34,21 @@ GROUPS=		syncthing
 .for x in ${BINS}
 PLIST_FILES+=	bin/${x}
 .endfor
+PLIST_FILES+= ${EXAMPLESDIR}/syncthing.conf.newsyslog
 
 PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS
 
+SUB_FILES=	pkg-message
+SUB_LIST=	EXAMPLESDIR=${EXAMPLESDIR}
+
 do-build:
 	@( cd ${WRKSRC}/${PORTNAME} ; \
-		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run build.go -version v${DISTVERSION} -no-upgrade build ; \
-		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run build.go -version v${DISTVERSION} -no-upgrade build stdiscosrv; \
-		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run build.go -version v${DISTVERSION} -no-upgrade build strelaysrv; \
-		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run build.go -version v${DISTVERSION} -no-upgrade build strelaypoolsrv; \
+		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run -x build.go -version v${DISTVERSION} -no-upgrade build ; \
+		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run -x build.go -version v${DISTVERSION} -no-upgrade build stdiscosrv; \
+		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run -x build.go -version v${DISTVERSION} -no-upgrade build strelaysrv; \
+		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run -x build.go -version v${DISTVERSION} -no-upgrade build strelaypoolsrv; \
 		)
 
 do-install:
@@ -58,9 +61,12 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/${PORTNAME}/${x} \
 		${STAGEDIR}${DOCSDIR}
 .endfor
+	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${FILESDIR}/syncthing.conf.newsyslog ${STAGEDIR}${EXAMPLESDIR}/syncthing.conf.newsyslog
+
 
 do-test:
 	@( cd ${WRKSRC}/${PORTNAME} ; \
-		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run build.go -version v${DISTVERSION} -no-upgrade test ; \
+		${SETENV} ${MAKE_ENV} ${GO_ENV} GOPROXY=off ${GO_CMD} run -x build.go -version v${DISTVERSION} -no-upgrade test ; \
 		)
 .include <bsd.port.mk>

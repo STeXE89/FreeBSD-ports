@@ -1,5 +1,5 @@
 PORTNAME=	uv
-DISTVERSION=	0.10.10
+DISTVERSION=	0.14.0
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -18,8 +18,9 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	uv:devel/uv
 
-USES=		python
-USE_PYTHON=	pep517 autoplist
+USES=		cpe python
+CPE_VENDOR=	astral
+USE_PYTHON=	autoplist pep517
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	astral-sh

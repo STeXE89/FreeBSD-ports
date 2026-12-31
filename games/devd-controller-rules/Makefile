@@ -12,11 +12,10 @@ COMMENT=	Rules for devd making game controller devices accessible to non-root us
 WWW=		https://gist.github.com/shkhln/b39c2f3d609e57d47b7026da2a925aef
 
 # The script itself is MIT, the database comes from SDL
-LICENSE=	MIT ZLIB
+LICENSE=	MIT Zlib
 LICENSE_COMB=	multi
 
 USES=		ruby:build
-USE_LOCALE=	en_US.UTF-8
 
 SDL_COMMIT=	a882afafe55501711593d96f8f0f59f0e3adf3ee
 

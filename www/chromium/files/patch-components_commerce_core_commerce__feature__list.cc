@@ -1,6 +1,6 @@
---- components/commerce/core/commerce_feature_list.cc.orig	2026-03-13 06:02:14 UTC
+--- components/commerce/core/commerce_feature_list.cc.orig	2026-11-11 14:44:17 UTC
 +++ components/commerce/core/commerce_feature_list.cc
-@@ -176,7 +176,7 @@ BASE_FEATURE(kShoppingAlternateServer, base::FEATURE_D
+@@ -158,7 +158,7 @@ BASE_FEATURE(kEnableDiscountInfoApi, base::FEATURE_DIS
  const char kDiscountOnShoppyPageParam[] = "discount-on-shoppy-page";
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  const base::FeatureParam<bool> kDiscountOnShoppyPage{
      &kEnableDiscountInfoApi, kDiscountOnShoppyPageParam, true};
  #else
-@@ -189,7 +189,7 @@ const char kMerchantWideBehaviorParam[] = "merchant-wi
+@@ -171,7 +171,7 @@ const char kMerchantWideBehaviorParam[] = "merchant-wi
  const char kNonMerchantWideBehaviorParam[] = "non-merchant-wide-behavior";
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

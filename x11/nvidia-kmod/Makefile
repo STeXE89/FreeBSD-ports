@@ -187,12 +187,10 @@ post-patch: .SILENT
 		${WRKSRC}/src/${NVSRC}/nvidia_dev.c
 .endif
 # After src 2a99dd30dfaa, DRIVER_MODULE should not include nvidia_devclass
-.if ${OSVERSION} >= 1400058
 	${REINPLACE_CMD} -e '/^DRIVER_MODULE/s/, nvidia_devclass//' \
 		${WRKSRC}/src/${NVSRC}/nvidia_pci.c
-.endif
 # Catch up with pmap_unmapdev() and kmem_*() changes in 14-CURRENT
-.if ${OSVERSION} >= 1400070 && (${NVVERSION} < 470.25602  || ${NVVERSION} >= 480.00000 && ${NVVERSION} < 530.03002)
+.if ${NVVERSION} < 470.25602  || ${NVVERSION} >= 480.00000 && ${NVVERSION} < 530.03002
 	${REINPLACE_CMD} -e '/pmap_unmapdev/s,(vm_offset_t),,' \
 		${WRKSRC}/src/${NVSRC}/nvidia_os.c
 	${REINPLACE_CMD} -e '/vm_offset_t virtual_address/s,vm_offset_t ,char *,' \
@@ -246,6 +244,23 @@ post-patch: .SILENT
 		-e 's/DMAP_MAX_ADDRESS/kva_layout.dmap_high/' \
 		${WRKSRC}/src/${NVSRC}/nvidia_subr.c
 .endif
+# machine/stdarg.h is deprecated, use sys/stdarg.h.
+	${REINPLACE_CMD} -e '/machine\/stdarg.h/d' \
+		${WRKSRC}/src/${NVSRC}/Makefile
+.if ${NVVERSION:R} >= 390
+	${REINPLACE_CMD} -e 's|<stdarg.h>|<sys/stdarg.h>|' \
+		${WRKSRC}/src/common/inc/nv_stdarg.h
+.else
+	${REINPLACE_CMD} -e 's|<stdarg.h>|<sys/stdarg.h>|' \
+		${WRKSRC}/src/${NVSRC}/nv.h
+	${REINPLACE_CMD} -e 's|<stdarg.h>|<sys/stdarg.h>|' \
+		${WRKSRC}/src/${NVSRC}/os-interface.h
+.endif
+# don't add `machine` to the search path for stdarg.h as it is deprecated
+.if ${NVVERSION:R} >= 390
+	${REINPLACE_CMD} -e 's/-Imachine//' \
+	    ${WRKSRC}/src/nvidia-modeset/Makefile
+.endif
 
 post-install: .SILENT
 # pkg-plist is already overbloated, so use these hacks instead of PLIST_SUB's
@@ -256,5 +271,8 @@ post-install: .SILENT
 	${REINPLACE_CMD} -e '/nvidia_gsp_ga10x_fw\.ko/d' ${TMPPLIST}
 	${REINPLACE_CMD} -e '/nvidia_gsp_tu10x_fw\.ko/d' ${TMPPLIST}
 .endif
-
+.if ${NVVERSION} < 600.00000
+	${REINPLACE_CMD} -e '/nvidia_ucodes_ga10x_fw\.ko/d' ${TMPPLIST}
+	${REINPLACE_CMD} -e '/nvidia_ucodes_tu10x_fw\.ko/d' ${TMPPLIST}
+.endif
 .include <bsd.port.post.mk>

@@ -1,14 +1,14 @@
 PORTNAME=	Ymir
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.1
+DISTVERSION=	0.4.3
 PORTREVISION=	1
 CATEGORIES=	emulators
 
 MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Sega Saturn emulator
-WWW=		https://github.com/StrikerX3/Ymir/
+WWW=		https://github.com/ymir-emu/Ymir/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=		aarch64 amd64
@@ -24,11 +24,14 @@ BUILD_DEPENDS=	cereal>0:devel/cereal \
 		libngtcp2>0:net/libngtcp2 \
 		nlohmann-json>0:devel/nlohmann-json \
 		semver>0:devel/semver \
+		spirv-tools>0:graphics/spirv-tools \
 		stb>0:devel/stb \
 		vulkan-headers>0:graphics/vulkan-headers
+
 LIB_DEPENDS=	libchdr.so:devel/libchdr \
 		libcurl.so:ftp/curl \
 		libfmt.so:devel/libfmt \
+		libfreetype.so:print/freetype2 \
 		libglfw.so:graphics/glfw \
 		libimgui.so:x11-toolkits/imgui \
 		liblz4.so:archivers/liblz4 \
@@ -45,12 +48,14 @@ _gtk4_BR_DEPENDS=		zenity:x11/zenity4
 ${FLAVOR}_BUILD_DEPENDS=	${_${FLAVOR}_BR_DEPENDS}
 ${FLAVOR}_RUN_DEPENDS=		${_${FLAVOR}_BR_DEPENDS}
 
-USES=		cmake compiler:c++20-lang gl llvm${_LLVM_${ARCH}} localbase \
-		pkgconfig sdl xorg
+USES=		cmake compiler:c++20-lang gl iconv llvm${_LLVM_${ARCH}} \
+		localbase pkgconfig sdl xorg
 _LLVM_aarch64=	:min=21
+
 USE_GITHUB=	yes
-GH_ACCOUNT=	StrikerX3
+GH_ACCOUNT=	ymir-emu
 GH_TUPLE=	StrikerX3:mio:4e4cdc711d73d9dc96c0cb9475e6951f476218e6:mio/vendor/mio
+
 USE_GL=		glut
 USE_SDL=	sdl3
 USE_XORG=	xi xmu
@@ -59,12 +64,19 @@ CMAKE_OFF=	Ymir_DEV_BUILD \
 		Ymir_ENABLE_IMGUI_DEMO \
 		Ymir_ENABLE_SANDBOX \
 		Ymir_ENABLE_TESTS \
-		Ymir_ENABLE_UPDATE_CHECKS \
-		Ymir_INCLUDE_PACKAGING
+		Ymir_ENABLE_UPDATE_CHECKS
 
 CFLAGS+=	-I${LOCALBASE}/include/concurrentqueue/moodycamel \
 		-I${LOCALBASE}/include/stb \
 		-I${WRKSRC}/vendor/imgui/ymir
+
+EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/SDL3 \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/concurrentqueue \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/libchdr \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/lz4 \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/volk \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/xxHash \
+			--no-same-owner --no-same-permissions
 
 PLIST_FILES=	bin/ymir-sdl3 \
 		share/applications/io.github.strikerx3.ymir.desktop \
@@ -74,7 +86,7 @@ PLIST_FILES=	bin/ymir-sdl3 \
 OPTIONS_DEFINE=		LTO YMDASM
 OPTIONS_DEFAULT=	LTO
 
-YMDASM_DESC=		Include Ymir disassembly tool
+YMDASM_DESC=	Include Ymir disassembly tool
 
 LTO_CMAKE_BOOL=		Ymir_ENABLE_IPO
 

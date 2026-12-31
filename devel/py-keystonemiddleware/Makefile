@@ -1,5 +1,5 @@
 PORTNAME=	keystonemiddleware
-PORTVERSION=	10.12.1
+PORTVERSION=	14.0.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,9 +12,7 @@ WWW=		https://docs.openstack.org/keystonemiddleware/latest/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pbr>=6.1.1:devel/py-pbr@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pbr>=6.1.1:devel/py-pbr@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}keystoneauth1>=3.12.0:devel/py-keystoneauth1@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}oslo.cache>=3.11.0:devel/py-oslo.cache@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}oslo.config>=5.2.0:devel/py-oslo.config@${PY_FLAVOR} \
@@ -36,5 +34,11 @@ USE_PYTHON=	autoplist concurrent pep517
 NO_ARCH=	yes
 
 CPE_VENDOR=	openstack
+
+OPTIONS_DEFINE=	MEMCACHE_ENCRYPTION
+OPTIONS_DEFAULT=MEMCACHE_ENCRYPTION
+MEMCACHE_ENCRYPTION_DESC=	Memcache encryption/integrity check
+
+MEMCACHE_ENCRYPTION_USE=	PYTHON=cryptography
 
 .include <bsd.port.mk>

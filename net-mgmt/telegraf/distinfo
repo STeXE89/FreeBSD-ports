@@ -1,5 +1,5 @@
-TIMESTAMP = 1773736842
-SHA256 (go/net-mgmt_telegraf/telegraf-v1.38.1/v1.38.1.mod) = f6277b5622cb6dfd226ea974ede1a0c2f832d361b8c86c1d26045b838800d82d
-SIZE (go/net-mgmt_telegraf/telegraf-v1.38.1/v1.38.1.mod) = 30606
-SHA256 (go/net-mgmt_telegraf/telegraf-v1.38.1/v1.38.1.zip) = 4017cebd70d81226a3409a76fe8d45b9bfb22cb1acb4460131dffc58e394f38d
-SIZE (go/net-mgmt_telegraf/telegraf-v1.38.1/v1.38.1.zip) = 7939932
+TIMESTAMP = 1795502378
+SHA256 (go/net-mgmt_telegraf/telegraf-v1.40.4/v1.40.4.mod) = ab4385d7727146998e1bfda72613de54d4f7dabe4e7d15f2e59063467eb37ec6
+SIZE (go/net-mgmt_telegraf/telegraf-v1.40.4/v1.40.4.mod) = 32026
+SHA256 (go/net-mgmt_telegraf/telegraf-v1.40.4/v1.40.4.zip) = c4be0d672aca1b78e54dfbfbbd5202b3c5dbec99b2bb8c11aca61fffdb4dcca1
+SIZE (go/net-mgmt_telegraf/telegraf-v1.40.4/v1.40.4.zip) = 8430831

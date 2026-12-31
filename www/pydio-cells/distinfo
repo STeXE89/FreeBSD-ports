@@ -1,5 +1,5 @@
-TIMESTAMP = 1767997077
-SHA256 (go/www_pydio-cells/cells-v4.4.17/v4.4.17.mod) = 5557a92edf00470739132eaa4133a70735f098b8e94d5a8e098b5743357c861d
-SIZE (go/www_pydio-cells/cells-v4.4.17/v4.4.17.mod) = 26957
-SHA256 (go/www_pydio-cells/cells-v4.4.17/v4.4.17.zip) = 333798720f000275d03368dacb78501cd43f727a9afeb77e40c6eddb3336a929
-SIZE (go/www_pydio-cells/cells-v4.4.17/v4.4.17.zip) = 59158435
+TIMESTAMP = 1797553842
+SHA256 (go/www_pydio-cells/cells-v5.1.2/v5.1.2.mod) = 1d8f96c23bc454c4d82bd4fe8fe43d05253edcf1f9f7bef33db1eab887feabce
+SIZE (go/www_pydio-cells/cells-v5.1.2/v5.1.2.mod) = 28693
+SHA256 (go/www_pydio-cells/cells-v5.1.2/v5.1.2.zip) = 9beb91e824d1443772f16b70a55e1b969d5f0c1523d9a787267fb71006b147ee
+SIZE (go/www_pydio-cells/cells-v5.1.2/v5.1.2.zip) = 89172173

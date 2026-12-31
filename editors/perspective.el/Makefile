@@ -1,10 +1,8 @@
 PORTNAME=	perspective.el
-DISTVERSION=	2.20
-PORTREVISION=	1
+DISTVERSION=	2.22
 CATEGORIES=	editors elisp
-PKGNAMESUFFIX=	${EMACS_PKGNAMESUFFIX}
 
-MAINTAINER=	pat@patmaddox.com
+MAINTAINER=	patmaddox@FreeBSD.org
 COMMENT=	Perspectives for Emacs
 WWW=		https://github.com/nex3/perspective-el
 
@@ -17,16 +15,16 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	nex3
 GH_PROJECT=	perspective-el
 
+CONFLICTS_INSTALL=	perspective.el-emacs_*
+
 NO_ARCH=	yes
+NO_BUILD=	yes
 
 OPTIONS_DEFINE=	DOCS
 
-do-build:
-	${EMACS_CMD} -q --batch -f batch-byte-compile ${WRKSRC}/perspective.el
-
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}
-	${INSTALL_DATA} ${WRKSRC}/perspective.el ${WRKSRC}/perspective.elc \
+	${INSTALL_DATA} ${WRKSRC}/perspective.el  \
 		${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}
 
 post-install-DOCS-on:

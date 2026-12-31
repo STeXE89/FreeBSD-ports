@@ -1,6 +1,6 @@
---- chrome/browser/platform_util_linux.cc.orig	2026-02-15 10:01:45 UTC
+--- chrome/browser/platform_util_linux.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/platform_util_linux.cc
-@@ -296,7 +296,9 @@ void OnLaunchOptionsCreated(const std::string& command
+@@ -70,7 +70,9 @@ void OnLaunchOptionsCreated(const std::string& command
    argv.push_back(command);
    argv.push_back(arg);
    options.current_directory = working_directory;

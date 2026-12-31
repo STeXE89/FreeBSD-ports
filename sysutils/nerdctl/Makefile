@@ -1,10 +1,10 @@
 PORTNAME=	nerdctl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.2.1
-PORTREVISION=	2
+DISTVERSION=	2.4.5
 CATEGORIES=	sysutils
+DISTFILES+=	go.mod
 
-MAINTAINER=	laurent.chardon@gmail.com
+MAINTAINER=	laurent@FreeBSD.org
 COMMENT=	Docker-compatible CLI for containerd
 WWW=		https://github.com/containerd/nerdctl
 
@@ -12,24 +12,27 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
+USE_GITHUB=	yes
+GH_ACCOUNT=	containerd
 
 GO_MODULE=	github.com/containerd/nerdctl/v2
 GO_TARGET=	./cmd/${PORTNAME}
 GO_BUILDFLAGS=	-ldflags "-s -w -X ${GO_MODULE}/pkg/version.Version=${DISTVERSIONFULL}"
+GO_TESTTARGET=	./pkg/...
 
-PLIST_FILES=	bin/containerd-rootless-setuptool.sh \
-		bin/containerd-rootless.sh \
-		bin/nerdctl \
+PLIST_FILES=	bin/nerdctl \
 		etc/bash_completion.d/${PORTNAME} \
 		share/fish/vendor_completions.d/${PORTNAME}.fish \
+		share/licenses/${PKGNAME}/NOTICE \
 		share/zsh/site-functions/_${PORTNAME}
 
 PORTDOCS=	*
+PORTEXAMPLES=	*
 
-OPTIONS_DEFINE=	DOCS
+OPTIONS_DEFINE=	DOCS EXAMPLES
 
 pre-fetch:
-	@${MKDIR} ${DISTDIR}/${DIST_SUBDIR}/mod/tigron
+	@${MKDIR} ${DISTDIR}/${DIST_SUBDIR}
 	[ -e ${DISTDIR}/${DIST_SUBDIR}/go.mod ] || \
 		(${FETCH_CMD} ${FETCH_BEFORE_ARGS} \
 			https://raw.githubusercontent.com/containerd/nerdctl/v${DISTVERSION}/go.mod \
@@ -37,11 +40,12 @@ pre-fetch:
 		${REINPLACE_CMD} '/tigron/d' ${DISTDIR}/${DIST_SUBDIR}/go.mod)
 
 post-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/extras/rootless/* ${STAGEDIR}${PREFIX}/bin
 	@${MKDIR} ${STAGEDIR}${PREFIX}/etc/bash_completion.d \
 		  ${STAGEDIR}${PREFIX}/share/fish/vendor_completions.d \
 		  ${STAGEDIR}${PREFIX}/share/zsh/site-functions \
+		  ${STAGEDIR}${_LICENSE_DIR} \
 		  ${WRKDIR}/tmp
+	${INSTALL_DATA} ${WRKSRC}/NOTICE ${STAGEDIR}${_LICENSE_DIR}
 	${STAGEDIR}${PREFIX}/bin/${PORTNAME} --data-root=${WRKDIR}/tmp completion bash \
 		> ${STAGEDIR}${PREFIX}/etc/bash_completion.d/${PORTNAME}
 	${STAGEDIR}${PREFIX}/bin/${PORTNAME} --data-root=${WRKDIR}/tmp completion fish \
@@ -51,5 +55,8 @@ post-install:
 
 post-install-DOCS-on:
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} "README.md docs" ${STAGEDIR}${DOCSDIR})
+
+post-install-EXAMPLES-on:
+	(cd ${WRKSRC}/examples && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR})
 
 .include <bsd.port.mk>

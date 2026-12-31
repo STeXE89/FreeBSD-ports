@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/about/about_ui.cc.orig	2025-08-07 06:57:29 UTC
+--- chrome/browser/ui/webui/about/about_ui.cc.orig	2026-09-25 15:26:43 UTC
 +++ chrome/browser/ui/webui/about/about_ui.cc
-@@ -415,7 +415,7 @@ using about_ui::AppendHeader;
+@@ -406,7 +406,7 @@ using about_ui::AppendHeader;
  
  namespace {
  
@@ -9,7 +9,7 @@
  std::string AboutLinuxProxyConfig() {
    std::string data;
    AppendHeader(&data,
-@@ -445,7 +445,7 @@ TermsUIConfig::TermsUIConfig()
+@@ -436,7 +436,7 @@ TermsUIConfig::TermsUIConfig()
      : AboutUIConfigBase(chrome::kChromeUITermsHost) {}
  #endif
  
@@ -18,7 +18,7 @@
  LinuxProxyConfigUI::LinuxProxyConfigUI()
      : AboutUIConfigBase(chrome::kChromeUILinuxProxyConfigHost) {}
  #endif
-@@ -495,7 +495,7 @@ void AboutUIHTMLSource::StartDataRequest(
+@@ -482,7 +482,7 @@ void AboutUIHTMLSource::StartDataRequest(
        response =
            ui::ResourceBundle::GetSharedInstance().LoadDataResourceString(idr);
      }

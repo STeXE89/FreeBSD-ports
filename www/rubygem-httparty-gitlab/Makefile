@@ -1,5 +1,6 @@
 PORTNAME=	httparty
 PORTVERSION=	0.24.2
+PORTREVISION=	1
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-gitlab
@@ -22,6 +23,6 @@ NO_ARCH=	yes
 
 PLIST_FILES=	bin/httparty
 
-CPE_VENDOR=	john_nunemaker
+CPE_VENDOR=	jnunemaker
 
 .include <bsd.port.mk>
